@@ -1,0 +1,48 @@
+# Publica el cuaderno en GitHub Pages cada vez que subes cambios.
+# No hace falta tocarlo. Puedes ver cómo va en la pestaña «Actions» del repositorio.
+
+name: Publicar cuaderno
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # permite publicar a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:                # si subes varias cosas seguidas, solo publica la última
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Generar el catálogo de fichas
+        run: node scripts/generar-catalogo.js
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar la web
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+      - name: Publicar
+        id: despliegue
+        uses: actions/deploy-pages@v4
