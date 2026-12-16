@@ -18,11 +18,9 @@ concurrency:                # si subes varias cosas seguidas, solo publica la ú
   cancel-in-progress: true
 
 jobs:
-  publicar:
+  # 1) Prepara la web: genera el catálogo y la empaqueta
+  preparar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v5
@@ -43,6 +41,14 @@ jobs:
         with:
           path: .
 
+  # 2) Publica la web, cuando el paso anterior ha terminado del todo
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
       - name: Publicar
         id: despliegue
         uses: actions/deploy-pages@v4
