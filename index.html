@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuaderno de Trabajo Clínico y de Psicoeducación</title>
+<meta name="theme-color" content="#1f4e5a">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* =====================================================================
+   1. VARIABLES Y BASE
+   ===================================================================== */
+:root{
+  --bg:#f6f4ef;
+  --panel:#ffffff;
+  --tinta:#1d2528;
+  --tinta-suave:#55626a;
+  --linea:#e2ddd3;
+  --acento:#1f4e5a;        /* azul petróleo */
+  --acento-claro:#e3eef0;
+  --calido:#b5651d;        /* acento cálido para familias */
+  --calido-claro:#f8ebdd;
+  --aviso:#8a5a00;
+  --aviso-fondo:#fff4d6;
+  --error:#9b2c2c;
+  --error-fondo:#fde8e8;
+  --ok:#2f6b3a;
+  --radio:14px;
+  --sombra:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
+  --fuente:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fuente-titulo:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --ancho-lista:340px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--fuente);font-size:16px;line-height:1.55;
+  color:var(--tinta);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--acento)}
+:focus-visible{outline:3px solid #7fb3c0;outline-offset:2px;border-radius:6px}
+.oculto{display:none !important}
+
+/* =====================================================================
+   2. CABECERA
+   ===================================================================== */
+.cabecera{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 20px;padding-top:max(12px,env(safe-area-inset-top));
+  background:var(--acento);color:#fff;
+}
+.cabecera h1{
+  font-family:var(--fuente-titulo);font-weight:normal;font-size:1.2rem;
+  margin:0;flex:1 1 auto;line-height:1.2;
+}
+.cabecera h1 small{display:block;font-family:var(--fuente);font-size:.75rem;opacity:.75;letter-spacing:.02em}
+.buscador{
+  flex:1 1 280px;max-width:460px;position:relative;
+}
+.buscador input{
+  width:100%;padding:10px 14px 10px 38px;border-radius:999px;border:0;
+  background:rgba(255,255,255,.14);color:#fff;
+}
+.buscador input::placeholder{color:rgba(255,255,255,.7)}
+.buscador input:focus{background:#fff;color:var(--tinta);outline:none}
+.buscador input:focus::placeholder{color:#8a949a}
+.buscador svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.8;pointer-events:none}
+.buscador input:focus + svg{stroke:var(--tinta)}
+
+.interruptor{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.12);border:0;border-radius:999px;
+  padding:6px 14px 6px 8px;color:#fff;white-space:nowrap;
+}
+.interruptor .pista{
+  width:40px;height:22px;border-radius:999px;background:rgba(255,255,255,.35);
+  position:relative;transition:background .2s;
+}
+.interruptor .pista::after{
+  content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:#fff;transition:transform .2s;
+}
+.interruptor[aria-pressed="true"] .pista{background:var(--calido)}
+.interruptor[aria-pressed="true"] .pista::after{transform:translateX(18px)}
+
+/* =====================================================================
+   3. DISPOSICIÓN GENERAL (lista + ficha)
+   ===================================================================== */
+.disposicion{
+  display:grid;grid-template-columns:var(--ancho-lista) 1fr;
+  min-height:calc(100vh - 64px);
+}
+.panel-lista{
+  border-right:1px solid var(--linea);background:#fbfaf7;
+  padding:16px;overflow-y:auto;
+  position:sticky;top:64px;height:calc(100vh - 64px);
+}
+.panel-ficha{padding:24px clamp(16px,4vw,48px) 64px;min-width:0}
+
+/* Filtros */
+.filtro-titulo{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--tinta-suave);margin:14px 0 8px;font-weight:600;
+}
+.filtro-titulo:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:1px solid var(--linea);background:var(--panel);
+  padding:5px 11px;border-radius:999px;font-size:.84rem;line-height:1.3;
+}
+.chip:hover{border-color:#bfc8cc}
+.chip[aria-pressed="true"]{background:var(--acento);border-color:var(--acento);color:#fff}
+.chip.etq{font-size:.78rem;padding:3px 9px}
+.segmentado{display:flex;border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:var(--panel)}
+.segmentado button{flex:1;border:0;background:none;padding:7px 4px;font-size:.82rem}
+.segmentado button + button{border-left:1px solid var(--linea)}
+.segmentado button[aria-pressed="true"]{background:var(--acento-claro);color:var(--acento);font-weight:600}
+details.etiquetas summary{cursor:pointer;list-style:none}
+details.etiquetas summary::-webkit-details-marker{display:none}
+details.etiquetas summary::after{content:" ▸";font-size:.7rem}
+details.etiquetas[open] summary::after{content:" ▾"}
+.limpiar{
+  background:none;border:0;color:var(--acento);text-decoration:underline;
+  padding:0;font-size:.82rem;margin-top:10px;
+}
+
+/* Lista de fichas */
+.lista{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tarjeta{
+  width:100%;text-align:left;border:1px solid var(--linea);background:var(--panel);
+  border-radius:12px;padding:12px 14px;display:block;
+}
+.tarjeta:hover{border-color:#bfc8cc}
+.tarjeta[aria-current="true"]{border-color:var(--acento);box-shadow:inset 3px 0 0 var(--acento)}
+.tarjeta .area{font-size:.72rem;color:var(--acento);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tarjeta .titulo{font-weight:600;margin:2px 0 4px;line-height:1.3}
+.tarjeta .meta{font-size:.78rem;color:var(--tinta-suave)}
+.contador{font-size:.8rem;color:var(--tinta-suave);margin-top:14px}
+.vacio-lista{padding:20px 6px;color:var(--tinta-suave);font-size:.9rem}
+
+/* =====================================================================
+   4. FICHA
+   ===================================================================== */
+.volver{
+  display:none;align-items:center;gap:6px;border:0;background:none;
+  color:var(--acento);font-weight:600;padding:4px 0;margin-bottom:12px;
+}
+.ficha-cab .area{font-size:.8rem;color:var(--acento);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.ficha-cab h2{
+  font-family:var(--fuente-titulo);font-weight:normal;
+  font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:4px 0 10px;
+}
+.ficha-cab .chips{margin-bottom:6px}
+.ficha-cab .chip.etq{cursor:pointer}
+
+.pestanas{
+  display:flex;gap:4px;border-bottom:1px solid var(--linea);margin:22px 0 22px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.pestanas::-webkit-scrollbar{display:none}
+.pestana{
+  border:0;background:none;padding:10px 14px;font-weight:600;color:var(--tinta-suave);
+  border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;
+}
+.pestana[aria-selected="true"]{color:var(--acento);border-bottom-color:var(--acento)}
+.pestana .num{
+  display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;
+  background:var(--acento-claro);color:var(--acento);font-size:.75rem;text-align:center;
+}
+
+.bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.bloque{
+  background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);
+  padding:18px 20px;box-shadow:var(--sombra);
+}
+.bloque h3{
+  margin:0 0 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--tinta-suave);display:flex;align-items:center;gap:8px;
+}
+.bloque h3 .icono{font-size:1rem}
+.bloque p{margin:0 0 10px}
+.bloque p:last-child{margin-bottom:0}
+.bloque ul{margin:0;padding-left:20px}
+.bloque li{margin-bottom:6px}
+.bloque.teoria{border-top:4px solid var(--acento)}
+.bloque.cosecha{border-top:4px solid #5b7f4b}
+.bloque.errores{border-top:4px solid var(--error)}
+.bloque.pautas{
+  grid-column:1/-1;border-top:4px solid var(--calido);background:#fffdfa;
+}
+.pautas-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pautas-cab h3{margin:0}
+.lista-pautas{list-style:none;padding:0;margin:0;counter-reset:p;display:grid;gap:10px}
+.lista-pautas li{
+  counter-increment:p;position:relative;padding:10px 12px 10px 46px;margin:0;
+  background:var(--calido-claro);border-radius:10px;
+}
+.lista-pautas li::before{
+  content:counter(p);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;
+  background:var(--calido);color:#fff;font-size:.8rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.boton{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--acento);
+  background:var(--acento);color:#fff;padding:7px 14px;border-radius:9px;
+  font-size:.88rem;font-weight:600;text-decoration:none;line-height:1.2;
+}
+.boton:hover{filter:brightness(1.1)}
+.boton.sec{background:var(--panel);color:var(--acento)}
+.boton.calido{background:var(--calido);border-color:var(--calido)}
+.boton.copiado{background:var(--ok);border-color:var(--ok)}
+
+/* =====================================================================
+   5. VISOR DE RECURSOS
+   ===================================================================== */
+.recursos-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.recurso-tab{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--linea);background:var(--panel);
+  border-radius:10px;padding:8px 12px;text-align:left;font-size:.88rem;max-width:100%;
+}
+.recurso-tab[aria-selected="true"]{border-color:var(--acento);background:var(--acento-claro)}
+.recurso-tab .tipo{font-size:1.05rem}
+.visor{
+  background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);
+  box-shadow:var(--sombra);overflow:hidden;
+}
+.visor-cab{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--linea);
+}
+.visor-cab h4{margin:0 0 4px;font-size:1.05rem}
+.visor-cab .nota{margin:0;color:var(--tinta-suave);font-size:.9rem}
+.visor-acciones{display:flex;gap:8px;flex-wrap:wrap}
+.insignia{
+  display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 8px;border-radius:6px;vertical-align:middle;margin-left:6px;
+}
+.insignia.interno{background:#e7e9eb;color:#46535a}
+.insignia.familias{background:var(--calido-claro);color:var(--calido)}
+.marco{position:relative;background:#f1efea}
+.marco iframe,.marco embed{display:block;width:100%;height:min(75vh,720px);border:0;background:#fff}
+.marco.video-16x9{aspect-ratio:16/9}
+.marco.video-16x9 iframe{height:100%}
+.marco video{display:block;width:100%;max-height:75vh;background:#000}
+.marco.imagen{text-align:center;padding:16px}
+.marco.imagen img{max-width:100%;max-height:75vh;border-radius:8px;background:#fff;box-shadow:var(--sombra)}
+.marco.audio{padding:28px 18px}
+.marco.audio audio{width:100%}
+.cargando{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;background:#f1efea;color:var(--tinta-suave);font-size:.9rem;text-align:center;padding:20px;
+}
+.spinner{
+  width:28px;height:28px;border-radius:50%;border:3px solid #d5d0c6;border-top-color:var(--acento);
+  animation:girar .8s linear infinite;
+}
+@keyframes girar{to{transform:rotate(360deg)}}
+.aviso{
+  margin:14px 18px;padding:12px 14px;border-radius:10px;font-size:.9rem;
+  background:var(--aviso-fondo);color:var(--aviso);
+}
+.aviso.error{background:var(--error-fondo);color:var(--error)}
+.aviso code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;word-break:break-all}
+.aviso .boton{margin-top:8px}
+.tarjeta-enlace{padding:28px 18px;text-align:center}
+.tarjeta-enlace p{color:var(--tinta-suave);word-break:break-all;font-size:.88rem}
+
+/* Estado vacío */
+.vacio{
+  max-width:520px;margin:10vh auto;text-align:center;color:var(--tinta-suave);
+}
+.vacio h2{font-family:var(--fuente-titulo);font-weight:normal;color:var(--tinta);font-size:1.6rem}
+
+/* Aviso flotante */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:50;
+}
+.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* =====================================================================
+   6. MODO FAMILIA / PRESENTACIÓN
+   ===================================================================== */
+body.modo-familia{--bg:#fbf7f1}
+body.modo-familia .cabecera{background:#7a4a1c}
+body.modo-familia .solo-interno{display:none !important}
+body.modo-familia .panel-ficha{font-size:1.15rem}
+body.modo-familia .ficha-cab h2{font-size:clamp(2rem,4vw,2.8rem)}
+body.modo-familia .bloque.pautas{border-top-width:6px}
+body.modo-familia .lista-pautas li{padding:14px 16px 14px 56px;font-size:1.15rem}
+body.modo-familia .lista-pautas li::before{width:30px;height:30px;top:13px;font-size:.95rem}
+body.modo-familia .bandera-familia{display:inline-flex}
+.bandera-familia{
+  display:none;align-items:center;gap:6px;background:var(--calido-claro);color:var(--calido);
+  font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:8px;
+}
+/* En modo familia con una ficha abierta, la lista se pliega para ganar espacio */
+body.modo-familia.viendo-ficha .disposicion{grid-template-columns:1fr}
+body.modo-familia.viendo-ficha .panel-lista{display:none}
+body.modo-familia.viendo-ficha .volver{display:inline-flex}
+
+/* =====================================================================
+   7. MÓVIL
+   ===================================================================== */
+@media (max-width:820px){
+  .cabecera{padding:10px 14px;gap:10px}
+  .cabecera h1{font-size:1.05rem;flex:1 1 0;min-width:0}
+  .cabecera h1 small{display:none}
+  .buscador{order:3;flex-basis:100%;max-width:none}
+  .interruptor .texto-largo{display:none}
+  .disposicion{grid-template-columns:1fr}
+  .panel-lista{position:static;height:auto;border-right:0;padding:14px}
+  .panel-ficha{padding:16px 14px 48px}
+  body.viendo-ficha .panel-lista{display:none}
+  body:not(.viendo-ficha) .panel-ficha{display:none}
+  .volver{display:inline-flex}
+  .bloques{grid-template-columns:1fr}
+  .bloque{padding:16px}
+  .marco iframe,.marco embed{height:70vh}
+  .visor-cab{padding:12px 14px}
+}
+@media print{
+  .cabecera,.panel-lista,.pestanas,.volver,.visor-acciones,.boton{display:none !important}
+  .disposicion{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     CABECERA: título, buscador y Modo Familia
+     ===================================================================== -->
+<header class="cabecera">
+  <h1>Cuaderno de Trabajo<small>Clínico y de Psicoeducación</small></h1>
+  <div class="buscador">
+    <input id="busqueda" type="search" placeholder="Buscar en fichas, pautas, etiquetas…" autocomplete="off" aria-label="Buscar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </div>
+  <button id="btnModoFamilia" class="interruptor" aria-pressed="false" title="Oculta lo interno y destaca pautas y recursos para familias">
+    <span class="pista" aria-hidden="true"></span>
+    <span>Modo Familia<span class="texto-largo"> / Presentación</span></span>
+  </button>
+</header>
+
+<div class="disposicion">
+  <!-- Panel izquierdo: filtros + lista -->
+  <aside class="panel-lista" id="panelLista" aria-label="Fichas">
+    <div class="filtro-titulo">Área</div>
+    <div class="chips" id="filtroAreas"></div>
+
+    <div class="solo-interno">
+      <div class="filtro-titulo">Recursos para</div>
+      <div class="segmentado" id="filtroAudiencia">
+        <button data-aud="todos" aria-pressed="true">Todos</button>
+        <button data-aud="interno" aria-pressed="false">Uso interno</button>
+        <button data-aud="familias" aria-pressed="false">Familias</button>
+      </div>
+
+      <details class="etiquetas" id="detEtiquetas">
+        <summary class="filtro-titulo">Etiquetas</summary>
+        <div class="chips" id="filtroEtiquetas"></div>
+      </details>
+    </div>
+
+    <button class="limpiar oculto" id="btnLimpiar">Quitar filtros</button>
+    <div class="contador" id="contador"></div>
+    <ul class="lista" id="lista"></ul>
+  </aside>
+
+  <!-- Panel derecho: ficha seleccionada -->
+  <main class="panel-ficha" id="panelFicha"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="catalogo.js"></script>
+<script>
+/* =====================================================================
+   1. DATOS
+   ---------------------------------------------------------------------
+   Las fichas YA NO se escriben aquí. Cada ficha es una carpeta dentro de
+   fichas/ con su ficha.md y sus archivos. El script
+   scripts/generar-catalogo.js las convierte en catalogo.js (se ejecuta
+   solo al publicar en GitHub Pages). Instrucciones completas en README.md.
+   ===================================================================== */
+const FICHAS = Array.isArray(window.FICHAS) ? window.FICHAS : [];
+
+
+/* =====================================================================
+   2. CONFIGURACIÓN
+   ===================================================================== */
+const CONFIG = {
+  // Segundos de espera antes de avisar de que un recurso tarda en cargar
+  segundosAvisoCarga: 8,
+  // Clave para recordar el Modo Familia en este navegador
+  claveModoFamilia: "cuaderno.modoFamilia",
+  // Orden preferente de áreas en los filtros (las que no estén van al final)
+  ordenAreas: ["Funciones ejecutivas", "Lectoescritura", "Cálculo", "Atención y regulación", "Familias y entorno", "Coordinación escolar"]
+};
+
+const ICONOS = { html: "🧩", pdf: "📄", video: "🎬", audio: "🎧", imagen: "🖼️", office: "📝", documento: "📑", enlace: "🔗", descarga: "📦" };
+const NOMBRE_TIPO = { html: "Esquema HTML", pdf: "PDF", video: "Vídeo", audio: "Audio", imagen: "Imagen", office: "Documento de Office", documento: "Documento", enlace: "Enlace", descarga: "Archivo" };
+const NOMBRE_AUD = { interno: "Uso interno", familias: "Para familias" };
+
+
+/* =====================================================================
+   3. ESTADO DE LA INTERFAZ
+   ===================================================================== */
+const estado = {
+  busqueda: "",
+  area: null,
+  etiqueta: null,
+  audiencia: "todos",      // "todos" | "interno" | "familias"
+  modoFamilia: false,
+  fichaId: null,
+  pestana: "resumen",      // "resumen" | "recursos"
+  recursoIdx: 0
+};
+
+
+/* =====================================================================
+   4. UTILIDADES
+   ===================================================================== */
+const $ = sel => document.querySelector(sel);
+
+function escapar(txt) {
+  return String(txt ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Minúsculas y sin tildes, para que «atencion» encuentre «atención»
+function normalizar(txt) {
+  return String(txt ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+// Convierte "a\n\nb" en párrafos <p>
+function parrafos(txt) {
+  if (Array.isArray(txt)) return lista(txt);
+  return String(txt ?? "").split(/\n\s*\n/).filter(Boolean)
+    .map(p => `<p>${escapar(p.trim())}</p>`).join("");
+}
+function lista(arr) {
+  if (!Array.isArray(arr)) return parrafos(arr);
+  return `<ul>${arr.map(x => `<li>${escapar(x)}</li>`).join("")}</ul>`;
+}
+
+const esExterna = ruta => /^https?:\/\//i.test(ruta || "");
+const esMovil = () => window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+
+// Pasa enlaces de YouTube / Drive / Vimeo a su versión incrustable
+function urlIncrustable(url) {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\.|^m\./, "");
+    if (host === "youtu.be") return `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}`;
+    if (host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) {
+      if (u.pathname.startsWith("/embed/")) return url;
+      const v = u.searchParams.get("v");
+      if (v) return `https://www.youtube-nocookie.com/embed/${v}`;
+      const m = u.pathname.match(/\/(shorts|live)\/([^/?#]+)/);
+      if (m) return `https://www.youtube-nocookie.com/embed/${m[2]}`;
+    }
+    if (host === "drive.google.com") {
+      const m = u.pathname.match(/\/file\/d\/([^/]+)/);
+      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      const id = u.searchParams.get("id");
+      if (id) return `https://drive.google.com/file/d/${id}/preview`;
+    }
+    if (host === "docs.google.com" && /\/(presentation|document)\//.test(u.pathname)) {
+      return url.replace(/\/(edit|view)[^/]*$/, "/preview");
+    }
+    if (host === "vimeo.com") {
+      const m = u.pathname.match(/^\/(\d+)/);
+      if (m) return `https://player.vimeo.com/video/${m[1]}`;
+    }
+    if (host === "player.vimeo.com") return url;
+  } catch (e) { /* URL no válida */ }
+  return null;
+}
+
+// Comprueba si un archivo local existe (solo funciona servido por http/https,
+// p. ej. en GitHub Pages o con un servidor local; abierto con doble clic no se puede saber)
+async function comprobarLocal(ruta) {
+  if (location.protocol === "file:") return "desconocido";
+  try {
+    const r = await fetch(ruta, { method: "HEAD", cache: "no-store" });
+    if (r.ok) return "ok";
+    if (r.status === 404) return "no";
+    return "desconocido";
+  } catch (e) { return "desconocido"; }
+}
+
+// Copiar al portapapeles con alternativa para navegadores antiguos o file://
+async function copiarTexto(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = texto;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+    return ok;
+  }
+}
+
+let temporizadorToast;
+function aviso(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("visible");
+  clearTimeout(temporizadorToast);
+  temporizadorToast = setTimeout(() => t.classList.remove("visible"), 2200);
+}
+
+// ¿Tiene la ficha algo escrito (teoría, pautas…)? Si no, se abre en Recursos
+function tieneTexto(f) {
+  const vacio = v => !v || (Array.isArray(v) ? !v.length : !String(v).trim());
+  const internos = ["baseTeorica", "cosechaPropia", "erroresEvitar"].some(k => !vacio(f[k]));
+  return !vacio(f.pautasFamilia) || (!estado.modoFamilia && internos);
+}
+
+// Recursos visibles según el filtro de audiencia y el Modo Familia
+function recursosVisibles(ficha) {
+  const aud = estado.modoFamilia ? "familias" : estado.audiencia;
+  return (ficha.recursos || []).filter(r => aud === "todos" || r.audiencia === aud);
+}
+
+
+/* =====================================================================
+   5. FILTROS Y LISTA
+   ===================================================================== */
+function fichasFiltradas() {
+  const q = normalizar(estado.busqueda).trim();
+  const terminos = q.split(/\s+/).filter(Boolean);
+  return FICHAS.filter(f => {
+    if (estado.area && f.area !== estado.area) return false;
+    if (estado.etiqueta && !(f.etiquetas || []).includes(estado.etiqueta)) return false;
+    if (!terminos.length) return true;
+    const campos = [f.titulo, f.area, (f.etiquetas || []).join(" "), (f.pautasFamilia || []).join(" ")];
+    if (!estado.modoFamilia) {
+      campos.push(f.baseTeorica, f.cosechaPropia, [].concat(f.erroresEvitar || []).join(" "));
+    }
+    const texto = normalizar(campos.join(" "));
+    return terminos.every(t => texto.includes(t));
+  });
+}
+
+function pintarFiltros() {
+  // Áreas
+  const areas = [...new Set(FICHAS.map(f => f.area))].sort((a, b) => {
+    const ia = CONFIG.ordenAreas.indexOf(a), ib = CONFIG.ordenAreas.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, "es");
+  });
+  $("#filtroAreas").innerHTML =
+    `<button class="chip" data-area="" aria-pressed="${!estado.area}">Todas</button>` +
+    areas.map(a => `<button class="chip" data-area="${escapar(a)}" aria-pressed="${estado.area === a}">${escapar(a)}</button>`).join("");
+
+  // Etiquetas (ordenadas por frecuencia)
+  const cuenta = {};
+  FICHAS.forEach(f => (f.etiquetas || []).forEach(e => cuenta[e] = (cuenta[e] || 0) + 1));
+  const etiquetas = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, "es"));
+  $("#filtroEtiquetas").innerHTML = etiquetas.map(e =>
+    `<button class="chip etq" data-etq="${escapar(e)}" aria-pressed="${estado.etiqueta === e}">#${escapar(e)}</button>`).join("");
+
+  // Audiencia
+  document.querySelectorAll("#filtroAudiencia button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.aud === estado.audiencia));
+
+  const hayFiltros = estado.area || estado.etiqueta || estado.busqueda || estado.audiencia !== "todos";
+  $("#btnLimpiar").classList.toggle("oculto", !hayFiltros);
+}
+
+function pintarLista() {
+  const fichas = fichasFiltradas();
+  $("#contador").textContent = `${fichas.length} de ${FICHAS.length} fichas`;
+  if (!fichas.length) {
+    $("#lista").innerHTML = `<li class="vacio-lista">No hay fichas que coincidan. Prueba con otra palabra o quita los filtros.</li>`;
+    return;
+  }
+  $("#lista").innerHTML = fichas.map(f => {
+    const recs = f.recursos || [];
+    const nFam = recs.filter(r => r.audiencia === "familias").length;
+    const nPautas = (f.pautasFamilia || []).length;
+    const pautasTxt = nPautas ? `${nPautas} pautas · ` : "";
+    const meta = estado.modoFamilia
+      ? `${pautasTxt}${nFam} recursos para familias`
+      : `${pautasTxt}${recs.length} recursos` + (nFam ? ` (${nFam} familias)` : "");
+    return `<li><button class="tarjeta" data-id="${escapar(f.id)}" aria-current="${f.id === estado.fichaId}">
+      <div class="area">${escapar(f.area)}</div>
+      <div class="titulo">${escapar(f.titulo)}</div>
+      <div class="meta">${meta}</div>
+    </button></li>`;
+  }).join("");
+}
+
+
+/* =====================================================================
+   6. FICHA
+   ===================================================================== */
+function pintarFicha() {
+  const panel = $("#panelFicha");
+  const ficha = FICHAS.find(f => f.id === estado.fichaId);
+  document.body.classList.toggle("viendo-ficha", !!ficha);
+
+  if (!FICHAS.length) {
+    panel.innerHTML = `<div class="vacio">
+      <h2>No hay fichas cargadas</h2>
+      <p>Falta el archivo <code>catalogo.js</code> o la carpeta <code>fichas/</code> está vacía.</p>
+      <p>En GitHub Pages se crea solo al publicar. En tu ordenador, abre una terminal en la carpeta del proyecto y ejecuta:<br><code>node scripts/generar-catalogo.js</code></p>
+    </div>`;
+    return;
+  }
+  if (!ficha) {
+    panel.innerHTML = `<div class="vacio">
+      <h2>Elige una ficha</h2>
+      <p>Busca por tema, área o etiqueta en el panel de la izquierda. Activa el <strong>Modo Familia</strong> para enseñar solo las pautas y los recursos pensados para familias.</p>
+    </div>`;
+    return;
+  }
+
+  const recs = recursosVisibles(ficha);
+  if (estado.recursoIdx >= recs.length) estado.recursoIdx = 0;
+  if (!tieneTexto(ficha)) estado.pestana = "recursos";
+
+  panel.innerHTML = `
+    <button class="volver" id="btnVolver">← Fichas</button>
+    <div class="ficha-cab">
+      <div class="bandera-familia">👪 Modo familia</div>
+      <div class="area">${escapar(ficha.area)}</div>
+      <h2>${escapar(ficha.titulo)}</h2>
+      <div class="chips solo-interno">${(ficha.etiquetas || []).map(e =>
+        `<button class="chip etq" data-etq="${escapar(e)}" aria-pressed="${estado.etiqueta === e}">#${escapar(e)}</button>`).join("")}</div>
+    </div>
+
+    <div class="pestanas" role="tablist">
+      <button class="pestana ${tieneTexto(ficha) ? "" : "oculto"}" role="tab" data-pestana="resumen" aria-selected="${estado.pestana === "resumen"}">
+        ${estado.modoFamilia ? "Pautas" : "Resumen y pautas"}</button>
+      <button class="pestana" role="tab" data-pestana="recursos" aria-selected="${estado.pestana === "recursos"}">
+        Recursos <span class="num">${recs.length}</span></button>
+    </div>
+
+    <section id="contenidoPestana"></section>`;
+
+  pintarPestana(ficha, recs);
+}
+
+function pintarPestana(ficha, recs) {
+  const cont = $("#contenidoPestana");
+  if (estado.pestana === "resumen") {
+    const vacio = v => !v || (Array.isArray(v) ? !v.length : !String(v).trim());
+    const bloques = [];
+    if (!vacio(ficha.baseTeorica)) bloques.push(`<article class="bloque teoria solo-interno">
+          <h3><span class="icono">📘</span> Base teórica · idea clave</h3>${parrafos(ficha.baseTeorica)}</article>`);
+    if (!vacio(ficha.cosechaPropia)) bloques.push(`<article class="bloque cosecha solo-interno">
+          <h3><span class="icono">🌱</span> Cosecha propia · aplicación clínica</h3>${parrafos(ficha.cosechaPropia)}</article>`);
+    if (!vacio(ficha.erroresEvitar)) bloques.push(`<article class="bloque errores solo-interno">
+          <h3><span class="icono">⚠️</span> Errores a evitar</h3>${lista(ficha.erroresEvitar)}</article>`);
+    if (!vacio(ficha.pautasFamilia)) bloques.push(`<article class="bloque pautas">
+          <div class="pautas-cab">
+            <h3><span class="icono">🏡</span> Pautas para familias y entorno</h3>
+            <button class="boton calido" id="btnCopiar">📋 Copiar pautas</button>
+          </div>
+          <ol class="lista-pautas">${ficha.pautasFamilia.map(p => `<li>${escapar(p)}</li>`).join("")}</ol></article>`);
+    cont.innerHTML = `
+      <div class="bloques">${bloques.join("")}</div>
+      ${recs.length ? `<p style="margin-top:20px"><button class="boton sec" data-pestana="recursos">Ver ${recs.length} recurso${recs.length > 1 ? "s" : ""} →</button></p>` : ""}`;
+    return;
+  }
+
+  // Pestaña de recursos
+  if (!recs.length) {
+    cont.innerHTML = `<div class="bloque"><p>No hay recursos ${estado.modoFamilia || estado.audiencia === "familias" ? "para familias" : estado.audiencia === "interno" ? "de uso interno" : ""} en esta ficha.</p></div>`;
+    return;
+  }
+  cont.innerHTML = `
+    <div class="recursos-tabs" role="tablist">
+      ${recs.map((r, i) => `<button class="recurso-tab" role="tab" data-rec="${i}" aria-selected="${i === estado.recursoIdx}">
+        <span class="tipo">${ICONOS[r.tipo] || "📎"}</span>
+        <span>${escapar(r.titulo)} <span class="insignia ${r.audiencia}">${NOMBRE_AUD[r.audiencia] || r.audiencia}</span></span>
+      </button>`).join("")}
+    </div>
+    <div id="visor"></div>`;
+  pintarVisor(recs[estado.recursoIdx]);
+}
+
+// Texto limpio para copiar: título + pautas numeradas
+function textoPautas(ficha) {
+  return `${ficha.titulo}\n\n` + (ficha.pautasFamilia || []).map((p, i) => `${i + 1}. ${p}`).join("\n");
+}
+
+
+/* =====================================================================
+   7. VISOR MULTIMEDIA
+   ===================================================================== */
+let temporizadorCarga;
+
+function pintarVisor(r) {
+  clearTimeout(temporizadorCarga);
+  const visor = $("#visor");
+  const externa = esExterna(r.ruta);
+  const incrustable = externa ? urlIncrustable(r.ruta) : null;
+  const placeholder = /TU_ID|X{6,}/.test(r.ruta);
+
+  visor.innerHTML = `
+    <div class="visor">
+      <div class="visor-cab">
+        <div>
+          <h4>${ICONOS[r.tipo] || "📎"} ${escapar(r.titulo)} <span class="insignia ${r.audiencia}">${NOMBRE_AUD[r.audiencia] || r.audiencia}</span></h4>
+          ${r.nota ? `<p class="nota solo-interno">${escapar(r.nota)}</p>` : ""}
+        </div>
+        <div class="visor-acciones">
+          <a class="boton sec" href="${escapar(r.ruta)}" target="_blank" rel="noopener">↗ Abrir en pestaña nueva</a>
+          ${!externa ? `<a class="boton sec" href="${escapar(r.ruta)}" download>⬇ Descargar</a>` : ""}
+        </div>
+      </div>
+      <div id="cuerpoVisor"></div>
+    </div>`;
+  const cuerpo = $("#cuerpoVisor");
+
+  if (placeholder) {
+    cuerpo.innerHTML = avisoHtml("Este recurso aún tiene un enlace de ejemplo. Cambia el enlace en la sección <code>## Recursos</code> del <code>ficha.md</code>.", r.ruta, false);
+    return;
+  }
+
+  switch (r.tipo) {
+    case "html":
+    case "pdf": {
+      const src = incrustable || r.ruta;
+      if (r.tipo === "pdf" && esMovil()) {
+        cuerpo.insertAdjacentHTML("beforeend",
+          `<div class="aviso">En el móvil, muchos navegadores no muestran el PDF dentro de la página. Si no lo ves, ábrelo con el botón de abajo.<br>
+           <a class="boton" href="${escapar(r.ruta)}" target="_blank" rel="noopener">📄 Abrir PDF</a></div>`);
+      }
+      montarIframe(cuerpo, src, r, false);
+      break;
+    }
+    case "video": {
+      if (incrustable) { montarIframe(cuerpo, incrustable, r, true); break; }
+      if (externa && !/\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(r.ruta)) {
+        cuerpo.innerHTML = tarjetaEnlace(r, "Este vídeo no se puede incrustar; ábrelo en su página.");
+        break;
+      }
+      montarVideo(cuerpo, r);
+      break;
+    }
+    case "documento":
+      montarIframe(cuerpo, incrustable || r.ruta, r, false);
+      break;
+    case "imagen":
+      montarImagen(cuerpo, r);
+      break;
+    case "audio":
+      montarAudio(cuerpo, r);
+      break;
+    case "office":
+      montarOffice(cuerpo, r);
+      break;
+    case "descarga":
+      cuerpo.innerHTML = tarjetaEnlace(r, "Este tipo de archivo no se puede ver dentro del navegador. Descárgalo o ábrelo con su programa.");
+      break;
+    case "enlace":
+    default:
+      cuerpo.innerHTML = tarjetaEnlace(r);
+  }
+}
+
+function montarIframe(cuerpo, src, r, esVideo) {
+  const marco = document.createElement("div");
+  marco.className = "marco" + (esVideo ? " video-16x9" : "");
+  marco.innerHTML = `<div class="cargando"><div class="spinner"></div><span>Cargando ${NOMBRE_TIPO[r.tipo].toLowerCase()}…</span></div>`;
+  const iframe = document.createElement("iframe");
+  iframe.src = src;
+  iframe.title = r.titulo;
+  iframe.loading = "lazy";
+  iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+  iframe.allowFullscreen = true;
+  iframe.addEventListener("load", () => {
+    clearTimeout(temporizadorCarga);
+    marco.querySelector(".cargando")?.remove();
+  });
+  marco.appendChild(iframe);
+  cuerpo.appendChild(marco);
+
+  // Aviso si tarda demasiado
+  temporizadorCarga = setTimeout(() => {
+    const c = marco.querySelector(".cargando");
+    if (c) c.innerHTML = `<div class="spinner"></div><span>Está tardando más de lo normal.</span>
+      <a class="boton sec" href="${escapar(r.ruta)}" target="_blank" rel="noopener">Abrir directamente</a>`;
+  }, CONFIG.segundosAvisoCarga * 1000);
+
+  // Si es un archivo local, comprobar que existe
+  if (!esExterna(r.ruta)) verificarLocal(cuerpo, marco, r);
+}
+
+function montarVideo(cuerpo, r) {
+  const marco = document.createElement("div");
+  marco.className = "marco";
+  const video = document.createElement("video");
+  video.controls = true;
+  video.preload = "metadata";
+  video.playsInline = true;
+  const source = document.createElement("source");
+  source.src = r.ruta;
+  const fallo = () => {
+    marco.remove();
+    if (!cuerpo.querySelector(".aviso.error")) {
+      cuerpo.insertAdjacentHTML("beforeend", avisoHtml(
+        `No se ha podido cargar el vídeo <code>${escapar(r.ruta)}</code>. Comprueba que el archivo existe en esa carpeta, que el nombre coincide exactamente (mayúsculas, tildes, extensión) y que es .mp4 (H.264) o .webm.`, r.ruta, true));
+    }
+  };
+  source.addEventListener("error", fallo);
+  video.addEventListener("error", fallo);
+  video.appendChild(source);
+  marco.appendChild(video);
+  cuerpo.appendChild(marco);
+  if (!esExterna(r.ruta)) verificarLocal(cuerpo, marco, r);
+}
+
+function avisoFallo(cuerpo, marco, r, que) {
+  marco.remove();
+  if (!cuerpo.querySelector(".aviso.error")) {
+    cuerpo.insertAdjacentHTML("beforeend", avisoHtml(
+      `No se ha podido cargar ${que} <code>${escapar(decodeURIComponent(r.ruta))}</code>. Comprueba que el archivo existe y que el nombre coincide exactamente.`, r.ruta, true));
+  }
+}
+
+function montarImagen(cuerpo, r) {
+  const marco = document.createElement("div");
+  marco.className = "marco imagen";
+  const enlace = document.createElement("a");
+  enlace.href = r.ruta; enlace.target = "_blank"; enlace.rel = "noopener";
+  const img = document.createElement("img");
+  img.src = r.ruta; img.alt = r.titulo; img.loading = "lazy";
+  img.addEventListener("error", () => avisoFallo(cuerpo, marco, r, "la imagen"));
+  enlace.appendChild(img);
+  marco.appendChild(enlace);
+  cuerpo.appendChild(marco);
+}
+
+function montarAudio(cuerpo, r) {
+  const marco = document.createElement("div");
+  marco.className = "marco audio";
+  const audio = document.createElement("audio");
+  audio.controls = true; audio.preload = "metadata"; audio.src = r.ruta;
+  audio.addEventListener("error", () => avisoFallo(cuerpo, marco, r, "el audio"));
+  marco.appendChild(audio);
+  cuerpo.appendChild(marco);
+}
+
+// Word, PowerPoint y Excel: se ven con el visor de Microsoft, que necesita
+// que el archivo esté publicado en internet. En local, se descarga.
+function montarOffice(cuerpo, r) {
+  const absoluta = new URL(r.ruta, location.href).href;
+  const publica = location.protocol === "https:" && !/^(localhost|127\.|192\.168\.)/.test(location.hostname);
+  if (publica) {
+    montarIframe(cuerpo, `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(absoluta)}`, r, false);
+  } else {
+    cuerpo.innerHTML = tarjetaEnlace(r, "Los archivos de Word, PowerPoint y Excel se ven dentro del cuaderno cuando está publicado en internet. Aquí puedes descargarlo y abrirlo con su programa.");
+  }
+}
+
+async function verificarLocal(cuerpo, marco, r) {
+  const res = await comprobarLocal(r.ruta);
+  if (res === "no") {
+    clearTimeout(temporizadorCarga);
+    marco.remove();
+    cuerpo.insertAdjacentHTML("beforeend", avisoHtml(
+      `Todavía no existe el archivo <code>${escapar(decodeURIComponent(r.ruta))}</code>. Súbelo a la carpeta de la ficha y vuelve a publicar.`, r.ruta, true));
+  } else if (res === "desconocido" && location.protocol === "file:") {
+    // Abierto con doble clic: no se puede comprobar; se deja una pista discreta
+    cuerpo.insertAdjacentHTML("beforeend",
+      `<div class="aviso solo-interno" style="font-size:.82rem">Si el recurso no aparece, comprueba que <code>${escapar(r.ruta)}</code> existe junto a este index.html.</div>`);
+  }
+}
+
+function avisoHtml(mensaje, ruta, esError) {
+  return `<div class="aviso ${esError ? "error" : ""}">${mensaje}<br>
+    <a class="boton sec" href="${escapar(ruta)}" target="_blank" rel="noopener">Probar a abrir el enlace</a></div>`;
+}
+
+function tarjetaEnlace(r, texto) {
+  return `<div class="tarjeta-enlace">
+    <p>${escapar(texto || "Recurso externo")}<br><small>${escapar(esExterna(r.ruta) ? r.ruta : (r.archivo || decodeURIComponent(r.ruta)))}</small></p>
+    ${esExterna(r.ruta)
+      ? `<a class="boton" href="${escapar(r.ruta)}" target="_blank" rel="noopener">${ICONOS[r.tipo] || "🔗"} Abrir ${NOMBRE_TIPO[r.tipo]?.toLowerCase() || "enlace"}</a>`
+      : `<a class="boton" href="${escapar(r.ruta)}" download>⬇ Descargar ${escapar(r.archivo || "")}</a>`}
+  </div>`;
+}
+
+
+/* =====================================================================
+   8. NAVEGACIÓN (enlace directo a cada ficha: index.html#ficha/ID)
+   ===================================================================== */
+function leerHash() {
+  const m = location.hash.match(/^#ficha\/(.+)$/);
+  const id = m ? decodeURIComponent(m[1]) : null;
+  if (id !== estado.fichaId) {
+    estado.fichaId = FICHAS.some(f => f.id === id) ? id : null;
+    estado.pestana = "resumen";
+    estado.recursoIdx = 0;
+  }
+  pintarLista();
+  pintarFicha();
+}
+
+function abrirFicha(id) {
+  if (location.hash === `#ficha/${encodeURIComponent(id)}`) return;
+  location.hash = `ficha/${encodeURIComponent(id)}`;
+  window.scrollTo({ top: 0 });
+}
+
+function cerrarFicha() {
+  if (history.length > 1 && location.hash) history.back();
+  else location.hash = "";
+}
+
+
+/* =====================================================================
+   9. MODO FAMILIA
+   ===================================================================== */
+function aplicarModoFamilia(activo, guardar = true) {
+  estado.modoFamilia = activo;
+  document.body.classList.toggle("modo-familia", activo);
+  $("#btnModoFamilia").setAttribute("aria-pressed", activo);
+  if (guardar) {
+    try { localStorage.setItem(CONFIG.claveModoFamilia, activo ? "1" : "0"); } catch (e) {}
+  }
+  estado.recursoIdx = 0;
+  pintarLista();
+  pintarFicha();
+}
+
+
+/* =====================================================================
+   10. EVENTOS E INICIO
+   ===================================================================== */
+function refrescarTodo() { pintarFiltros(); pintarLista(); pintarFicha(); }
+
+// Buscador instantáneo
+$("#busqueda").addEventListener("input", e => {
+  estado.busqueda = e.target.value;
+  pintarFiltros();
+  pintarLista();
+});
+
+// Un único manejador de clics para toda la página
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button");
+  if (!t) return;
+
+  if (t.matches(".tarjeta")) return abrirFicha(t.dataset.id);
+  if (t.id === "btnVolver") return cerrarFicha();
+  if (t.id === "btnModoFamilia") return aplicarModoFamilia(!estado.modoFamilia);
+
+  if (t.dataset.area !== undefined) {
+    estado.area = t.dataset.area || null;
+    return refrescarTodo();
+  }
+  if (t.dataset.etq !== undefined) {
+    estado.etiqueta = estado.etiqueta === t.dataset.etq ? null : t.dataset.etq;
+    $("#detEtiquetas").open = true;
+    return refrescarTodo();
+  }
+  if (t.dataset.aud) {
+    estado.audiencia = t.dataset.aud;
+    estado.recursoIdx = 0;
+    return refrescarTodo();
+  }
+  if (t.id === "btnLimpiar") {
+    Object.assign(estado, { area: null, etiqueta: null, busqueda: "", audiencia: "todos" });
+    $("#busqueda").value = "";
+    return refrescarTodo();
+  }
+  if (t.dataset.pestana) {
+    estado.pestana = t.dataset.pestana;
+    return pintarFicha();
+  }
+  if (t.dataset.rec !== undefined) {
+    estado.recursoIdx = Number(t.dataset.rec);
+    document.querySelectorAll(".recurso-tab").forEach(b => b.setAttribute("aria-selected", b === t));
+    const ficha = FICHAS.find(f => f.id === estado.fichaId);
+    return pintarVisor(recursosVisibles(ficha)[estado.recursoIdx]);
+  }
+  if (t.id === "btnCopiar") {
+    const ficha = FICHAS.find(f => f.id === estado.fichaId);
+    const ok = await copiarTexto(textoPautas(ficha));
+    if (ok) {
+      t.classList.add("copiado");
+      t.textContent = "✓ Pautas copiadas";
+      aviso("Pautas copiadas al portapapeles");
+      setTimeout(() => { t.classList.remove("copiado"); t.textContent = "📋 Copiar pautas"; }, 2000);
+    } else {
+      aviso("No se pudo copiar. Selecciona el texto manualmente.");
+    }
+  }
+});
+
+// Atajo: «/» para ir al buscador
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+    e.preventDefault();
+    $("#busqueda").focus();
+  }
+});
+
+window.addEventListener("hashchange", leerHash);
+
+// Inicio
+(function iniciar() {
+  let guardado = false;
+  try { guardado = localStorage.getItem(CONFIG.claveModoFamilia) === "1"; } catch (e) {}
+  estado.modoFamilia = guardado;
+  document.body.classList.toggle("modo-familia", guardado);
+  $("#btnModoFamilia").setAttribute("aria-pressed", guardado);
+  pintarFiltros();
+  leerHash();
+  // En escritorio, si no hay ficha en la URL, abre la primera
+  if (!estado.fichaId && !esMovil() && FICHAS.length) abrirFicha(FICHAS[0].id);
+})();
+</script>
+</body>
+</html>
