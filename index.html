@@ -270,6 +270,43 @@ details.etiquetas[open] summary::after{content:" ▾"}
 .tarjeta-enlace{padding:28px 18px;text-align:center}
 .tarjeta-enlace p{color:var(--tinta-suave);word-break:break-all;font-size:.88rem}
 
+/* Botón de inicio (título) */
+.ir-inicio{all:unset;cursor:pointer;display:block;font:inherit;line-height:1.2}
+.ir-inicio:focus-visible{outline:3px solid #7fb3c0;outline-offset:3px;border-radius:6px}
+
+/* Portada */
+.portada{max-width:1100px;margin:0 auto}
+.portada-hero{
+  background:linear-gradient(135deg,var(--acento),#2f6b78);color:#fff;border-radius:20px;
+  padding:clamp(24px,4vw,44px);margin-bottom:24px;box-shadow:var(--sombra);
+}
+body.modo-familia .portada-hero{background:linear-gradient(135deg,#7a4a1c,var(--calido))}
+.portada-kicker{margin:0;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;opacity:.8}
+.portada-hero h2{font-family:var(--fuente-titulo);font-weight:normal;font-size:clamp(1.8rem,4vw,2.8rem);margin:6px 0 14px;line-height:1.1}
+.portada-cifras{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.portada-cifras span{background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-size:.9rem}
+.portada-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.area-tarjeta{
+  background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);
+  box-shadow:var(--sombra);overflow:hidden;border-top:5px solid var(--c);
+}
+.area-cab{
+  all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px 10px;width:100%;box-sizing:border-box;
+}
+.area-cab:hover .area-nombre{color:var(--c)}
+.area-icono{font-size:1.7rem;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--c) 12%,white)}
+.area-nombre{display:block;font-weight:700;font-size:1.05rem;line-height:1.25}
+.area-num{display:block;font-size:.8rem;color:var(--tinta-suave)}
+.area-tarjeta ul{list-style:none;margin:0;padding:0 10px 12px}
+.area-tarjeta li button{
+  all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;
+  font-size:.92rem;line-height:1.3;
+}
+.area-tarjeta li button:hover{background:var(--bg)}
+.area-tarjeta li button.ver-mas{color:var(--c);font-weight:600}
+.portada-ayuda{margin:24px 4px 0;color:var(--tinta-suave);font-size:.9rem}
+
 /* Estado vacío */
 .vacio{
   max-width:520px;margin:10vh auto;text-align:center;color:var(--tinta-suave);
@@ -319,6 +356,8 @@ body.modo-familia.viendo-ficha .volver{display:inline-flex}
   .panel-ficha{padding:16px 14px 48px}
   body.viendo-ficha .panel-lista{display:none}
   body:not(.viendo-ficha) .panel-ficha{display:none}
+  body.en-portada .panel-lista{display:none}
+  body.en-portada:not(.viendo-ficha) .panel-ficha{display:block}
   .volver{display:inline-flex}
   .bloques{grid-template-columns:1fr}
   .bloque{padding:16px}
@@ -337,7 +376,7 @@ body.modo-familia.viendo-ficha .volver{display:inline-flex}
      CABECERA: título, buscador y Modo Familia
      ===================================================================== -->
 <header class="cabecera">
-  <h1>Cuaderno de Trabajo<small>Clínico y de Psicoeducación</small></h1>
+  <h1><button id="btnInicio" class="ir-inicio" title="Ir a la portada">Cuaderno de Trabajo<small>Clínico y de Psicoeducación</small></button></h1>
   <div class="buscador">
     <input id="busqueda" type="search" placeholder="Buscar en fichas, pautas, etiquetas…" autocomplete="off" aria-label="Buscar">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -379,7 +418,8 @@ body.modo-familia.viendo-ficha .volver{display:inline-flex}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="catalogo.js"></script>
+<!-- Carga el catálogo evitando la caché, para ver siempre lo último que has subido -->
+<script>document.write('<script src="catalogo.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 /* =====================================================================
    1. DATOS
@@ -398,8 +438,6 @@ const FICHAS = Array.isArray(window.FICHAS) ? window.FICHAS : [];
 const CONFIG = {
   // Segundos de espera antes de avisar de que un recurso tarda en cargar
   segundosAvisoCarga: 8,
-  // Clave para recordar el Modo Familia en este navegador
-  claveModoFamilia: "cuaderno.modoFamilia",
   // Orden preferente de áreas en los filtros (las que no estén van al final)
   ordenAreas: ["Funciones ejecutivas", "Lectoescritura", "Cálculo", "Atención y regulación", "Familias y entorno", "Coordinación escolar"]
 };
@@ -418,6 +456,7 @@ const estado = {
   etiqueta: null,
   audiencia: "todos",      // "todos" | "interno" | "familias"
   modoFamilia: false,
+  portada: true,           // se abre siempre en la portada
   fichaId: null,
   pestana: "resumen",      // "resumen" | "recursos"
   recursoIdx: 0
@@ -548,7 +587,8 @@ function fichasFiltradas() {
     if (estado.area && f.area !== estado.area) return false;
     if (estado.etiqueta && !(f.etiquetas || []).includes(estado.etiqueta)) return false;
     if (!terminos.length) return true;
-    const campos = [f.titulo, f.area, (f.etiquetas || []).join(" "), (f.pautasFamilia || []).join(" ")];
+    const campos = [f.titulo, f.area, (f.etiquetas || []).join(" "), (f.pautasFamilia || []).join(" "),
+      recursosVisibles(f).map(r => `${r.titulo} ${r.archivo || ""}`).join(" ")];
     if (!estado.modoFamilia) {
       campos.push(f.baseTeorica, f.cosechaPropia, [].concat(f.erroresEvitar || []).join(" "));
     }
@@ -623,6 +663,7 @@ function pintarFicha() {
     return;
   }
   if (!ficha) {
+    if (estado.portada) return pintarPortada(panel);
     panel.innerHTML = `<div class="vacio">
       <h2>Elige una ficha</h2>
       <p>Busca por tema, área o etiqueta en el panel de la izquierda. Activa el <strong>Modo Familia</strong> para enseñar solo las pautas y los recursos pensados para familias.</p>
@@ -700,6 +741,71 @@ function textoPautas(ficha) {
   return `${ficha.titulo}\n\n` + (ficha.pautasFamilia || []).map((p, i) => `${i + 1}. ${p}`).join("\n");
 }
 
+
+/* =====================================================================
+   6b. PORTADA (pantalla de inicio)
+   ===================================================================== */
+const COLORES_AREA = ["#1f4e5a", "#b5651d", "#5b7f4b", "#7a4a9c", "#9b2c2c", "#2f6b8a", "#8a6d1f", "#4a5a6a"];
+const ICONO_AREA = [
+  [/ejecutiv|organiza|planific/, "🧭"], [/lect|escrit|lengua|ortogra/, "📖"], [/c[aá]lculo|matem|n[uú]mer/, "🔢"],
+  [/atenci|regula|emoci/, "🎯"], [/famil|entorno|casa/, "🏡"], [/coordina|escuel|colegio|aula/, "🏫"],
+  [/psicoeduc|gu[ií]a|concept/, "💡"], [/social|conduct/, "🤝"]
+];
+function iconoArea(nombre) {
+  const n = normalizar(nombre);
+  const par = ICONO_AREA.find(([re]) => re.test(n));
+  return par ? par[1] : "📁";
+}
+
+function pintarPortada(panel) {
+  const porArea = new Map();
+  FICHAS.forEach(f => {
+    if (!porArea.has(f.area)) porArea.set(f.area, []);
+    porArea.get(f.area).push(f);
+  });
+  const areas = [...porArea.keys()].sort((a, b) => {
+    const ia = CONFIG.ordenAreas.indexOf(a), ib = CONFIG.ordenAreas.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, "es");
+  });
+  const nRec = FICHAS.reduce((n, f) => n + recursosVisibles(f).length, 0);
+
+  panel.innerHTML = `
+    <section class="portada">
+      <div class="portada-hero">
+        <p class="portada-kicker">${estado.modoFamilia ? "👪 Modo familia" : "Mi cuaderno de trabajo"}</p>
+        <h2>${estado.modoFamilia ? "Pautas y recursos para casa" : "Clínico y de Psicoeducación"}</h2>
+        <p class="portada-cifras">
+          <span><strong>${FICHAS.length}</strong> fichas</span>
+          <span><strong>${nRec}</strong> recursos${estado.modoFamilia ? " para familias" : ""}</span>
+          <span><strong>${areas.length}</strong> áreas</span>
+        </p>
+      </div>
+
+      <div class="portada-areas">
+        ${areas.map((a, i) => {
+          const fichas = porArea.get(a);
+          const color = COLORES_AREA[i % COLORES_AREA.length];
+          return `<article class="area-tarjeta" style="--c:${color}">
+            <button class="area-cab" data-ir-area="${escapar(a)}">
+              <span class="area-icono">${iconoArea(a)}</span>
+              <span><span class="area-nombre">${escapar(a)}</span>
+              <span class="area-num">${fichas.length} ficha${fichas.length === 1 ? "" : "s"}</span></span>
+            </button>
+            <ul>${fichas.slice(0, 5).map(f =>
+              `<li><button data-abrir="${escapar(f.id)}">${escapar(f.titulo)}</button></li>`).join("")}
+              ${fichas.length > 5 ? `<li><button class="ver-mas" data-ir-area="${escapar(a)}">Ver las ${fichas.length} →</button></li>` : ""}
+            </ul>
+          </article>`;
+        }).join("")}
+      </div>
+
+      <p class="portada-ayuda solo-interno">
+        Pulsa un área para ver sus fichas, o escribe en el buscador. Para enseñar algo en sesión, activa
+        <strong>Modo Familia</strong>: solo verás las pautas y lo que está en las carpetas <code>familias/</code>.
+        Para volver aquí, pulsa el título de arriba.
+      </p>
+    </section>`;
+}
 
 /* =====================================================================
    7. VISOR MULTIMEDIA
@@ -908,9 +1014,11 @@ function leerHash() {
   const id = m ? decodeURIComponent(m[1]) : null;
   if (id !== estado.fichaId) {
     estado.fichaId = FICHAS.some(f => f.id === id) ? id : null;
+    if (estado.fichaId) estado.portada = false;
     estado.pestana = "resumen";
     estado.recursoIdx = 0;
   }
+  document.body.classList.toggle("en-portada", estado.portada && !estado.fichaId);
   pintarLista();
   pintarFicha();
 }
@@ -919,6 +1027,26 @@ function abrirFicha(id) {
   if (location.hash === `#ficha/${encodeURIComponent(id)}`) return;
   location.hash = `ficha/${encodeURIComponent(id)}`;
   window.scrollTo({ top: 0 });
+}
+
+function irAInicio() {
+  Object.assign(estado, { portada: true, area: null, etiqueta: null, busqueda: "", audiencia: "todos" });
+  $("#busqueda").value = "";
+  if (location.hash) history.pushState(null, "", location.pathname + location.search);
+  estado.fichaId = null;
+  document.body.classList.remove("viendo-ficha");
+  pintarFiltros();
+  leerHash();
+  window.scrollTo({ top: 0 });
+}
+
+function irAArea(area) {
+  estado.area = area;
+  estado.portada = false;
+  if (location.hash) history.pushState(null, "", location.pathname + location.search);
+  estado.fichaId = null;
+  pintarFiltros();
+  leerHash();
 }
 
 function cerrarFicha() {
@@ -930,13 +1058,10 @@ function cerrarFicha() {
 /* =====================================================================
    9. MODO FAMILIA
    ===================================================================== */
-function aplicarModoFamilia(activo, guardar = true) {
+function aplicarModoFamilia(activo) {
   estado.modoFamilia = activo;
   document.body.classList.toggle("modo-familia", activo);
   $("#btnModoFamilia").setAttribute("aria-pressed", activo);
-  if (guardar) {
-    try { localStorage.setItem(CONFIG.claveModoFamilia, activo ? "1" : "0"); } catch (e) {}
-  }
   estado.recursoIdx = 0;
   pintarLista();
   pintarFicha();
@@ -951,6 +1076,11 @@ function refrescarTodo() { pintarFiltros(); pintarLista(); pintarFicha(); }
 // Buscador instantáneo
 $("#busqueda").addEventListener("input", e => {
   estado.busqueda = e.target.value;
+  if (estado.portada && estado.busqueda) {   // al buscar, se deja la portada para ver resultados
+    estado.portada = false;
+    document.body.classList.remove("en-portada");
+    if (!estado.fichaId) pintarFicha();
+  }
   pintarFiltros();
   pintarLista();
 });
@@ -961,11 +1091,16 @@ document.addEventListener("click", async e => {
   if (!t) return;
 
   if (t.matches(".tarjeta")) return abrirFicha(t.dataset.id);
+  if (t.dataset.abrir) return abrirFicha(t.dataset.abrir);
+  if (t.dataset.irArea) return irAArea(t.dataset.irArea);
+  if (t.id === "btnInicio") return irAInicio();
   if (t.id === "btnVolver") return cerrarFicha();
   if (t.id === "btnModoFamilia") return aplicarModoFamilia(!estado.modoFamilia);
 
   if (t.dataset.area !== undefined) {
     estado.area = t.dataset.area || null;
+    estado.portada = false;
+    document.body.classList.remove("en-portada");
     return refrescarTodo();
   }
   if (t.dataset.etq !== undefined) {
@@ -1019,15 +1154,10 @@ window.addEventListener("hashchange", leerHash);
 
 // Inicio
 (function iniciar() {
-  let guardado = false;
-  try { guardado = localStorage.getItem(CONFIG.claveModoFamilia) === "1"; } catch (e) {}
-  estado.modoFamilia = guardado;
-  document.body.classList.toggle("modo-familia", guardado);
-  $("#btnModoFamilia").setAttribute("aria-pressed", guardado);
+  // Siempre empieza en la portada, con el Modo Familia apagado
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   pintarFiltros();
   leerHash();
-  // En escritorio, si no hay ficha en la URL, abre la primera
-  if (!estado.fichaId && !esMovil() && FICHAS.length) abrirFicha(FICHAS[0].id);
 })();
 </script>
 </body>
