@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorganización neurocognitiva del lenguaje · Enfoque transmodal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#ffffff; --ink:#1d2330; --muted:#5d6475; --line:#e3dfd6;
+  --accent:#3b4cca; --accent-soft:#eceefc;
+  --azul:#2f6fdb; --azul-s:#e7f0ff;
+  --rojo:#d64545; --rojo-s:#fdecec;
+  --verde:#2e9a63; --verde-s:#e5f6ed;
+  --ambar:#c98a12; --ambar-s:#fdf4e1;
+  --morado:#7b4fc9; --morado-s:#f1ebfc;
+  --norm:#2f6fdb; --comp:#2e9a63;
+  --radius:14px; --shadow:0 1px 2px rgba(20,25,40,.05),0 6px 20px rgba(20,25,40,.06);
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+[data-theme="dark"]{
+  --bg:#14171f; --paper:#1c202b; --ink:#e8eaf0; --muted:#9aa1b2; --line:#2c3240;
+  --accent:#8c99ff; --accent-soft:#252a45;
+  --azul-s:#1d2a44; --rojo-s:#3a2024; --verde-s:#1b3328; --ambar-s:#372c17; --morado-s:#2b2240;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:270px 1fr;max-width:1280px;margin:0 auto;gap:40px;padding:0 24px}
+/* ---------- Sidebar ---------- */
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 0 24px}
+.toc .brand{font:700 13px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{margin:2px 0}
+.toc a{display:block;padding:7px 12px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:14.5px;border-left:3px solid transparent}
+.toc a:hover{background:var(--paper);color:var(--ink)}
+.toc a.active{background:var(--paper);color:var(--ink);border-left-color:var(--accent);font-weight:600;box-shadow:var(--shadow)}
+.toc .sub a{padding-left:26px;font-size:13.5px}
+.toc .tools{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 13px var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* ---------- Main ---------- */
+main{padding:40px 0 100px;min-width:0}
+header.hero{background:linear-gradient(135deg,#2a3170 0%,#3b4cca 55%,#5b6cf0 100%);color:#fff;border-radius:22px;padding:48px 44px;position:relative;overflow:hidden;margin-bottom:36px}
+header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+.hero .kicker{font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.hero h1{font:700 clamp(30px,4.2vw,46px)/1.1 var(--serif);margin:12px 0 14px;max-width:780px}
+.hero p{max-width:680px;font-size:17px;opacity:.92;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:500}
+section.sec{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:38px 42px;margin-bottom:28px;box-shadow:var(--shadow)}
+.sec-num{font:600 12.5px var(--mono);color:var(--accent);letter-spacing:.06em}
+h2{font:700 30px/1.2 var(--serif);margin:6px 0 18px}
+h3{font:700 21px/1.3 var(--serif);margin:30px 0 10px}
+h4{font:700 14px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:5px 0}
+strong{font-weight:650}
+.lead{font-size:18px;color:var(--muted)}
+/* callouts */
+.call{border-radius:12px;padding:16px 20px;margin:18px 0;border:1px solid var(--line);background:var(--bg)}
+.call .ttl{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.call.sci{background:var(--accent-soft);border-color:transparent}.call.sci .ttl{color:var(--accent)}
+.call.key{background:var(--ambar-s);border-color:transparent}.call.key .ttl{color:var(--ambar)}
+.call.tdah{background:var(--rojo-s);border-color:transparent}.call.tdah .ttl{color:var(--rojo)}
+.call.ok{background:var(--verde-s);border-color:transparent}.call.ok .ttl{color:var(--verde)}
+blockquote.quote{margin:24px 0;padding:26px 30px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;font:500 19px/1.55 var(--serif)}
+.formula{font:600 15px var(--mono);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 16px}
+.formula span.t{background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:7px}
+.formula .op{color:var(--muted)}
+/* loop diagram */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px;position:relative}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.step .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px var(--sans);margin-bottom:10px}
+.step b{display:block;font-size:15px;margin-bottom:4px}
+.step small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px;z-index:1}
+.loop-return{text-align:center;color:var(--muted);font-size:13px;margin-bottom:8px}
+/* strategy diagram */
+.strategy{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.strat{border-radius:14px;padding:22px;border:2px solid}
+.strat.n{border-color:var(--norm);background:var(--azul-s)}
+.strat.c{border-color:var(--comp);background:var(--verde-s)}
+.strat .tag{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.strat.n .tag{color:var(--norm)}.strat.c .tag{color:var(--comp)}
+.strat h3{margin:4px 0 10px;font-size:22px}
+.strat ul{margin:0}
+.virtuous{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:12px;padding:16px 20px;border:1px solid var(--line)}
+.virtuous .ico{font-size:28px}
+/* Levelt */
+.levelt{display:flex;flex-direction:column;gap:0;margin:16px 0 20px;max-width:560px}
+.lv{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.lv b{font-size:14.5px}.lv span{font-size:13.5px;color:var(--muted)}
+.lv-arrow{text-align:center;color:var(--muted);line-height:1.4;font-size:14px}
+.lv.break{border-color:var(--rojo);background:var(--rojo-s)}
+/* Process tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 24px;position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+.tab{font:600 14px var(--sans);padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;display:flex;gap:7px;align-items:center}
+.tab[aria-selected="true"]{color:#fff;border-color:transparent}
+.tab[data-c="ambar"][aria-selected="true"]{background:var(--ambar)}
+.tab[data-c="azul"][aria-selected="true"]{background:var(--azul)}
+.tab[data-c="rojo"][aria-selected="true"]{background:var(--rojo)}
+.tab[data-c="morado"][aria-selected="true"]{background:var(--morado)}
+.panel{display:none}.panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.subtabs{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px;width:max-content;max-width:100%;flex-wrap:wrap;margin:8px 0 18px}
+.subtab{font:600 13.5px var(--sans);padding:7px 14px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.subtab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.sp{display:none}.sp.on{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--paper)}
+.card h4{margin-top:0}
+.ex{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:12px 0}
+.ex b{display:block}
+.ex em{color:var(--muted)}
+.test{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.test:last-child{border-bottom:0}
+.test .name{font:700 14px var(--sans)}
+.hyb{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.hyb .card.n{border-top:4px solid var(--norm)}
+.hyb .card.c{border-top:4px solid var(--comp)}
+.hyb .card .tag{font:700 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.hyb .n .tag{color:var(--norm)}.hyb .c .tag{color:var(--comp)}
+/* matrix table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--bg);font:700 12.5px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+th.n{color:var(--norm)}th.c{color:var(--comp)}
+td:first-child{font-weight:700;width:150px}
+tr:last-child td{border-bottom:0}
+/* session */
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 26px}
+.ficha .card .k{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.ficha .card .v{font-size:15px;margin-top:4px}
+.cards3{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tcard{font:600 13px var(--sans);padding:5px 10px;border-radius:7px;color:#fff}
+.tcard.azul{background:var(--azul)}.tcard.rojo{background:var(--rojo)}.tcard.verde{background:var(--verde)}
+.timeline-bar{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:10px 0 6px;box-shadow:var(--shadow)}
+.timeline-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px var(--sans);transition:filter .2s;cursor:pointer;position:relative}
+.timeline-bar div:hover{filter:brightness(1.1)}
+.timeline-bar div.cur{outline:3px solid var(--ink);outline-offset:-3px}
+.tl-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:22px}
+.bloque{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.bloque .min{font:700 22px var(--serif);text-align:center;border-radius:12px;padding:10px 0;color:#fff;height:max-content}
+.bloque .min small{display:block;font:600 11px var(--sans);opacity:.85}
+.bloque h3{margin:0 0 6px}
+.bloque .obj{color:var(--muted);margin-bottom:10px}
+.dialog{background:var(--bg);border-radius:12px;padding:12px 16px;margin:10px 0;font-style:italic;position:relative}
+.dialog::before{content:"💬";font-style:normal;margin-right:8px}
+.mesa{border:2px dashed var(--line);border-radius:14px;padding:18px;margin:14px 0;background:var(--bg)}
+.mesa .lbl{font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:12px}
+.mesa-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pieza{border-radius:10px;padding:12px 16px;color:#fff;text-align:center;min-width:150px;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:grab;user-select:none}
+.pieza b{display:block;font-size:16px}.pieza small{opacity:.85;font-size:12px}
+.pieza.azul{background:var(--azul)}.pieza.rojo{background:var(--rojo)}.pieza.verde{background:var(--verde)}
+.pieza.dragging{opacity:.5}
+.mesa-arrow{color:var(--muted);font-size:20px}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.ba{border-radius:12px;padding:14px 16px;font-style:italic}
+.ba .k{font:700 11.5px var(--sans);font-style:normal;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+.ba.antes{background:var(--rojo-s)}.ba.antes .k{color:var(--rojo)}
+.ba.despues{background:var(--verde-s)}.ba.despues .k{color:var(--verde)}
+/* timer */
+.timer{position:fixed;right:20px;bottom:20px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;width:280px;z-index:50;display:none}
+.timer.on{display:block}
+.timer .blk{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.timer .name{font:700 16px var(--serif);margin:2px 0 6px}
+.timer .clock{font:700 40px var(--mono);letter-spacing:-.02em}
+.timer .prog{height:6px;background:var(--bg);border-radius:6px;overflow:hidden;margin:8px 0 12px}
+.timer .prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .5s linear}
+.timer .row{display:flex;gap:6px}
+.timer .row .btn{flex:1;padding:7px 6px}
+.timer .x{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.timer.alert{animation:pulse 1s ease 3}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(59,76,202,.35)}}
+.refs li{font-size:14.5px;color:var(--muted)}
+.refs li b{color:var(--ink)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+.menu-btn{display:none}
+/* responsive */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;padding:0 14px}
+  nav.toc{position:fixed;left:0;top:0;width:280px;background:var(--bg);z-index:60;padding:24px 18px;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  nav.toc.open{transform:none}
+  .menu-btn{display:block;position:fixed;left:14px;top:14px;z-index:55}
+  main{padding-top:64px}
+  section.sec{padding:26px 20px}
+  header.hero{padding:34px 24px}
+  .loop{grid-template-columns:1fr 1fr}
+  .step:nth-child(2)::after{display:none}
+  .strategy,.grid2,.hyb,.before-after,.ficha{grid-template-columns:1fr}
+  .test{grid-template-columns:1fr;gap:4px}
+}
+/* print */
+@media print{
+  body{background:#fff;font-size:11pt}
+  .layout{display:block;padding:0}
+  nav.toc,.menu-btn,.tabs,.subtabs,.timer,.no-print{display:none!important}
+  .panel,.sp{display:block!important}
+  .panel{break-before:page}
+  section.sec{box-shadow:none;border:0;padding:0 0 10px;break-inside:auto}
+  header.hero{background:#2a3170!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .call,.strat,.timeline-bar div,.min,.pieza,.tcard,.ba{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sp::before{content:attr(data-title);display:block;font:700 12pt var(--sans);margin:14px 0 6px;color:#555;text-transform:uppercase;letter-spacing:.05em}
+}
+</style>
+</head>
+<body>
+<button class="btn menu-btn" id="menuBtn" aria-label="Abrir índice">☰ Índice</button>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <div class="brand">Apuntes clínicos · Lenguaje</div>
+  <ol>
+    <li><a href="#marco">1. Marco: el bucle transmodal</a></li>
+    <li><a href="#estrategia">2. Normalización vs. compensación</a></li>
+    <li><a href="#procesos">3. Los procesos, uno a uno</a></li>
+    <li class="sub"><a href="#procesos" data-go="perc">Perceptivos y MT verbal</a></li>
+    <li class="sub"><a href="#procesos" data-go="lex">Léxicos</a></li>
+    <li class="sub"><a href="#procesos" data-go="sint">Sintácticos</a></li>
+    <li class="sub"><a href="#procesos" data-go="sem">Semánticos y síntesis</a></li>
+    <li><a href="#matriz">4. Matriz de hibridación</a></li>
+    <li><a href="#sesion">5. Sesión tipo (45 min)</a></li>
+    <li><a href="#cierre">6. Conclusión y epílogo</a></li>
+    <li><a href="#refs">Referencias</a></li>
+  </ol>
+  <div class="tools">
+    <button class="btn primary" id="openTimer">⏱ Modo sesión</button>
+    <button class="btn" id="themeBtn">◐ Tema</button>
+    <button class="btn" onclick="window.print()">🖨 Imprimir</button>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">Documento clínico · Adolescentes y TDAH</div>
+  <h1>Reorganización neurocognitiva del lenguaje</h1>
+  <p>El enfoque transmodal (oral → escrito → oral) para intervenir en dificultades del lenguaje a partir de los 12 años: fundamentos, evaluación por procesos, hibridación terapéutica y una sesión tipo lista para usar.</p>
+  <div class="chips">
+    <span class="chip">🧠 Perceptivo</span><span class="chip">🔤 Léxico</span><span class="chip">📐 Sintáctico</span><span class="chip">📑 Semántico</span><span class="chip">🛠️ Normalización + Compensación</span>
+  </div>
+</header>
+
+<!-- ============ 1. MARCO ============ -->
+<section class="sec" id="marco">
+  <div class="sec-num">01</div>
+  <h2>El marco metodológico: el bucle transmodal</h2>
+  <p class="lead">La propuesta se apoya en un principio neurocognitivo sólido: <strong>el soporte visual y la descarga cognitiva</strong>.</p>
+
+  <p>El lenguaje oral es efímero y se procesa en tiempo real, lo que satura la memoria de trabajo de un chaval con dificultades. Al pasar su producción a <strong>lo escrito</strong>, un estímulo auditivo-temporal se convierte en uno visual-espacial. Así puede aplicar la <strong>metacognición</strong> sobre su propio discurso y liberar funciones ejecutivas para planificar y corregir antes de volver a automatizarlo en el habla.</p>
+
+  <div class="loop">
+    <div class="step"><div class="n" style="background:var(--ambar)">1</div><b>Escucha y registro</b><small>Se captura su lenguaje oral real, con sus quiebres sintácticos y su pobreza léxica.</small></div>
+    <div class="step"><div class="n" style="background:var(--azul)">2</div><b>Externalización visual</b><small>Se plasma en papel. El error deja de ser un fallo volátil y pasa a ser un objeto modificable sobre la mesa.</small></div>
+    <div class="step"><div class="n" style="background:var(--morado)">3</div><b>Manipulación y metacognición</b><small>Tareas manipulativas, rutinas de pensamiento (compensación) y expansión de esqueletos sintácticos (normalización).</small></div>
+    <div class="step"><div class="n" style="background:var(--verde)">4</div><b>Interiorización</b><small>Vuelve a leer y expresar oralmente la estructura corregida: se consolidan y automatizan nuevas rutas.</small></div>
+  </div>
+  <div class="loop-return">↺ el ciclo se repite con producciones cada vez más complejas</div>
+
+  <div class="call sci">
+    <div class="ttl">🔬 Fundamentación</div>
+    <ul>
+      <li><strong>Teoría de la carga cognitiva (Sweller).</strong> El procesamiento lingüístico oral satura la memoria de trabajo (MT). Externalizar la producción verbal a un formato gráfico <em>fija</em> el estímulo y reduce esa carga.</li>
+      <li><strong>La escritura como espejo metacognitivo.</strong> Al ralentizar el tempo del lenguaje, los procesos de monitorización (córtex prefrontal) pueden analizar el <em>output</em> sin la presión del tiempo real del habla.</li>
+      <li><strong>Retorno a lo oral.</strong> El paso final consolida la huella motora y articulatoria modificada y favorece la transferencia entre modalidades.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2. ESTRATEGIA ============ -->
+<section class="sec" id="estrategia">
+  <div class="sec-num">02</div>
+  <h2>El núcleo de la terapia: normalización vs. compensación</h2>
+  <p class="lead">Es la distinción clínica más potente del enfoque y la clave del éxito a largo plazo. <strong>La normalización estira la liga biológica; la compensación construye el puente donde la liga ya no llega.</strong></p>
+
+  <div class="strategy">
+    <div class="strat n">
+      <div class="tag">Restaurar la ruta</div>
+      <h3>Normalización</h3>
+      <p>Estimulación diana de las redes deficitarias (fluidez, emparejamiento sintáctico…), asumiendo que, con práctica, el cerebro optimizará la ruta afectada. Busca la <strong>rehabilitación funcional</strong>.</p>
+      <ul><li>Estimulación diana de la ruta</li><li>Alta carga de repetición</li><li>Busca plasticidad funcional</li></ul>
+    </div>
+    <div class="strat c">
+      <div class="tag">Bypass cognitivo</div>
+      <h3>Compensación</h3>
+      <p>Cuando la vía natural ha tocado techo (por edad o afectación), se diseñan <strong>andamios externos</strong> y se reclutan funciones cognitivas preservadas (razonamiento lógico, memoria visual, organización espacial) para que hagan el trabajo del lenguaje, casi como si resolvieran un problema matemático.</p>
+      <ul><li>Reclutar funciones intactas</li><li>Usar andamios externos</li><li>Automatizar rutinas lógicas</li></ul>
+    </div>
+  </div>
+
+  <h3>Ejemplo de compensación: el esqueleto de definición</h3>
+  <p>Si tiene que definir <em>democracia</em>, en lugar de dejar que busque a ciegas, se le da una rutina visual explícita (autoinstrucciones):</p>
+  <div class="formula"><span class="op">DEFINICIÓN =</span><span class="t">Categoría general · ¿Qué es?</span><span class="op">+</span><span class="t">Función · ¿Para qué sirve?</span><span class="op">+</span><span class="t">Ejemplo</span></div>
+
+  <div class="virtuous">
+    <div class="ico">♻️</div>
+    <div><strong>El círculo virtuoso.</strong> Las estrategias de compensación dan seguridad y reducen la ansiedad; eso libera carga cognitiva, lo que a su vez <strong>hace que la normalización funcione mejor</strong>. No son enfoques rivales: se alimentan entre sí.</div>
+  </div>
+</section>
+
+<!-- ============ 3. PROCESOS ============ -->
+<section class="sec" id="procesos">
+  <div class="sec-num">03</div>
+  <h2>Los procesos, uno a uno</h2>
+  <p class="lead">Para cada proceso: base teórica, cómo evaluarlo y cómo intervenir. Para intervenir con precisión hay que aislar dónde se rompe la cadena de procesamiento.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-c="ambar" data-p="perc" aria-selected="true">🧠 Perceptivos</button>
+    <button class="tab" role="tab" data-c="azul" data-p="lex" aria-selected="false">🔤 Léxicos</button>
+    <button class="tab" role="tab" data-c="rojo" data-p="sint" aria-selected="false">📐 Sintácticos</button>
+    <button class="tab" role="tab" data-c="morado" data-p="sem" aria-selected="false">📑 Semánticos</button>
+  </div>
+
+  <!-- PERCEPTIVO -->
+  <div class="panel on" id="p-perc">
+    <h3 style="margin-top:0">Procesos perceptivos, conciencia fonológica y memoria de trabajo verbal</h3>
+    <div class="subtabs" role="tablist">
+      <button class="subtab" aria-selected="true" data-s="base">Base teórica</button>
+      <button class="subtab" aria-selected="false" data-s="eval">Evaluación</button>
+      <button class="subtab" aria-selected="false" data-s="int">Intervención</button>
+    </div>
+
+    <div class="sp on" data-s="base" data-title="Base teórica">
+      <p><strong>La base:</strong> el bucle fonológico, el componente de la memoria de trabajo encargado de retener información verbal.</p>
+      <div class="call key">
+        <div class="ttl">⚠️ La realidad clínica: resistencia a partir de los 12 años</div>
+        <p>Con la maduración cortical de la adolescencia temprana, la plasticidad en las áreas perisilvianas izquierdas (área de Wernicke, giro supramarginal) es menor y las rutas de procesamiento están más consolidadas. El entrenamiento fonológico puro (segmentación, inversión de fonemas) ya no automatiza igual que en la infancia. <strong>No es que no sirva: el esfuerzo es mayor para un beneficio menor.</strong></p>
+      </div>
+      <div class="call tdah">
+        <div class="ttl">⚡ La variable TDAH</div>
+        <p>El bucle fonológico no es un almacén estático: es un proceso que depende del control ejecutivo (córtex prefrontal dorsolateral, circuito fronto-estriado). Con un control inhibitorio débil y poca atención sostenida, los estímulos del entorno «borran» el contenido del bucle antes de que la información se procese o pase a la memoria a largo plazo: se <em>evapora</em>.</p>
+      </div>
+      <div class="call ok">
+        <div class="ttl">📌 Implicación clínica</div>
+        <p>En adolescentes y TDAH, la intervención perceptiva no debe ser aislada ni repetitiva. Debe estar <strong>semantizada y apoyada en el canal visual</strong>, como bypass de la debilidad prefrontal.</p>
+      </div>
+    </div>
+
+    <div class="sp" data-s="eval" data-title="Evaluación">
+      <div class="grid2">
+        <div class="card">
+          <h4>👀 Qué observar en sesión</h4>
+          <ul>
+            <li>Pierde el hilo de instrucciones largas o complejas.</li>
+            <li>En dictado o copia omite sílabas o sustituye palabras completas por otras parecidas.</li>
+            <li>Le cuesta mantener la atención si el estímulo es solo auditivo.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🧪 Tareas cualitativas (sin test oficial)</h4>
+          <div class="ex"><b>Repetición de pseudopalabras complejas</b>Que repita palabras inventadas de alta carga fonológica (<em>mestrapolicano</em>). Si falla a partir de 3 sílabas, el almacén fonológico a corto plazo está comprometido.</div>
+          <div class="ex"><b>Interferencia tipo Brown-Peterson (adaptada)</b>Presentar tres palabras, contar hacia atrás de 3 en 3 durante 10 s y luego evocarlas. Mide la vulnerabilidad del bucle ante la distracción (clave en TDAH).</div>
+        </div>
+      </div>
+      <h4>📊 Pruebas estandarizadas</h4>
+      <div class="test"><div class="name">WISC-V</div><div>Índice de <strong>Memoria de Trabajo</strong>: <em>Dígitos</em> (directo/inverso) y <em>Letras y Números</em>. Un rendimiento bajo en dígitos inversos apunta a un fallo en la manipulación dentro del bucle.</div></div>
+      <div class="test"><div class="name">PROLEC-R</div><div><em>Estructuras gramaticales</em>: cómo la MT retiene la frase para asignarle significado.</div></div>
+      <div class="test"><div class="name">ENFEN</div><div><em>Senderos</em>, <em>Anillas</em> e <em>Interferencia</em>: control inhibitorio y resistencia a la interferencia, funciones ejecutivas que impactan en el bucle.</div></div>
+    </div>
+
+    <div class="sp" data-s="int" data-title="Intervención">
+      <div class="hyb">
+        <div class="card n"><div class="tag">Normalización</div><strong>Ráfagas de resistencia auditiva.</strong> Tareas de <em>n-back</em> auditivo verbal con pseudopalabras: estirar la capacidad de retención de fonemas con sobrecarga progresiva.</div>
+        <div class="card c"><div class="tag">Compensación</div><strong>Memoria externa y marcadores visuales.</strong> Sustituir la retención auditiva por códigos de color, pictogramas o anotaciones rápidas de palabras clave. No «retiene» el sonido: ve el símbolo.</div>
+      </div>
+      <div class="virtuous"><div class="ico">♻️</div><div>La compensación visual baja la ansiedad y la frustración (que saturan el TDAH). Con un estado emocional regulado, la corteza prefrontal está más disponible para rentabilizar la normalización.</div></div>
+    </div>
+  </div>
+
+  <!-- LEXICO -->
+  <div class="panel" id="p-lex">
+    <h3 style="margin-top:0">Procesos léxicos: acceso, almacén y comprensión</h3>
+    <div class="subtabs" role="tablist">
+      <button class="subtab" aria-selected="true" data-s="base">Base teórica</button>
+      <button class="subtab" aria-selected="false" data-s="eval">Evaluación</button>
+      <button class="subtab" aria-selected="false" data-s="int">Intervención</button>
+    </div>
+
+    <div class="sp on" data-s="base" data-title="Base teórica">
+      <p>La intervención se divide en dos vías que trabajan en paralelo. Ayuda mapear el problema con el modelo de producción de palabras de <strong>Levelt</strong>:</p>
+      <div class="levelt">
+        <div class="lv"><b>Nivel conceptual / semántico</b><span>el significado</span></div>
+        <div class="lv-arrow">↓</div>
+        <div class="lv"><b>Lema (nivel sintáctico)</b><span>categoría gramatical, género</span></div>
+        <div class="lv-arrow">↓ <span style="color:var(--rojo);font-weight:600">aquí se rompe en los déficits de acceso</span></div>
+        <div class="lv break"><b>Lexema (nivel fonológico)</b><span>los sonidos / la forma escrita</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h4>A · Déficit de acceso (producción)</h4>
+          <p>No siempre es que no conozca la palabra: la <strong>ruta de acceso</strong> está bloqueada o es lenta (fenómeno de «la punta de la lengua»). El concepto está; falla la conexión entre el lema y el lexema.</p>
+          <p style="margin:0">Las tareas de fluidez dirigida crean <strong>rutas colaterales</strong>: cuantas más asociaciones (sinónimos, contrarios, redes visuales), más fácil la evocación.</p>
+        </div>
+        <div class="card">
+          <h4>B · Déficit de almacén (comprensión)</h4>
+          <p>Se apoyan en el contexto y en palabras de alta frecuencia (<em>cosa, eso, hacer</em>). Les faltan <strong>palabras conceptuales y abstractas</strong> (<em>libertad, análisis, consecuencia</em>).</p>
+          <p style="margin:0">Según la <strong>teoría del código dual (Paivio)</strong>, <em>manzana</em> se codifica por vía verbal y visual; <em>justicia</em> solo por vía verbal. Si el sistema lingüístico es débil, la palabra abstracta no se asienta.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp" data-s="eval" data-title="Evaluación">
+      <div class="grid2">
+        <div class="card">
+          <h4>👀 Qué observar en sesión</h4>
+          <ul>
+            <li>Uso masivo de palabras comodín (<em>«el bicho ese», «hizo una cosa»</em>).</li>
+            <li>Pausas largas a mitad de frase y circunloquios (rodeos porque no encuentra la palabra).</li>
+            <li>Comprensión literal: no capta dobles sentidos ni abstracciones.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🧪 Tareas cualitativas</h4>
+          <div class="ex"><b>Fluidez verbal cruzada (1 min cada una)</b>Semántica: «Dime animales». Fonológica: «Dime palabras que empiecen por /m/». Si rinde bien en semántica pero cae en fonológica, el almacén está preservado y fallan las estrategias de búsqueda por código fonológico (prefrontales).</div>
+          <div class="ex"><b>Definición de conceptos abstractos</b>«¿Qué es la <em>generosidad</em>? ¿Y el <em>azar</em>?». Observar si recurre a un ejemplo concreto (<em>«pues cuando le das un euro a uno»</em>) por no poder usar lenguaje categorial.</div>
+        </div>
+      </div>
+      <h4>📊 Pruebas estandarizadas</h4>
+      <div class="test"><div class="name">BLOC-R</div><div>Módulos de <em>Léxico</em> y <em>Semántica</em>.</div></div>
+      <div class="test"><div class="name">Peabody (PPVT-III)</div><div>Vocabulario receptivo (almacén). <strong>Si el Peabody es normal pero la fluidez es baja, el problema es de acceso, no de almacén.</strong></div></div>
+      <div class="test"><div class="name">PROLEC-SE-R</div><div><em>Lectura de pseudopalabras</em> (ruta fonológica) y <em>lectura de palabras</em> (ruta léxica).</div></div>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:10px">Nota: para la fluidez semántica en adolescentes suele tomarse como referencia orientativa unos 15 animales o más por minuto; contrastar siempre con baremos normativos.</p>
+    </div>
+
+    <div class="sp" data-s="int" data-title="Intervención">
+      <h4>Ejercicios de acceso léxico (fluidez)</h4>
+      <div class="ex"><b>Fluidez fonológica con restricciones</b><em>«Dime palabras que empiecen por /p/ pero que no tengan la letra a».</em></div>
+      <div class="ex"><b>Fluidez semántica por redes</b><em>«Cosas que pesen más que un coche»</em> o <em>«cosas que encontrarías en un hospital»</em> (asociación contextualizada).</div>
+      <div class="ex"><b>Evocación por oposición o sinonimia</b>Dar un concepto abstracto (<em>justicia</em>) y buscar su contrario con tiempo límite.</div>
+      <h4>Enriquecimiento conceptual</h4>
+      <p>Dar significado real a los conceptos abstractos haciéndolos pasar por la experiencia y el andamiaje cognitivo (ver el esqueleto de definición en la sección 2).</p>
+      <div class="hyb">
+        <div class="card n"><div class="tag">Normalización</div><strong>Gimnasia de conectividad.</strong> Priming semántico masivo, redes de palabras encadenadas por rasgos fonológicos o morfológicos y tareas de denominación rápida (RAN) contra cronómetro.</div>
+        <div class="card c"><div class="tag">Compensación</div><strong>Andamiaje de categorización.</strong> Automatizar la rutina <em>¿Qué es? + ¿De qué tipo? + ¿Para qué sirve?</em>. En lugar de buscar a ciegas, una ruta lógico-deductiva acorrala el concepto.</div>
+      </div>
+      <div class="virtuous"><div class="ico">♻️</div><div>El esqueleto de definición obliga a evocar palabras de categorías concretas una y otra vez. Esa evocación dirigida acaba <strong>normalizando</strong> y agilizando el acceso léxico automático por puro uso.</div></div>
+    </div>
+  </div>
+
+  <!-- SINTACTICO -->
+  <div class="panel" id="p-sint">
+    <h3 style="margin-top:0">Procesos sintácticos: el esqueleto del lenguaje</h3>
+    <div class="subtabs" role="tablist">
+      <button class="subtab" aria-selected="true" data-s="base">Base teórica</button>
+      <button class="subtab" aria-selected="false" data-s="eval">Evaluación</button>
+      <button class="subtab" aria-selected="false" data-s="int">Intervención</button>
+    </div>
+
+    <div class="sp on" data-s="base" data-title="Base teórica">
+      <p>En lo oral abusamos del contexto y de las frases inacabadas porque el entorno «rellena» la información. En lo escrito eso no es posible; por eso este nivel se vuelve <strong>metacognitivo y ejecutivo</strong>.</p>
+      <div class="grid2">
+        <div class="card"><h4>El almacén sintáctico</h4><p style="margin:0">El cerebro no inventa la gramática en cada frase: usa construcciones prefabricadas, «plantillas» de oraciones (<strong>gramática de construcciones, Goldberg</strong>). Los chavales con dificultades tienen un catálogo muy reducido.</p></div>
+        <div class="card"><h4>Planificación y funciones ejecutivas</h4><p style="margin:0">Organizar una oración compleja o un texto exige secuenciación, memoria de trabajo y flexibilidad: saber qué va primero (sujeto, verbo, complementos).</p></div>
+      </div>
+      <div class="call sci">
+        <div class="ttl">🔬 La sintaxis manipulativa como reductor de carga</div>
+        <p>Con materiales tangibles (tarjetas, colores), el procesamiento sintáctico deja de depender de la MT verbal y pasa a apoyarse en la <strong>percepción espacial y motora</strong>. El chaval «ve» la distancia entre sujeto y verbo y entiende el nexo como el pegamento de la estructura. Lo que se puede tocar se aprende mejor.</p>
+      </div>
+    </div>
+
+    <div class="sp" data-s="eval" data-title="Evaluación">
+      <div class="grid2">
+        <div class="card">
+          <h4>👀 Qué observar en sesión</h4>
+          <ul>
+            <li>Habla telegráfica o frases unidas solo con «y» (polisíndeton infantil).</li>
+            <li>Discordancias de género y número que desaparecen cuando se le pide que corrija conscientemente.</li>
+            <li>No estructura en párrafos: el escrito es un bloque continuo sin puntuación.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🧪 Tareas cualitativas</h4>
+          <div class="ex"><b>Reordenar oraciones pasivas</b>Palabras desordenadas de una pasiva (<em>«el perro / por el gato / fue mordido»</em>). Valorar tiempo de ejecución y tolerancia a la frustración: las pasivas exigen mucho procesamiento sintáctico-espacial.</div>
+          <div class="ex"><b>Combinación de proposiciones</b>«El chaval tiene 13 años» + «tiene TDAH» + «va a terapia» → <em>«El chaval de 13 años que tiene TDAH va a terapia»</em>. Mide la flexibilidad del almacén de esqueletos.</div>
+        </div>
+      </div>
+      <h4>📊 Pruebas estandarizadas</h4>
+      <div class="test"><div class="name">CELF-5</div><div><em>Ensamblaje de oraciones</em> y <em>Formulación de oraciones</em>. De las mejores pruebas para la sintaxis productiva y receptiva en adolescentes.</div></div>
+      <div class="test"><div class="name">PROESC</div><div>Planificación de textos narrativos y expositivos: cómo las funciones ejecutivas organizan el discurso antes de escribir.</div></div>
+    </div>
+
+    <div class="sp" data-s="int" data-title="Intervención">
+      <h4>Intervención manipulativa: de lo concreto a lo abstracto</h4>
+      <div class="ex"><b>Cajas de bloques sintácticos</b>Tarjetas de colores: sujetos en azul, verbos en rojo, objetos en verde. El chaval las mueve y ve cómo cambia el significado. <span class="no-print" style="color:var(--muted)">Prueba a arrastrar las piezas:</span></div>
+      <div class="mesa">
+        <div class="lbl">Mesa de trabajo visual</div>
+        <div class="mesa-row" id="mesaSwap">
+          <div class="pieza azul" draggable="true"><b>María</b><small>Sujeto</small></div>
+          <div class="pieza rojo" draggable="true"><b>saltó a</b><small>Verbo</small></div>
+          <div class="pieza verde" draggable="true"><b>Julia</b><small>Objeto</small></div>
+        </div>
+      </div>
+      <div class="ex"><b>Gimnasia de expansión sintáctica</b>Partir de frases orales simples y pasarlas a lo escrito añadiendo nexos:
+        <ol style="margin-top:8px">
+          <li>Oral: <em>«María es rubia» + «María es alta»</em></li>
+          <li>Escrito: <em>«María es rubia <strong>y</strong> alta»</em></li>
+          <li>Escrito avanzado: <em>«María es rubia, <strong>por lo tanto</strong>, destaca; <strong>además</strong>, es muy alta»</em></li>
+        </ol>
+      </div>
+      <div class="ex"><b>Párrafos con conectores visuales</b>Un banco de conectores (<em>sin embargo, dado que, por el contrario</em>) como piezas de puzle para unir oraciones sueltas y armar un texto.</div>
+      <div class="hyb">
+        <div class="card n"><div class="tag">Normalización</div><strong>Modelado de expansión gramatical.</strong> Añadir constituyentes de forma sistemática: de SN + SV a complementos circunstanciales y subordinadas.</div>
+        <div class="card c"><div class="tag">Compensación</div><strong>Bloques de construcción.</strong> El orden no se decide «de oído» (bucle débil) sino por reglas de encaje visual (corteza occipitoparietal y organización espacial).</div>
+      </div>
+      <div class="virtuous"><div class="ico">♻️</div><div>Manipular el bloque permite experimentar el éxito sintáctico. Tras repetirlo, la plantilla se consolida en el almacén y pasa a estar <strong>normalizada</strong> en su lenguaje oral.</div></div>
+    </div>
+  </div>
+
+  <!-- SEMANTICO -->
+  <div class="panel" id="p-sem">
+    <h3 style="margin-top:0">Procesos semánticos: el significado y la síntesis</h3>
+    <div class="subtabs" role="tablist">
+      <button class="subtab" aria-selected="true" data-s="base">Base teórica</button>
+      <button class="subtab" aria-selected="false" data-s="eval">Evaluación</button>
+      <button class="subtab" aria-selected="false" data-s="int">Intervención</button>
+    </div>
+
+    <div class="sp on" data-s="base" data-title="Base teórica">
+      <p>La joya de la corona: la comprensión profunda, leer entre líneas y extraer la esencia.</p>
+      <div class="call sci">
+        <div class="ttl">🔬 Procesamiento descendente (<em>top-down</em>)</div>
+        <p>Las tareas cloze conceptuales obligan a usar la inferencia lógica global para deducir la palabra local. Es la base de la comprensión lectora avanzada y de la síntesis de textos.</p>
+      </div>
+      <p>La síntesis se apoya en las <strong>macrorreglas de Kintsch y van Dijk</strong>: suprimir lo accesorio, seleccionar lo relevante, generalizar y construir la idea global (macroestructura).</p>
+    </div>
+
+    <div class="sp" data-s="eval" data-title="Evaluación">
+      <div class="grid2">
+        <div class="card">
+          <h4>👀 Qué observar en sesión</h4>
+          <ul>
+            <li>Recuerda detalles aislados o anecdóticos, pero no sabe decir de qué iba el texto (no extrae la macroestructura).</li>
+            <li>No resume: copia fragmentos literales o escribe casi tanto como el original.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🧪 Tareas cualitativas</h4>
+          <div class="ex"><b>Titular párrafos</b>Texto de tres párrafos: un título exclusivo para cada uno. Aísla la capacidad de omitir y seleccionar.</div>
+          <div class="ex"><b>Detectar incongruencias</b><em>«El agua es un recurso escaso en el desierto, por lo tanto la vegetación allí es abundante».</em> Si no detecta el error en «abundante», falla el procesamiento <em>top-down</em>.</div>
+        </div>
+      </div>
+      <h4>📊 Pruebas estandarizadas</h4>
+      <div class="test"><div class="name">PROLEC-SE-R</div><div><em>Comprensión de textos</em>, con preguntas literales e inferenciales.</div></div>
+      <div class="test"><div class="name">ECL-2</div><div>Evaluación de la Comprensión Lectora, centrada en inferencias en el ámbito escolar.</div></div>
+    </div>
+
+    <div class="sp" data-s="int" data-title="Intervención">
+      <div class="ex"><b>Análisis del contexto y «huecos críticos»</b>Cloze donde la palabra que falta no es predecible sino conceptual: <em>«El juez dictó una sentencia ________ porque el acusado era inocente»</em>. Poner «justa» o «injusta» cambia todo el texto; obliga a analizar lógicamente el entorno de la frase.</div>
+      <div class="ex"><b>Síntesis y análisis estructural</b>Separar el grano de la paja en sus <em>propias</em> producciones escritas: ¿qué idea no puede desaparecer (principal) y cuáles son adornos (secundarias)?</div>
+      <div class="hyb">
+        <div class="card n"><div class="tag">Normalización</div><strong>Clausura semántica estricta.</strong> Textos con huecos donde solo cabe una palabra que exige haber entendido la lógica de todo el párrafo.</div>
+        <div class="card c"><div class="tag">Compensación</div><strong>Macrorreglas visuales (método de descarte).</strong> Tachar adjetivos (supresión), poner los ejemplos entre paréntesis (selección) y sustituir una lista por un hiperónimo (generalización).</div>
+      </div>
+      <div class="virtuous"><div class="ico">♻️</div><div>Las macrorreglas limpian el texto de «ruido» atencional (básico en TDAH). Con solo lo esencial delante, el significado profundo se procesa con más limpieza y la comprensión mejora.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. MATRIZ ============ -->
+<section class="sec" id="matriz">
+  <div class="sec-num">04</div>
+  <h2>Matriz de hibridación terapéutica</h2>
+  <p class="lead">Resumen de cómo conviven las dos fuerzas en la mesa de terapia, proceso a proceso.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Proceso</th><th class="n">Normalización · restaurar la ruta</th><th class="c">Compensación · bypass cognitivo</th><th>Círculo virtuoso</th></tr></thead>
+    <tbody>
+      <tr><td>🧠 Perceptivo / bucle fonológico</td><td>Ráfagas de resistencia auditiva: <em>n-back</em> verbal con pseudopalabras y sobrecarga progresiva.</td><td>Memoria externa: códigos de color, pictogramas, anotación de palabras clave.</td><td>Menos ansiedad → prefrontal más disponible para la normalización.</td></tr>
+      <tr><td>🔤 Léxico</td><td>Priming semántico, redes de palabras, denominación rápida (RAN) contra cronómetro.</td><td>Esqueleto de definición: ¿Qué es? + ¿De qué tipo? + ¿Para qué sirve?</td><td>La evocación dirigida repetida agiliza el acceso automático.</td></tr>
+      <tr><td>📐 Sintáctico</td><td>Expansión gramatical sistemática: de SN + SV a subordinadas.</td><td>Tarjetas de colores con reglas de encaje visual.</td><td>La plantilla manipulada se consolida y pasa al habla.</td></tr>
+      <tr><td>📑 Semántico / síntesis</td><td>Cloze conceptual estricto: procesamiento descendente.</td><td>Macrorreglas visuales de descarte (tachar, paréntesis, hiperónimo).</td><td>Sin ruido atencional, el significado profundo emerge.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 5. SESION ============ -->
+<section class="sec" id="sesion">
+  <div class="sec-num">05</div>
+  <h2>Sesión tipo: «El circuito del lenguaje»</h2>
+  <p class="lead">45 minutos basados al 100 % en el modelo transmodal, pensados para un chaval de unos 13 años con dificultades de lenguaje y perfil TDAH. Enfoque manipulativo, visual y dinámico, en bloques cortos para mantener el enganche.</p>
+
+  <div class="ficha">
+    <div class="card"><div class="k">⏱ Duración</div><div class="v">45 min, en bloques cronometrados</div></div>
+    <div class="card"><div class="k">🧩 Enfoque</div><div class="v">Normalización sintáctica + compensación visual</div></div>
+    <div class="card"><div class="k">🎒 Materiales</div><div class="v">Grabadora (móvil/tablet), rotulador, pizarra o folio y tarjetas:</div>
+      <div class="cards3"><span class="tcard azul">Sujetos / conceptos</span><span class="tcard rojo">Acciones / verbos</span><span class="tcard verde">Conectores / nexos</span></div></div>
+  </div>
+
+  <div class="timeline-bar" id="tlBar">
+    <div style="flex:7;background:var(--ambar)" data-i="0" title="Registro oral">7′</div>
+    <div style="flex:8;background:var(--azul)" data-i="1" title="Paso a lo escrito">8′</div>
+    <div style="flex:15;background:var(--morado)" data-i="2" title="Manipulación">15′</div>
+    <div style="flex:10;background:var(--verde)" data-i="3" title="Retorno a lo oral">10′</div>
+    <div style="flex:5;background:#6b7385" data-i="4" title="Cierre">5′</div>
+  </div>
+  <div class="tl-legend"><span>0′</span><span>Oral → Escrito → Manipulación → Oral → Cierre</span><span>45′</span></div>
+
+  <div class="bloque" id="b0">
+    <div class="min" style="background:var(--ambar)">7′<small>Bloque 1</small></div>
+    <div>
+      <h3>Registro oral y captura</h3>
+      <div class="obj">Obtener la materia prima sin la presión de la hoja en blanco.</div>
+      <p><strong>Dinámica:</strong> proponer un tema de su interés (un videojuego, un deporte, una historia corta) y pedirle que cuente qué pasa en una escena concreta.</p>
+      <p><strong>Terapeuta:</strong> grabar 30–45 s de habla real. Mientras habla, <strong>transcribir literalmente</strong> una frase donde se note la pobreza léxica, la falta de nexos o la ruptura sintáctica.</p>
+      <div class="ba antes"><span class="k">Ejemplo de frase capturada</span>«El personaje va allí… y luego rompe eso… porque tiene el poder y entonces gana».</div>
+    </div>
+  </div>
+
+  <div class="bloque" id="b1">
+    <div class="min" style="background:var(--azul)">8′<small>Bloque 2</small></div>
+    <div>
+      <h3>Paso a lo escrito y metacognición</h3>
+      <div class="obj">Externalizar el lenguaje: del estímulo auditivo efímero al visual estable.</div>
+      <p><strong>Dinámica:</strong> enseñarle la frase que acaba de decir, escrita en el papel. Preguntas de andamiaje:</p>
+      <div class="dialog">«Mira, esto es exactamente lo que me has dicho. Si lo lee alguien que no conoce el juego, ¿se entera de qué es “eso” o “allí”?» <span style="font-style:normal;color:var(--muted)">→ evidencia la necesidad de precisión léxica.</span></div>
+      <div class="dialog">«¿Ves que repites mucho “y luego”, “y entonces”? Vamos a meterle músculo a esta frase».</div>
+    </div>
+  </div>
+
+  <div class="bloque" id="b2">
+    <div class="min" style="background:var(--morado)">15′<small>Bloque 3</small></div>
+    <div>
+      <h3>Manipulación sintáctica y acceso léxico</h3>
+      <div class="obj">Parte central: normalización (estructuras) + compensación (andamiaje visual).</div>
+      <div class="mesa">
+        <div class="lbl">Mesa de trabajo visual</div>
+        <div class="mesa-row">
+          <div class="pieza azul"><b>El guerrero</b><small>Precisión léxica</small></div><span class="mesa-arrow">→</span>
+          <div class="pieza rojo"><b>asalta</b><small>Acción / verbo</small></div><span class="mesa-arrow">→</span>
+          <div class="pieza verde"><b>sin embargo…</b><small>Nexo / conector</small></div>
+        </div>
+      </div>
+      <ol>
+        <li><strong>Paso A · Léxico.</strong> Sustituir las palabras comodín (<em>eso, cosa, hacer</em>): en tarjetas <span style="color:var(--azul);font-weight:600">azules</span> escribe el nombre real del concepto (<em>el guerrero, la fortaleza</em>).</li>
+        <li><strong>Paso B · Sintaxis.</strong> En tarjetas <span style="color:var(--verde);font-weight:600">verdes</span>, ofrecerle 3 conectores potentes escritos por ti (<em>sin embargo, debido a que, por lo tanto</em>).</li>
+        <li><strong>Paso C · El puzle.</strong> Mueve físicamente las tarjetas para reestructurar su frase inicial y rellenar los huecos intermedios. Al usar las manos, la corteza motora y visual apoyan a unas funciones ejecutivas desorganizadas.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="bloque" id="b3">
+    <div class="min" style="background:var(--verde)">10′<small>Bloque 4</small></div>
+    <div>
+      <h3>Retorno a lo oral modificado</h3>
+      <div class="obj">Automatizar e interiorizar la nueva estructura.</div>
+      <p><strong>Dinámica:</strong> con el puzle terminado, lo lee en voz alta dos veces con la entonación correcta (fijación del bucle fonológico por vía visual).</p>
+      <p><strong>Reto final:</strong> tapar las tarjetas y pedirle que vuelva a contar la escena del bloque 1 usando el esqueleto que acaba de construir. Su expresión oral cambia porque ya tiene el «mapa» en la cabeza.</p>
+      <div class="before-after">
+        <div class="ba antes"><span class="k">Antes</span>«El personaje va allí… y luego rompe eso… porque tiene el poder y entonces gana».</div>
+        <div class="ba despues"><span class="k">Después</span>«El guerrero asalta la fortaleza; sin embargo, las defensas son infranqueables».</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloque" id="b4">
+    <div class="min" style="background:#6b7385">5′<small>Bloque 5</small></div>
+    <div>
+      <h3>Cierre y feedback positivo</h3>
+      <div class="obj">Reforzar la rutina de pensamiento y la autoeficacia.</div>
+      <div class="dialog">«¿Has visto la diferencia entre la primera frase grabada y esta última? Has usado palabras precisas y conectores de nivel. Tu cerebro ha hecho el trabajo de un escritor».</div>
+      <p class="no-print" style="margin-top:12px"><strong>Consejo:</strong> reproducir la grabación del bloque 1 y grabar la versión final hace el cambio tangible.</p>
+    </div>
+  </div>
+
+  <div class="call key" style="margin-top:24px">
+    <div class="ttl">💡 Notas para el diario de campo</div>
+    <ol>
+      <li><strong>Esquiva la resistencia de los 12 años:</strong> no hay discriminación fonológica aburrida, sino análisis estructural y semántico.</li>
+      <li><strong>Mantiene el TDAH a raya:</strong> el chaval hace cosas con las manos y las tareas cambian cada 8–10 minutos.</li>
+      <li><strong>Hibrida:</strong> normaliza el acceso léxico forzando la fluidez en el bloque 3 y compensa las funciones ejecutivas con las tarjetas de colores como andamio.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 6. CIERRE ============ -->
+<section class="sec" id="cierre">
+  <div class="sec-num">06</div>
+  <h2>Conclusión y epílogo metodológico</h2>
+  <p>El enfoque cierra el círculo: captura el lenguaje real del chaval, lo convierte en un objeto visible y manipulable, lo reconstruye combinando restauración y andamiaje, y lo devuelve al habla automatizado.</p>
+  <p>Para defenderlo en un informe clínico multidisciplinar, ante la inspección educativa o en un tribunal de oposiciones, la idea clave es esta:</p>
+  <blockquote class="quote">«La intervención no se diseña para que un cerebro con un perfil de neurodesarrollo diferente (TDAH / dificultades del lenguaje) funcione exactamente igual que uno neurotípico a base de repetición; se diseña para <strong>reorganizar la arquitectura cognitiva del alumno</strong>, enseñándole a resolver mediante la lógica prefrontal y el soporte visual (vías preservadas) aquellos procesos lingüísticos que sus rutas automáticas perisilvianas no pueden asumir con éxito».</blockquote>
+  <div class="no-print" style="display:flex;gap:8px"><button class="btn" id="copyQuote">📋 Copiar cita para informes</button></div>
+</section>
+
+<section class="sec" id="refs">
+  <div class="sec-num">REF</div>
+  <h2>Referencias teóricas y pruebas</h2>
+  <div class="grid2">
+    <div>
+      <h4>Modelos y autores</h4>
+      <ul class="refs">
+        <li><b>Baddeley y Hitch</b> · modelo de memoria de trabajo y bucle fonológico</li>
+        <li><b>Sweller</b> · teoría de la carga cognitiva</li>
+        <li><b>Levelt</b> · modelo de producción de palabras (concepto, lema, lexema)</li>
+        <li><b>Paivio</b> · teoría del código dual e imaginabilidad</li>
+        <li><b>Goldberg</b> · gramática de construcciones</li>
+        <li><b>Kintsch y van Dijk</b> · macrorreglas y macroestructura</li>
+        <li><b>Brown y Peterson</b> · paradigma de olvido por interferencia</li>
+        <li><b>Cuetos, Defior, Frith</b> · psicolingüística y dificultades de lectoescritura</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pruebas citadas</h4>
+      <ul class="refs">
+        <li><b>WISC-V</b> · memoria de trabajo</li>
+        <li><b>ENFEN</b> · funciones ejecutivas</li>
+        <li><b>PROLEC-R / PROLEC-SE-R</b> · procesos lectores</li>
+        <li><b>BLOC-R</b> · léxico y semántica</li>
+        <li><b>Peabody (PPVT-III)</b> · vocabulario receptivo</li>
+        <li><b>CELF-5</b> · sintaxis receptiva y productiva</li>
+        <li><b>PROESC</b> · procesos de escritura</li>
+        <li><b>ECL-2</b> · comprensión lectora</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>Reorganización neurocognitiva del lenguaje · Enfoque transmodal en adolescentes y TDAH</footer>
+</main>
+</div>
+
+<!-- Timer -->
+<div class="timer" id="timer" aria-live="polite">
+  <button class="x" id="closeTimer" aria-label="Cerrar">×</button>
+  <div class="blk" id="tBlk">Bloque 1 de 5</div>
+  <div class="name" id="tName">Registro oral y captura</div>
+  <div class="clock" id="tClock">07:00</div>
+  <div class="prog"><i id="tProg"></i></div>
+  <div class="row">
+    <button class="btn" id="tPrev">◀</button>
+    <button class="btn primary" id="tPlay">▶ Iniciar</button>
+    <button class="btn" id="tNext">▶▶</button>
+  </div>
+</div>
+
+<script>
+// ---------- Tema ----------
+const root=document.documentElement;
+try{ if(localStorage.getItem('rnl-theme')==='dark') root.dataset.theme='dark'; }catch(e){}
+document.getElementById('themeBtn').onclick=()=>{
+  root.dataset.theme = root.dataset.theme==='dark' ? '' : 'dark';
+  try{ localStorage.setItem('rnl-theme',root.dataset.theme||''); }catch(e){}
+};
+
+// ---------- Menú móvil ----------
+const toc=document.getElementById('toc');
+document.getElementById('menuBtn').onclick=()=>toc.classList.toggle('open');
+toc.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toc.classList.remove('open')));
+
+// ---------- Pestañas de procesos ----------
+function showProc(p){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showProc(t.dataset.p));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>showProc(a.dataset.go)));
+document.querySelectorAll('.panel').forEach(panel=>{
+  panel.querySelectorAll('.subtab').forEach(st=>st.onclick=()=>{
+    panel.querySelectorAll('.subtab').forEach(x=>x.setAttribute('aria-selected',x===st));
+    panel.querySelectorAll('.sp').forEach(x=>x.classList.toggle('on',x.dataset.s===st.dataset.s));
+  });
+});
+
+// ---------- Scrollspy ----------
+const links=[...toc.querySelectorAll('a:not([data-go])')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=()=>{
+  let i=0; secs.forEach((s,k)=>{ if(s.getBoundingClientRect().top<140) i=k; });
+  links.forEach((a,k)=>a.classList.toggle('active',k===i));
+};
+addEventListener('scroll',spy,{passive:true}); spy();
+
+// ---------- Piezas arrastrables ----------
+(function(){
+  const row=document.getElementById('mesaSwap'); let drag=null;
+  row.addEventListener('dragstart',e=>{drag=e.target.closest('.pieza');drag.classList.add('dragging');});
+  row.addEventListener('dragend',()=>{drag&&drag.classList.remove('dragging');drag=null;});
+  row.addEventListener('dragover',e=>{
+    e.preventDefault(); const t=e.target.closest('.pieza'); if(!t||t===drag) return;
+    const r=t.getBoundingClientRect(); const after=e.clientX>r.left+r.width/2;
+    row.insertBefore(drag, after? t.nextSibling : t);
+  });
+  // toque en móvil: tocar dos piezas las intercambia
+  let sel=null;
+  row.querySelectorAll('.pieza').forEach(p=>p.addEventListener('click',()=>{
+    if(!sel){sel=p;p.style.outline='3px solid var(--ink)';return;}
+    if(sel!==p){const a=document.createElement('span');row.insertBefore(a,p);row.insertBefore(p,sel);row.insertBefore(sel,a);a.remove();}
+    sel.style.outline='';sel=null;
+  }));
+})();
+
+// ---------- Copiar cita ----------
+document.getElementById('copyQuote').onclick=async e=>{
+  const txt=document.querySelector('.quote').innerText;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='✓ Copiada';}catch(_){e.target.textContent='No se pudo copiar';}
+  setTimeout(()=>e.target.textContent='📋 Copiar cita para informes',1800);
+};
+
+// ---------- Modo sesión (temporizador) ----------
+const blocks=[
+  {n:'Registro oral y captura',m:7},
+  {n:'Paso a lo escrito y metacognición',m:8},
+  {n:'Manipulación sintáctica y acceso léxico',m:15},
+  {n:'Retorno a lo oral modificado',m:10},
+  {n:'Cierre y feedback positivo',m:5}
+];
+const T={i:0,left:blocks[0].m*60,run:false,h:null};
+const $=id=>document.getElementById(id);
+const bars=[...document.querySelectorAll('#tlBar div')];
+function fmt(s){const m=Math.floor(Math.abs(s)/60),x=Math.abs(s)%60;return (s<0?'+':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+function render(){
+  const b=blocks[T.i];
+  $('tBlk').textContent=`Bloque ${T.i+1} de 5`; $('tName').textContent=b.n;
+  $('tClock').textContent=fmt(T.left); $('tClock').style.color=T.left<0?'var(--rojo)':'';
+  $('tProg').style.width=Math.min(100,(1-T.left/(b.m*60))*100)+'%';
+  $('tPlay').textContent=T.run?'❚❚ Pausa':'▶ Iniciar';
+  bars.forEach((d,k)=>d.classList.toggle('cur',$('timer').classList.contains('on')&&k===T.i));
+}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.2);o.start(c.currentTime+t);o.stop(c.currentTime+t+.2);});}catch(e){}}
+function tick(){T.left--; if(T.left===0){beep();$('timer').classList.remove('alert');void $('timer').offsetWidth;$('timer').classList.add('alert');} render();}
+function go(i){T.i=Math.max(0,Math.min(4,i));T.left=blocks[T.i].m*60;render();document.getElementById('b'+T.i).scrollIntoView({behavior:'smooth',block:'start'});}
+$('tPlay').onclick=()=>{T.run=!T.run;clearInterval(T.h);if(T.run)T.h=setInterval(tick,1000);render();};
+$('tNext').onclick=()=>go(T.i+1); $('tPrev').onclick=()=>go(T.i-1);
+$('openTimer').onclick=()=>{$('timer').classList.add('on');render();document.getElementById('sesion').scrollIntoView({behavior:'smooth'});};
+$('closeTimer').onclick=()=>{$('timer').classList.remove('on');T.run=false;clearInterval(T.h);render();};
+bars.forEach((d,k)=>d.onclick=()=>{$('timer').classList.add('on');go(k);});
+</script>
+</body>
+</html>
