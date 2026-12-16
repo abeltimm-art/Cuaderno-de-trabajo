@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Clínico Integral de Intervención: Dossier, Protocolos y Plantillas</title>
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --primary-light: #EFF6FF;
+            --accent: #0D9488;
+            --accent-light: #CCFBF1;
+            --text-main: #1F2937;
+            --text-muted: #4B5563;
+            --bg-card: #F9FAFB;
+            --border-color: #E5E7EB;
+            --warning-bg: #FEF3C7;
+            --warning-border: #F59E0B;
+            --success-bg: #F0FDF4;
+            --success-border: #16A34A;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            background-color: #F3F4F6;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+        }
+
+        header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.9rem;
+            margin: 0 0 5px 0;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .print-btn:hover { background: #1e40af; }
+
+        .search-box { margin-bottom: 25px; }
+        .search-box input {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--primary); }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover { background: var(--primary-light); color: var(--primary); }
+        .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        h2 { color: var(--primary); font-size: 1.35rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 6px; margin-top: 30px; margin-bottom: 15px; }
+        h3 { color: var(--accent); font-size: 1.1rem; margin-top: 20px; margin-bottom: 8px; }
+        h4 { color: var(--text-main); font-size: 1rem; margin-top: 15px; margin-bottom: 5px; }
+        p, li { margin-bottom: 10px; font-size: 0.93rem; text-align: justify; }
+        ul, ol { padding-left: 20px; margin-bottom: 15px; }
+
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px 20px; margin-bottom: 15px; }
+        .highlight-box { background-color: var(--primary-light); border-left: 4px solid var(--primary); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 15px 0; }
+        .pharmacology-box { background-color: var(--success-bg); border: 1px solid #BBF7D0; border-left: 5px solid var(--success-border); padding: 16px 20px; border-radius: 6px; margin: 15px 0; }
+        .warning-box { background-color: var(--warning-bg); border: 1px solid #FDE68A; border-left: 5px solid var(--warning-border); padding: 16px 20px; border-radius: 6px; margin: 15px 0; }
+
+        .template-box {
+            background-color: #FFFFFF;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .fill-line {
+            border-bottom: 1px solid var(--text-muted);
+            display: inline-block;
+            min-width: 150px;
+            height: 1.2em;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.88rem; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background-color: var(--primary-light); color: var(--primary); font-weight: 700; }
+
+        footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+            .search-box, .tabs, .print-btn { display: none; }
+            .tab-content { display: block !important; page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>Manual Clínico Integral de Intervención</h1>
+            <p class="subtitle">Dossier Completo, Dopamina, Franja Vulnerable, Módulos y Plantillas</p>
+        </div>
+        <div>
+            <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        </div>
+    </header>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar término (ej. dopamina, Patterson, Módulo, franja vulnerable, plantilla, acuerdo)..." onkeyup="filterContent()">
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'tab1')">1. Marco y 4 Capas</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab2')">2. Dopamina y Huella Cognitiva</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab3')">3. Franja Vulnerable (Tarde)</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab4')">4. Disciplina y Consecuencias</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab5')">5. Programa del Taller (6 Módulos)</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab6')">6. FAQs y Guiones Clínicos</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab7')">7. Plantillas y Contratos</button>
+    </div>
+
+    <!-- PESTAÑA 1 -->
+    <div id="tab1" class="tab-content active searchable">
+        <h2>1. Marco de Análisis Clínico y Neuropsicopedagógico</h2>
+        <h3>1.1. El Filtro de Análisis en 4 Capas</h3>
+        <p>Ante la demanda de una familia desbordada por un adolescente con dificultades académicas y oposicionismo, la conducta debe filtrarse a través de cuatro niveles integrados:</p>
+        
+        <div class="card">
+            <h4>Capa 1: Neurodesarrollo (Capacidad vs. Exigencia)</h4>
+            <p>En un perfil con TDAH y dislexia en 3º de la ESO, la falta de rendimiento no obedece a una falta de voluntad. La disfunción ejecutiva provoca parálisis por inicio y miopía temporal (dificultad para motivarse con metas a largo plazo), mientras que la dislexia genera una saturación cognitiva rápida ante la lectura y la redacción prolongadas[cite: 1].</p>
+            <p><strong>Ampliación Base Neurobiológica:</strong> El TDAH no es un problema de "no querer", es un déficit biológico en las funciones ejecutivas de la corteza prefrontal que funciona con dopamina. La recaptación acelerada deja al cerebro "desnutrido" de estimulación para tareas aburridas. Por su parte, la dislexia exige reclutar áreas secundarias para decodificar cada palabra, consumiendo una masa masiva de glucosa y oxígeno (fatiga cognitiva extrema)[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h4>Capa 2: Desarrollo Evolutivo (La Tormenta de la Adolescencia)</h4>
+            <p>Coincide con la remodelación cerebral de los 14 años. El sistema límbico (amígdala, emociones intensas, impulsividad) madura muy rápido, mientras que la corteza prefrontal (frenos, lógica) sigue en obras. Tienen un motor de Ferrari con frenos de bicicleta[cite: 1]. La caída basal de dopamina propia de la adolescencia agrava la apatía y exige estímulos mucho más fuertes[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h4>Capa 3: Mecanismo Emocional (La Evitación como Supervivencia)</h4>
+            <p>Años de esfuerzo con resultados dispares derivan en indefensión aprendida. La apatía, el pasotismo o el "me da igual todo" funcionan como una coraza protectora frente al miedo al fracaso académico. La procrastinación o montar un pollo no son maldad, sino escudos para proteger un autoconcepto dañado[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h4>Capa 4: Dinámica Familiar y Conducta Observable (El Choque)</h4>
+            <p>Los padres observan la conducta superficial y aplican una lógica neurotípica ("si quisiera, podría"). Al aumentar la presión, los gritos y los castigos arbitrarios que luego se retiran por cansancio, enseñan al menor que las normas son negociables, entrando de lleno en el <strong>Bucle de Coacción de Patterson</strong>[cite: 1].</p>
+        </div>
+
+        <h3>1.2. La Perspectiva de Dan Siegel (Tormenta Cerebral)</h3>
+        <p>Daniel Siegel explica que la adolescencia implica una remodelación con poda sináptica y mielinización intensas. Los rasgos clave incluyen la caída de dopamina basal (aburrimiento fácil) y la hiperreactividad del sistema límbico ante estímulos controladores o fiscalizadores[cite: 1].</p>
+
+        <h3>1.3. Análisis Funcional de la Conducta (AFC) y Bucle de Patterson</h3>
+        <p>La escalada de gritos que concluye en el levantamiento de la sanción actúa como un programa de reforzamiento intermitente. La adolescente aprende que resistiendo el tiempo suficiente o aumentando la tensión verbal, la exigencia desaparece[cite: 1].</p>
+    </div>
+
+    <!-- PESTAÑA 2 -->
+    <div id="tab2" class="tab-content searchable">
+        <h2>2. Dopamina, Circuito de Recompensa y Huella Cognitiva</h2>
+        
+        <div class="card">
+            <h3>El Sistema de Recompensa y la Dopamina</h3>
+            <p>La dopamina no es solo el neurotransmisor del placer, sino el motor de la motivación. En el TDAH, la disfunción dopaminérgica genera falta de motivación, dificultad para mantener la atención y necesidad constante de estimulación[cite: 3].</p>
+            <p><strong>Estructuras clave:</strong> Área tegmental ventral (VTA, produce dopamina), Núcleo accumbens (centro del placer), Corteza prefrontal (planificación), Amígdala (emociones) e Hipocampo (memoria)[cite: 3].</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3>🧠 La Huella Cognitiva y el Tratamiento Farmacológico</h3>
+            <p>La "huella cognitiva" es el perfil de funcionamiento mental y hábitos de evitación que se consolidan cuando el cerebro no recibe la regulación adecuada durante su desarrollo.</p>
+            <p><strong>Las 2 Grandes Familias de Fármacos:</strong></p>
+            <ul>
+                <li><strong>Estimulantes (Metilfenidato, Lisdexanfetamina):</strong> Bloquean la recaptación de dopamina y noradrenalina, permitiendo que la señal entre neuronas se mantenga limpia y estable de forma inmediata.</li>
+                <li><strong>No Estimulantes (Atomoxetina, Guanfacina):</strong> Acción acumulativa (requieren entre 2 y 6 semanas de toma continuada), ofreciendo cobertura continua las 24 horas.</li>
+            </ul>
+            <p><strong>Metáforas explicativas:</strong> Las gafas graduadas, el motor del coche y la ventana de oportunidad[cite: 4].</p>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 3 -->
+    <div id="tab3" class="tab-content searchable">
+        <h2>3. La Franja Vulnerable: Qué Pasa al Llegar Solos a Casa</h2>
+        <p>Cuando los padres no están en casa por motivos laborales, se produce el cruce perfecto entre soledad, batería neuroquímica agotada y demanda de autonomía ejecutiva[cite: 2].</p>
+
+        <div class="card">
+            <h3>El Acantilado Dopaminérgico vs. Recarga Restaurativa</h3>
+            <p>Las pantallas disparan dopamina rápida; al apagarlas para estudiar, se produce un bajón físico insoportable. Para solucionarlo, se establece el <strong>Menú de Recarga de Batería</strong>:</p>
+            <ul>
+                <li><strong>Reset Sensorial:</strong> Ducha de agua caliente o cueva sensorial (15 min a oscuras con cojines)[cite: 2].</li>
+                <li><strong>Descarga Física:</strong> Salir a pasear, saltar en cama elástica o bailar 2 canciones[cite: 2].</li>
+                <li><strong>Dopamina Analógica:</strong> Escuchar música/pódcasts sin pantalla o leer cómics en papel[cite: 2].</li>
+                <li><strong>Manipulación y Nutrición:</strong> Dibujar, Lego, merienda de masticación fuerte[cite: 2].</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Ingeniería del Entorno y Protocolo de Entrada</h3>
+            <ul>
+                <li><strong>Aumentar fricción del móvil:</strong> Guardado en caja o bloqueado por aplicación[cite: 2].</li>
+                <li><strong>Reducir fricción a cero:</strong> Dejar el material preparado sobre la mesa desde la mañana[cite: 2].</li>
+                <li><strong>Cambio de Entrada del Adulto:</strong> Pasar del modo "Policía" al modo "Conexión + Body Doubling" (saludar con afecto, 10 min de transición y acompañar los primeros 3 minutos de tarea)[cite: 2].</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 4 -->
+    <div id="tab4" class="tab-content searchable">
+        <h2>4. Reestructuración de la Disciplina y Consecuencias Lógicas</h2>
+        
+        <table>
+            <tr>
+                <th>Concepto</th>
+                <th>Origen</th>
+                <th>Resultado en el Adolescente</th>
+            </tr>
+            <tr>
+                <td><strong>Castigo</strong></td>
+                <td>Reactivo, emocional y arbitrario[cite: 1].</td>
+                <td>Resentimiento, evasión y activación defensiva[cite: 1].</td>
+            </tr>
+            <tr>
+                <td><strong>Límite</strong></td>
+                <td>Estructura previa, clara y predecible[cite: 1].</td>
+                <td>Sensación de orden y contención segura[cite: 1].</td>
+            </tr>
+            <tr>
+                <td><strong>Consecuencia Lógica</strong></td>
+                <td>Vinculada al incumplimiento (Las 3 "R": Relacionada, Respetuosa, Razonable)[cite: 1].</td>
+                <td>Aprendizaje operativo, autorregulación y responsabilidad[cite: 1].</td>
+            </tr>
+        </table>
+
+        <h3>Las 4 Reglas de Oro de la Consecuencia en el TDAH</h3>
+        <ol>
+            <li><strong>Previsibilidad Total:</strong> Pactada en frío de antemano[cite: 1].</li>
+            <li><strong>Inmediatez (Ventana de 24h):</strong> Empieza y termina el mismo día[cite: 1].</li>
+            <li><strong>Ejecución Neutra:</strong> Aplicada con firmeza tranquila, sin ira ni sermones[cite: 1].</li>
+            <li><strong>Reinicio Diario:</strong> Cada jornada empieza desde cero, sin acumular reproches[cite: 1].</li>
+        </ol>
+    </div>
+
+    <!-- PESTAÑA 5 -->
+    <div id="tab5" class="tab-content searchable">
+        <h2>5. Programa del Taller de Psicoeducación Familiar (6 Módulos)</h2>
+        <p>Programa estructurado paso a paso para guiar las sesiones con las familias:</p>
+
+        <div class="card">
+            <h3>Módulo 1: El Cerebro del Adolescente</h3>
+            <p><strong>Contenidos:</strong> Poda sináptica, fluctuación de dopamina y sobrecoste cognitivo por dislexia/TDAH[cite: 1].<br>
+            <strong>Cambio de chip:</strong> De "no quiere trabajar" a "su sistema está saturado"[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h3>Módulo 2: La Paradoja de la Desmotivación</h3>
+            <p><strong>Contenidos:</strong> Miopía temporal, sistema de recompensa e indefensión aprendida[cite: 1].<br>
+            <strong>Cambio de chip:</strong> De exigir voluntad a ajustar incentivos inmediatos y facilitar el inicio[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h3>Módulo 3: Disciplina Consciente</h3>
+            <p><strong>Contenidos:</strong> Diferencias entre castigo, límite y consecuencia[cite: 1].<br>
+            <strong>Cambio de chip:</strong> De la reacción emocional al diseño de un marco normativo estable[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h3>Módulo 4: Aplicación de Consecuencias</h3>
+            <p><strong>Contenidos:</strong> Las 3 "R", la inmediatez en el TDAH y la gestión del rechazo[cite: 1].<br>
+            <strong>Cambio de chip:</strong> De la retirada indefinida de pantallas a consecuencias lógicas de 24 horas[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h3>Módulo 5: Comunicación sin Combate</h3>
+            <p><strong>Contenidos:</strong> Validación emocional, blindaje del reencuentro y desactivación de la trampa de la coerción[cite: 1].<br>
+            <strong>Cambio de chip:</strong> De fiscalizar el rendimiento a proteger la conexión afectiva[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h3>Módulo 6: Adaptación del Estudio y Autocuidado</h3>
+            <p><strong>Contenidos:</strong> Microbloques, herramientas de accesibilidad, duelo de expectativas y autorregulación parental[cite: 1].<br>
+            <strong>Cambio de chip:</strong> De la urgencia de notas al reconocimiento del progreso diario[cite: 1].</p>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 6 -->
+    <div id="tab6" class="tab-content searchable">
+        <h2>6. Banco de Preguntas Frecuentes (FAQs) y Guiones Clínicos</h2>
+
+        <div class="card">
+            <h3>Preguntas Frecuentes (FAQs)</h3>
+            <p><strong>P1: "Si le dejo sufrir la consecuencia natural de suspender, ¿no dará igual?"</strong><br>
+            R: En perfiles con TDAH y dislexia, dejar únicamente consecuencias naturales académicas es ineficaz. El suspenso confirma la insuficiencia. Deben intercalarse consecuencias lógicas diarias (microbloques)[cite: 1].</p>
+            <p><strong>P2: "¿Qué hacemos cuando fijamos una consecuencia y se niega tajantemente a cumplirla?"</strong><br>
+            R: La negativa indica conflicto de poder en caliente. Se comunica en tono neutro: <em>"No vamos a discutir ahora. Mientras no se cumpla la consecuencia de hoy, las actividades de ocio quedan pausadas"</em>[cite: 1].</p>
+            <p><strong>P3: "¿Por qué retirar el móvil no funciona?"</strong><br>
+            R: Retirarlo de forma reactiva genera aislamiento sin enseñar hábitos. El móvil no se "quita", sino que "no se activa" hasta completar los bloques de trabajo[cite: 1].</p>
+        </div>
+
+        <div class="card">
+            <h3>Guion para Padres Desbordados ("¡No me hace caso!")</h3>
+            <p><em>"Entiendo perfectamente vuestro agotamiento; repetir las cosas mil veces desespera a cualquiera. Pero mientras intentéis que obedezcan a base de gritos y castigos en caliente, seguiréis chocando contra un muro. Un cerebro con TDAH no obedece mejor porque le presionen más; se pone a la defensiva. Vamos a dejar de improvisar castigos y a blindar un sistema de normas previas y consecuencias automáticas."</em></p>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 7: PLANTILLAS Y CONTRATOS -->
+    <div id="tab7" class="tab-content searchable">
+        <h2>7. Plantillas Prácticas y Contratos de Convivencia</h2>
+        <p>Documentos y plantillas listas para rellenar, negociar y firmar durante las sesiones clínicas[cite: 1]:</p>
+
+        <div class="template-box">
+            <h3 style="text-align: center; color: var(--primary);">ACUERDO DE EQUIPO: CONVIVENCIA Y TRABAJO EN CASA</h3>
+            <p style="font-size: 0.9rem; text-align: justify;">Nos sentamos a firmar este documento para construir un entorno tranquilo, reducir las discusiones y disponer de más tiempo libre. Este acuerdo establece reglas claras y predecibles para todas las partes[cite: 1].</p>
+
+            <h4>1. Mis compromisos (Estudiante)</h4>
+            <ul>
+                <li><strong>Bloques cortos de trabajo:</strong> Me comprometo a realizar 2 bloques de trabajo de 20 minutos cada tarde. El primer bloque comienza a las <span class="fill-line"></span>.</li>
+                <li><strong>Uso de pantallas:</strong> Las pantallas permanecen guardadas hasta finalizar los bloques acordados. A las <span class="fill-line"></span> el teléfono se traslada fuera de la habitación para el descanso nocturno.</li>
+                <li><strong>Avisar en caso de bloqueo:</strong> Si una tarea genera agobio, diré: <em>"Estoy bloqueado/a, necesito fragmentar esto"</em>.</li>
+            </ul>
+
+            <h4>2. Compromisos de Papá y Mamá</h4>
+            <ul>
+                <li><strong>Reencuentro en paz:</strong> Los primeros 30 minutos al llegar a casa estarán libres de preguntas sobre deberes, notas o exámenes[cite: 1].</li>
+                <li><strong>Acompañamiento inicial:</strong> Apoyo de 3 minutos para organizar el material o iniciar, retirándose a continuación[cite: 1].</li>
+                <li><strong>Ausencia de sermones y castigos improvisados:</strong> Se aplicarán exclusivamente las consecuencias fijadas en este acuerdo de forma neutra[cite: 1].</li>
+            </ul>
+
+            <h4>3. Consecuencias Lógicas Pactadas</h4>
+            <ul>
+                <li><strong>Retraso al empezar el bloque:</strong> El tiempo de retraso se descuenta del tiempo de ocio digital de esa misma tarde[cite: 1].</li>
+                <li><strong>Uso del móvil antes de tiempo:</strong> El dispositivo se guardará durante 24 horas, reanudando la rutina al día siguiente[cite: 1].</li>
+                <li><strong>Incremento de tensión:</strong> Cualquiera puede pedir una <em>"Pausa de 20 minutos"</em> para enfriar la situación[cite: 1].</li>
+            </ul>
+
+            <br>
+            <table style="border: none;">
+                <tr style="background: none;">
+                    <td style="border: none; text-align: center;">
+                        __________________________________<br>
+                        <strong>Firma del/la Estudiante</strong>
+                    </td>
+                    <td style="border: none; text-align: center;">
+                        __________________________________<br>
+                        <strong>Firma de los Padres / Tutores</strong>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Plantilla del Marco Normativo (Las 3 Normas Esenciales)</h3>
+            <p><strong>Norma 1: Horario de inicio de estudio</strong><br>
+            • Límite: A las <span class="fill-line"></span> se inicia el primer microbloque (20 min)[cite: 1].<br>
+            • Consecuencia: Cada minuto de retraso se descuenta del tiempo libre de la noche[cite: 1].</p>
+
+            <p><strong>Norma 2: Uso de pantallas y ocio digital</strong><br>
+            • Límite: Las pantallas no se activan hasta haber completado los microbloques de trabajo[cite: 1].<br>
+            • Consecuencia: Si se usan antes, el dispositivo se guarda durante 24 horas[cite: 1].</p>
+
+            <p><strong>Norma 3: Desconexión nocturna</strong><br>
+            • Límite: A las <span class="fill-line"></span> los dispositivos se dejan cargando fuera del dormitorio[cite: 1].<br>
+            • Consecuencia: Si el teléfono se queda dentro, al día siguiente no se dispone de él[cite: 1].</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Manual Clínico Integral • Versión Completa con Dossier, Programa de Módulos y Plantillas Prácticas.</p>
+    </footer>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        const contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) { contents[i].classList.remove("active"); }
+        const buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) { buttons[i].classList.remove("active"); }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    function filterContent() {
+        const input = document.getElementById('searchInput').value.toLowerCase();
+        const searchables = document.getElementsByClassName('searchable');
+        for (let i = 0; i < searchables.length; i++) {
+            const text = searchables[i].innerText.toLowerCase();
+            searchables[i].style.display = (text.includes(input) || input === "") ? "block" : "none";
+        }
+    }
+</script>
+
+</body>
+</html>

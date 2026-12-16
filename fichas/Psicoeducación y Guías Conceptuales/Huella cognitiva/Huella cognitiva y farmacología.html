@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Huella Cognitiva del TDAH: Guía para Familias</title>
+    <style>
+        /* Variables de color y fuentes neuro-psicológicas */
+        :root {
+            --primary: #1E3A8A; /* Azul marino profundo - Neuro / Médico */
+            --primary-light: #EFF6FF;
+            --accent: #0D9488; /* Teal / Turquesa clínico */
+            --accent-light: #CCFBF1;
+            --text-main: #1F2937; /* Gris muy oscuro para lectura fácil */
+            --text-muted: #4B5563;
+            --bg-card: #F9FAFB;
+            --border-color: #E5E7EB;
+            --warning-bg: #FFFBEB;
+            --warning-border: #F59E0B;
+        }
+
+        @page {
+            size: A4;
+            margin: 18mm 15mm 18mm 15mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: #F3F4F6;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Contenedor principal estilo informe/artículo */
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 40px 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+        }
+
+        /* Encabezado */
+        header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-light);
+            color: #0F766E;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 5px 0 10px 0;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* Secciones y Tipografía */
+        h2 {
+            color: var(--primary);
+            font-size: 1.45rem;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--accent);
+            font-size: 1.15rem;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Cajas destacadas */
+        .highlight-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 18px 22px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: #1E40AF;
+            font-weight: 500;
+        }
+
+        .pharmacology-box {
+            background-color: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            border-left: 5px solid #16A34A;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+
+        .pharmacology-box h3 {
+            color: #15803D;
+            margin-top: 0;
+        }
+
+        /* Diagramas en HTML */
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 12px 18px;
+            border-radius: 6px;
+            gap: 15px;
+        }
+
+        .flow-number {
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Infografía integrada */
+        .infographic-container {
+            text-align: center;
+            margin: 35px 0;
+            background-color: var(--bg-card);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .infographic-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .caption {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Tabla comparativa */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Pie de página */
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Ajustes específicos para IMPRESIÓN */
+        @media print {
+            body {
+                background-color: #FFFFFF;
+                padding: 0;
+            }
+
+            .page-container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            h2 {
+                page-break-after: avoid;
+            }
+
+            .infographic-container, .highlight-box, .pharmacology-box {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <header>
+            <span class="badge">Guía Neuropsicológica para Familias</span>
+            <h1>La Huella Cognitiva del TDAH</h1>
+            <p class="subtitle">Impacto en el desarrollo ejecutivo, el papel clave de la neurofarmacología y la protección de la trayectoria vital</p>
+        </header>
+
+        <section>
+            <p>Cuando abordamos el Trastorno por Déficit de Atención con Hiperactividad (TDAH), la atención suele centrarse en los síntomas visibles del día a día: la dificultad para mantener la concentración, la inquietud motora, el olvido de materiales o las reacciones impulsivas[cite: 10]. Sin embargo, desde la neuropsicología clínica es fundamental observar lo que sucede a largo plazo si estas dificultades no se gestionan adecuadamente desde la infancia: la consolidación de una <strong>"Huella Cognitiva"</strong>[cite: 1, 10].</p>
+        </section>
+
+        <div class="highlight-box">
+            <p>💡 <strong>Idea Clave:</strong> El TDAH no es un problema de falta de voluntad, de vaguería o de "mal carácter"[cite: 10]. Es un trastorno de origen neurobiológico que afecta al sistema ejecutivo del cerebro[cite: 1, 10]. La intervención temprana no busca "cambiar la forma de ser" del niño, sino proteger su potencial futuro[cite: 7, 10].</p>
+        </div>
+
+        <h2>1. ¿Qué es exactamente la "Huella Cognitiva"?</h2>
+        <p>El término <strong>huella cognitiva</strong> describe el impacto acumulativo y duradero que el TDAH ejerce sobre las funciones mentales superiores (las funciones ejecutivas) y sobre los estilos de razonamiento a lo largo de la vida[cite: 1, 10].</p>
+        
+        <p>Para entenderlo de forma sencilla, imaginemos que el cerebro de un niño en desarrollo traza "senderos de pensamiento" cada vez que se enfrenta a un reto académicos o personal[cite: 1, 10]:</p>
+        <ul>
+            <li><strong>El obstáculo diario:</strong> El niño con TDAH encuentra bloqueos constantes en sus Funciones Ejecutivas (memoria de trabajo, capacidad de frenar impulsos, planificación)[cite: 1, 10].</li>
+            <li><strong>La búsqueda de atajos:</strong> Para sobrevivir al agotamiento y a la frustración, el cerebro busca salidas rápidas: procrastina, abandona tareas difíciles, reacciona de forma impulsiva o evita cualquier esfuerzo prolongado[cite: 10].</li>
+            <li><strong>La huella que se consolida:</strong> Si estos atajos desadaptativos se repiten durante años, el sendero se vuelve profundo. La huella cognitiva representa la consolidación de un estilo de razonamiento más impulsivo, cortoplacista y con una marcada tendencia a la evitación de retos[cite: 1, 10].</li>
+        </ul>
+
+        <h2>2. El Proceso de la Huella Cognitiva en el Cerebro</h2>
+        <p>Las evidencias muestran que la disfunción ejecutiva altera el modo en que el niño procesa la información y toma decisiones[cite: 10]:</p>
+
+        <div class="flow-diagram">
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div><strong>Base Neurobiológica:</strong> Alteración en los circuitos frontales encargados de regular la atención y el comportamiento[cite: 10].</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div><strong>Fallo Ejecutivo:</strong> Dificultad en la memoria de trabajo, la inhibición y la autorregulación emocional[cite: 10].</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div><strong>Razonamiento Impulsivo:</strong> Decisiones rápidas, poco analíticas y orientadas solo al beneficio inmediato[cite: 10].</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div><strong>Hábitos Disfuncionales:</strong> Abandono de tareas, frustración recurrente, mala organización y baja autoestima[cite: 10].</div>
+            </div>
+        </div>
+
+        <!-- INFOGRAFÍA INTEGRADA EN EL DOCUMENTO -->
+        <div class="infographic-container">
+            <img src="infografia_huella_cognitiva.png" alt="Esquema Visual de la Huella Cognitiva del TDAH y la Intervención">
+             <div class="caption">Figura 1. Mapa neurobiológico de la huella cognitiva y el papel moderador del tratamiento[cite: 10].</div>
+        </div>
+
+        <h2>3. Explicación Profunda de la Farmacología: ¿Cómo actúa la medicación?</h2>
+        <p>Comprender el papel de los fármacos en el TDAH requiere analizar qué ocurre en el cerebro a nivel microscópico[cite: 10]. Lejos de ser un "tranquilizante", la medicación actúa como un **optimizador del flujo de información neuroquímica**[cite: 10].</p>
+
+        <div class="pharmacology-box">
+            <h3>🔬 La Neurotransmisión: Dopamina y Noradrenalina</h3>
+            <p>Las neuronas de la corteza prefrontal comunican sus órdenes a través de mensajeros químicos (neurotransmisores)[cite: 10]:</p>
+            <ul>
+                <li><strong>Dopamina:</strong> Es el motor del interés, la motivación y la búsqueda de recompensa. Le dice al cerebro: <em>"Vale la pena poner esfuerzo en esto"</em>.</li>
+                <li><strong>Noradrenalina:</strong> Funciona como un filtro de ruido de fondo. Permite mantener la atención fija en un estímulo y silenciar los distracciones del entorno.</li>
+            </ul>
+            <p>En el TDAH, las proteínas retransportadoras de la neurona "recolectan" o limpian estos mensajeros demasiado rápido[cite: 10]. Como consecuencia, la señal química entre neuronas llega débil o interrumpida[cite: 10]. Es el equivalente a intentar escuchar una emisión de radio con muchas interferencias: exige un agotamiento mental enorme para captar unas pocas palabras.</p>
+        </div>
+
+        <h3>El efecto real de los fármacos estimulantes y no estimulantes</h3>
+        <p>Los medicamentos de primera línea (como el metilfenidato o la lisdexanfetamina) bloquean temporalmente estos retransportadores. Al impedir que la dopamina y la noradrenalina se retiren antes de tiempo, **la señal eléctrica entre neuronas se vuelve nítida, estable y sostenida**[cite: 10].</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Efecto Neurobiológico</th>
+                    <th>Beneficio en la Conducta Diaria</th>
+                    <th>Impacto en la Huella Cognitiva</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Aumento de Noradrenalina</strong></td>
+                    <td>Reduce las interferencias y el "ruido de fondo" mental[cite: 10].</td>
+                    <td>Permite sostener la atención en tareas abstractas o complejas[cite: 10].</td>
+                </tr>
+                <tr>
+                    <td><strong>Aumento de Dopamina</strong></td>
+                    <td>Aumenta la tolerancia a la frustración y la motivación[cite: 10].</td>
+                    <td>Evita el abandono inmediato ante el primer obstáculo[cite: 10].</td>
+                </tr>
+                <tr>
+                    <td><strong>Activación Prefrontal</strong></td>
+                    <td>Genera un espacio de "pausa" de segundos antes de reaccionar[cite: 7, 10].</td>
+                    <td>Rompe el patrón de decisiones impulsivas y desadaptativas[cite: 10].</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Medicar "por Impacto", No "por Defecto"</h2>
+        <p>La filosofía clínica del tratamiento moderno del TDAH se rige por el criterio del <strong>impacto funcional</strong>[cite: 7]:</p>
+        <ul>
+            <li><strong>Indicación clara:</strong> La medicación no se prescribe simplemente porque exista la etiqueta diagnóstica de TDAH[cite: 7]. Se valora cuando el trastorno está bloqueando el desarrollo del potencial intelectual, emocional y social del niño[cite: 7].</li>
+            <li><strong>Eficacia probada:</strong> Entre el <strong>70% y el 90%</strong> de los pacientes responden de forma positiva al tratamiento bien ajustado[cite: 10], mostrando mejoras significativas en su estabilidad diaria[cite: 5, 10].</li>
+            <li><strong>La "Ventana de Oportunidad":</strong> La medicación reduce la tormenta de fondo, pero no enseña estrategias por sí sola[cite: 3, 4, 10]. Lo que hace es abrir una ventana mental para que el niño o niña pueda, por fin, aprender y aplicar las pautas que le enseñamos los psicólogos, pedagogos y familias[cite: 3, 7, 10].</li>
+        </ul>
+
+        <h2>5. El Enfoque Multimodal: La combinación ganadora</h2>
+        <p>Modular y suavizar la huella cognitiva requiere un esfuerzo coordinado entre tres pilares[cite: 3, 4, 10]:</p>
+        
+        <ol>
+            <li><strong>Tratamiento Farmacológico:</strong> Regula la química cerebral para permitir el control de los impulsos y la concentración[cite: 4, 10].</li>
+            <li><strong>Intervención Psicoeducativa:</strong> Entrenamiento guiado en funciones ejecutivas (planificación, gestión del tiempo, flexibilidad cognitiva) y regulación emocional[cite: 3, 4, 10].</li>
+            <li><strong>Adaptaciones Ambientales:</strong> Estructura y pautas adaptadas en el colegio y en el hogar para reducir los niveles de estrés y conflicto[cite: 3].</li>
+        </ol>
+
+        <div class="highlight-box" style="background-color: var(--accent-light); border-left-color: var(--accent);">
+            <p style="color: #0F766E;">📌 <strong>Conclusión para los Padres:</strong> Un abordaje adecuado y a tiempo no elimina la neurobiología de base, pero desvía la trayectoria del niño hacia la autonomía, protege su autoestima y evita que la frustración defina su futuro[cite: 3, 7, 10].</p>
+        </div>
+
+        <footer>
+            <p>Documento elaborado para orientación a familias y profesionales. Basado en el marco clínico de la Huella Cognitiva del TDAH[cite: 1, 10].</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

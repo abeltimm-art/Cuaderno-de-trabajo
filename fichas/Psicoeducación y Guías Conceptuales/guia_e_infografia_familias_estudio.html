@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía e Infografía para Familias: Empezar a estudiar en casa</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #2b547e;
+      --accent-dark: #102a43;
+      --accent-light: #f0f4f8;
+      --accent-mid: #d9e2ec;
+      --ok-bg: #f4faf7;
+      --ok-border: #3d8b68;
+      --ok-text: #1e4d38;
+      --warn-bg: #fdf6f5;
+      --warn-border: #c96250;
+      --warn-text: #7a271a;
+      --gold-bg: #fefcf5;
+      --gold-border: #d4a338;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e9f0;
+      line-height: 1.5;
+      font-size: 14.5px;
+      padding: 20px 12px;
+    }
+
+    .sheet {
+      max-width: 210mm;
+      margin: 0 auto 24px auto;
+      background: var(--bg);
+      padding: 15mm 16mm;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    section {
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    h2 {
+      font-size: 15.5px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--accent-mid);
+      padding-bottom: 4px;
+    }
+
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin-bottom: 8px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--accent-dark);
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 0 4px 4px 0;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .box-do, .box-dont {
+      padding: 11px 13px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-mid);
+    }
+
+    .box-do {
+      background: #f8fbfd;
+      border-top: 3px solid var(--accent);
+    }
+
+    .box-dont {
+      background: var(--warn-bg);
+      border-top: 3px solid var(--warn-border);
+    }
+
+    .box-do h3, .box-dont h3 {
+      font-size: 13px;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .box-do h3 {
+      color: var(--accent);
+    }
+
+    .box-dont h3 {
+      color: var(--warn-text);
+    }
+
+    .box-do ul, .box-dont ul {
+      font-size: 13.5px;
+      margin-bottom: 0;
+    }
+
+    /* --- ESTILOS ESPECÍFICOS INFOGRAFÍA (HOJA 2) --- */
+    .infographic-header {
+      background: var(--accent-dark);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .infographic-header .tag {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .infographic-header h1 {
+      color: #ffffff;
+      font-size: 19px;
+    }
+
+    .infographic-header .subtitle {
+      color: #d9e2ec;
+      font-size: 13px;
+    }
+
+    .expectations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .exp-card {
+      border-radius: 6px;
+      padding: 12px 14px;
+      border: 1.5px solid;
+    }
+
+    .exp-real {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .exp-unreal {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    .exp-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .exp-real .exp-title {
+      color: var(--ok-text);
+    }
+
+    .exp-unreal .exp-title {
+      color: var(--warn-text);
+    }
+
+    .exp-card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      font-size: 13px;
+    }
+
+    .exp-card li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    .exp-real li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--ok-border);
+    }
+
+    .exp-unreal li::before {
+      content: "✕";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--warn-border);
+    }
+
+    .steps-strip {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .strip-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--accent-mid);
+      border-top: 3px solid var(--accent);
+      border-radius: 5px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+
+    .step-card h4 {
+      font-size: 13px;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mini-panel {
+      border: 1px solid var(--accent-mid);
+      border-radius: 6px;
+      padding: 11px 13px;
+      background: #ffffff;
+    }
+
+    .mini-panel h3 {
+      font-size: 13.5px;
+      color: var(--accent-dark);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--accent-light);
+      padding-bottom: 4px;
+    }
+
+    .mini-panel ul {
+      font-size: 12.8px;
+      padding-left: 16px;
+      margin-bottom: 0;
+    }
+
+    .mini-panel li {
+      margin-bottom: 5px;
+    }
+
+    .golden-rule {
+      background: var(--gold-bg);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .golden-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gold-border);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--accent-mid);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 13px;
+        line-height: 1.44;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 10mm 12mm;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      section, .callout, .two-col, .expectations-grid, .steps-strip, .bottom-grid, .golden-rule {
+        break-inside: avoid;
+      }
+
+      .infographic-header, .exp-real, .exp-unreal, .steps-strip, .step-card, .golden-rule, .box-do, .box-dont, .callout {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      @page {
+        size: A4;
+        margin: 6mm;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .two-col, .expectations-grid, .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sheet {
+        padding: 16px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PÁGINA 1: GUÍA EXPLICATIVA PARA FAMILIAS -->
+  <article class="sheet">
+    <header>
+      <span class="tag">Orientación para familias · Guía práctica</span>
+      <h1>Cómo ayudar a tu hijo/a adolescente a empezar a estudiar</h1>
+      <p class="subtitle">Claves para las tardes en casa, especialmente cuando no hay un adulto presente</p>
+    </header>
+
+    <section>
+      <h2><span class="num">1</span> ¿Qué está pasando en realidad? (Por qué cuesta tanto arrancar)</h2>
+      <p>Cuando un adolescente no se pone a estudiar por las tardes —sobre todo cuando está solo o llegáis tarde a casa—, es muy fácil pensar que es falta de ganas, comodidad o desinterés. Sin embargo, en la adolescencia (y aún más cuando existen dificultades de atención, organización o frustración previa con los estudios) el problema principal suele estar en <strong>el momento de empezar</strong>.</p>
+      <p>Arrancar una tarea que no apetece, que no está clara o que genera sensación de agobio exige un esfuerzo mental alto en un momento del día en el que ya hay cansancio acumulado. Cuando no hay nadie cerca que ayude a romper esa inercia, el cerebro busca alivio rápido: pospone, se distrae o lo deja para más tarde. Cuanto más avanza la tarde, más pesa la culpa y más difícil resulta sentarse.</p>
+      <div class="callout">
+        <strong>Idea clave:</strong> Pedir «que sea responsable y empiece solo» no suele funcionar si antes no facilitamos el camino. La autonomía no aparece de golpe por exigirla: se construye <strong>haciendo más fácil el primer paso</strong>.
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span> Qué podéis hacer en casa (y qué conviene evitar)</h2>
+      <p>Vuestro papel no es convertiros en vigilantes permanentes ni en policías del cuaderno —algo que en la adolescencia desgasta mucho la relación y aumenta el rechazo—, sino <strong>facilitar el arranque</strong> y evitar que el estudio sea una batalla diaria.</p>
+
+      <div class="two-col">
+        <div class="box-do">
+          <h3>Lo que sí ayuda</h3>
+          <ul>
+            <li><strong>Acordar una «ventana de inicio», no una hora rígida de pelea:</strong> pactar una franja asumible (ej. entre las 17:15 y las 17:45) ligada a algo cotidiano como merendar o descansar un rato.</li>
+            <li><strong>Pedir un primer paso muy pequeño:</strong> abrir el libro, preparar una asignatura o leer dos ejercicios. Una vez dentro, es más fácil seguir.</li>
+            <li><strong>Dejar el terreno preparado:</strong> mesa despejada, material a mano y móvil fuera de la habitación antes de sentarse.</li>
+            <li><strong>Separar el arranque de la revisión:</strong> si llegáis tarde y cansados, evitad el interrogatorio nada más entrar por la puerta; revisad en un momento tranquilo acordado.</li>
+            <li><strong>Reconocer el esfuerzo de empezar:</strong> validar que cuesta arrancar cuando está solo o cansado ayuda a buscar soluciones sin bajar la exigencia.</li>
+          </ul>
+        </div>
+
+        <div class="box-dont">
+          <h3>Lo que conviene evitar</h3>
+          <ul>
+            <li><strong>El control constante o preguntar cada media hora:</strong> genera desconfianza y hace que dependa de que le empujéis desde fuera en vez de aprender a arrancar.</li>
+            <li><strong>Sermones o amenazas justo cuando toca ponerse:</strong> aumentan el bloqueo, la ansiedad o la discusión y dificultan todavía más empezar.</li>
+            <li><strong>Esperar perfección desde el primer día:</strong> habrá tardes buenas y tardes torcidas. Lo importante es la mejora a lo largo de la semana, no hacerlo perfecto cada día.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span> Las distracciones: cómo reducirlas y qué hacer cuando aparecen</h2>
+      <p>En adolescentes —y especialmente si hay dificultades atencionales o TDAH—, las distracciones van a ocurrir. Intentar eliminarlas al 100 % es poco realista y frustra a todos. El objetivo es <strong>quitar trampas fáciles</strong> y ayudarle a volver a la tarea sin drama.</p>
+      <ul>
+        <li><strong>Alejar el distractor antes de empezar:</strong> tener el móvil encima de la mesa exige demasiada fuerza de voluntad. Sacarlo de la habitación, activar el modo concentración o cerrar pestañas innecesarias reduce mucho los despistes.</li>
+        <li><strong>Un papel de «cosas para luego»:</strong> cuando le vengan ideas o pendientes a la cabeza, apuntarlos rápido en una hoja aparte evita que se quede dándoles vueltas o coja el móvil para mirarlo.</li>
+        <li><strong>Temporizadores con sentido (chequeo suave, no castigo):</strong> poner un aviso cada 10–15 minutos para preguntarse <em>«¿sigo en lo que toca o me he ido?»</em> puede ayudar en tramos cortos, siempre que no corte el ritmo ni se viva como un fallo constante.</li>
+        <li><strong>Practicar el «reinicio sin drama»:</strong> distraerse no estropea toda la tarde. Lo importante es darse cuenta y volver al punto exacto donde estaba sin broncas ni sensación de haber fracasado.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span> Si los padres estáis separados: mantener continuidad entre casas</h2>
+      <p>Cuando hay cambios de domicilio (por semanas o días alternos), el mayor obstáculo para empezar a estudiar suele ser la <strong>falta de continuidad</strong>: materiales que se quedan en la otra casa o normas muy distintas que obligan a empezar de cero cada cambio.</p>
+      <ul>
+        <li><strong>Un «kit portátil» que viaje siempre en la mochila:</strong> una carpeta o estuche base con lo imprescindible evita el clásico <em>«se me quedó en casa de papá/mamá»</em> (tanto cuando es un despiste real como cuando sirve de excusa para no empezar).</li>
+        <li><strong>Acuerdo mínimo común, sin exigir casas idénticas:</strong> no hace falta que ambos hogares funcionen igual al minuto, pero sí ayuda acordar una franja orientativa de estudio y un criterio parecido sobre qué hacer si un día no se ha podido arrancar.</li>
+        <li><strong>Mantener al adolescente fuera del conflicto adulto:</strong> evitar comparaciones entre casas y limitar la comunicación sobre el estudio a lo práctico y objetivo, sin convertir el cambio de semana en un parte de incidencias.</li>
+        <li><strong>Adaptar el apoyo a la realidad de cada hogar:</strong> si en una casa pasa más rato solo por horarios laborales, ajustar las pautas de arranque a esa situación concreta sin culpabilizarse.</li>
+      </ul>
+    </section>
+
+    <p class="footer-note">Página 1 de 2 · Guía explicativa para familias (en la siguiente página tienes el resumen visual para tener a mano)</p>
+  </article>
+
+  <!-- PÁGINA 2: INFOGRAFÍA VISUAL DE EXPECTATIVAS Y PASOS -->
+  <article class="sheet">
+    <div class="infographic-header">
+      <div>
+        <span class="tag">Esquema visual · Para tener a mano en casa</span>
+        <h1>Expectativas realistas y pasos para arrancar el estudio</h1>
+        <p class="subtitle">Qué podemos esperar en este proceso y cómo facilitar que empiece sin batallas diarias</p>
+      </div>
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+    </div>
+
+    <!-- BLOQUE CENTRAL DE EXPECTATIVAS -->
+    <div class="expectations-grid">
+      <div class="exp-card exp-real">
+        <div class="exp-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Qué SÍ podemos esperar (realista)
+        </div>
+        <ul>
+          <li><strong>Avances graduales:</strong> empezar por 10–15 minutos o una tarea pequeña para vencer el bloqueo inicial.</li>
+          <li><strong>Días buenos y días torcidos:</strong> habrá tardes en las que cueste más; lo que importa es la tendencia de la semana.</li>
+          <li><strong>Distracciones puntuales:</strong> se va a despistar, pero puede aprender a detectarlo y volver sin tirar la tarde.</li>
+          <li><strong>Apoyo externo al principio:</strong> acuerdos previos, mesa lista y recordatorios suaves antes de lograr autonomía real.</li>
+          <li><strong>Menos conflicto en casa:</strong> bajar la tensión al llegar permite hablar y revisar con más calma.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card exp-unreal">
+        <div class="exp-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          Qué NO va a pasar (aunque queramos)
+        </div>
+        <ul>
+          <li><strong>Autonomía total de un día para otro:</strong> pedir «que sea responsable solo» sin facilitar el arranque no funciona.</li>
+          <li><strong>Concentración perfecta sin despistes:</strong> especialmente con TDAH o cansancio, esperar cero distracciones solo frustra.</li>
+          <li><strong>Motivación espontánea para estudiar:</strong> casi nunca «le va a apetecer»; por eso necesita un arranque fácil, no ganas.</li>
+          <li><strong>Que los sermones o el control diario lo arreglen:</strong> perseguir cada tarde aumenta el rechazo y la evitación.</li>
+          <li><strong>Rutinas idénticas al milímetro si hay dos casas:</strong> funciona mejor un acuerdo mínimo común que exigir perfección.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4 PASOS PRÁCTICOS PARA IMPLEMENTAR POCO A POCO -->
+    <div class="steps-strip">
+      <div class="strip-title">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        4 pasos prácticos para ir implementando poco a poco
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-badge">Paso 1 · Antes</span>
+          <h4>Preparar el terreno</h4>
+          <p>Mesa despejada, material a mano y móvil fuera de la habitación antes de sentarse.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-badge">Paso 2 · Cuándo</span>
+          <h4>Ventana de inicio</h4>
+          <p>Franja flexible (ej. 17:15–17:45) ligada a merendar o descansar, sin hora de pelea.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-badge">Paso 3 · Cómo</span>
+          <h4>Primer paso mínimo</h4>
+          <p>Abrir el libro, leer dos ejercicios o hacer 10 min. Lo difícil es entrar, no terminar todo.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-badge">Paso 4 · Después</span>
+          <h4>Revisión sin juicio</h4>
+          <p>Separar el arranque de la revisión. Si se despistó, reinicio sin drama y sin bronca nocturna.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOS PANELES INFERIORES: DISTRACCIONES Y PADRES SEPARADOS -->
+    <div class="bottom-grid">
+      <div class="mini-panel">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          Si hay distracciones (TDAH / despistes)
+        </h3>
+        <ul>
+          <li><strong>Quitar trampas antes:</strong> móvil en otra estancia o modo bloqueo.</li>
+          <li><strong>Papel «para luego»:</strong> anotar ocurrencias en 3 segundos sin abrir pantallas.</li>
+          <li><strong>Aviso suave (10–15 min):</strong> chequeo rápido de <em>«¿sigo aquí?»</em> solo en tramos cortos.</li>
+          <li><strong>Volver sin culpa:</strong> despistarse es normal; retomar en el punto exacto.</li>
+        </ul>
+      </div>
+
+      <div class="mini-panel">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Si hay dos casas (padres separados)
+        </h3>
+        <ul>
+          <li><strong>Kit portátil en la mochila:</strong> carpeta y estuche base que siempre viajan con él/ella.</li>
+          <li><strong>Mínimo común entre hogares:</strong> franja orientativa parecida y criterio neutro si un día falla.</li>
+          <li><strong>Cero comparaciones entre casas:</strong> el estudio no debe entrar en disputas de adultos.</li>
+          <li><strong>Ajustar al horario real:</strong> adaptar el apoyo si en una casa pasa más tiempo solo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- REGLA DE ORO FINAL -->
+    <div class="golden-rule">
+      <div class="golden-icon">!</div>
+      <div>
+        <strong>Regla de oro para casa:</strong> No midáis el éxito de esta semana por cuántas horas estudia perfecto, sino por <strong>cuántos días consigue dar el primer paso sin bronca</strong>. Cuando el arranque deja de ser una pelea, la autonomía empieza a crecer.
+      </div>
+    </div>
+
+    <p class="footer-note">Página 2 de 2 · Infografía resumen para familias · Lista para imprimir en A4</p>
+  </article>
+
+</body>
+</html>
