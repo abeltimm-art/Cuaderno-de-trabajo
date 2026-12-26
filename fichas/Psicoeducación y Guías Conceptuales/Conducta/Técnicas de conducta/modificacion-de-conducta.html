@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modificación de conducta</title>
+<meta name="claude:search" content="Guía de estudio y consulta en español sobre modificación de conducta: qué es una conducta, análisis topográfico y funcional, secuencia ABC, reforzamiento, castigo y extinción, y cuatro técnicas con casos. Incluye un esquema interactivo del llanto y sus funciones y una práctica de clasificación. Morado y naranja, fondo con dibujos y tres aspectos a elegir.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1fc,#17111f);--pan:light-dark(#fff,#221a2e);--ink:light-dark(#1d1528,#f2ecf9);--sub:light-dark(#5b5068,#b9adc8);--line:light-dark(#d9cee6,#43364f);
+--fn:light-dark(#6d28b8,#c79bff);--fo:light-dark(#b34700,#ffa05c);--fnp:light-dark(#eadcfb,#3a2554);--fop:light-dark(#ffe3cf,#4d2b14);--hero:#4c1d86;--hf:Figtree,system-ui,sans-serif;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%238a63b8' stroke-opacity='.13' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='38' cy='40' r='16'/%3E%3Cpath d='M38 30v10l7 5M33 20h10M110 22h38v24h-20l-9 9v-9h-9zM118 31h22M118 38h14M186 30l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1zM24 110l28-28 8 8-28 28-10 2zM96 92h30v36H96zM103 88h16v8h-16zM102 106h18M102 114h18M168 96c8-14 28-4 22 10-3 8-14 14-20 20-6-6-17-12-20-20-5-14 12-24 18-10zM28 160h30v30H28zM28 170h-8v10h8M58 170h8v10h-8M104 188a18 18 0 1 1 18 0v8h-18zM108 202h10M170 160l30 0M170 160v34h30v-34M185 160v34M178 152l7 8 7-8'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-skin=bullet]{color-scheme:light;--bg:#fdfcf7;--pan:#fffefb;--line:#c9c4b4;--hero:#28324e;--hf:"Patrick Hand",Figtree,cursive;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1.2' fill='%23b5b0a0'/%3E%3C/svg%3E")}
+:root[data-skin=pizarra]{color-scheme:dark;--bg:#1f3a31;--pan:#274a3f;--ink:#f4f6ee;--sub:#c3d4c9;--line:#54786b;--fnp:#45406b;--fop:#66452a;--fn:#d5bcff;--fo:#ffb57d;--hero:#142a23;--hf:"Patrick Hand",Figtree,cursive;--pat:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--pat) var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);line-height:1.12;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}*+h3{margin-top:1.1em}p,li{max-width:68ch}p{margin:0 0 .9em}ul,ol{margin:0 0 .9em;padding-left:1.3em}li{margin-bottom:.35em}
+.w{max-width:1160px;margin:auto;padding-inline:max(4vw,16px)}section{padding-block:clamp(28px,4vw,52px)}
+.p{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.6vw,28px);margin-bottom:18px}.p>:last-child{margin-bottom:0}
+.g2,.g3{display:grid;gap:18px;margin-bottom:18px}.g2>.p,.g3>.p{margin:0}@media(min-width:680px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.fo{color:var(--fo)}.fn{color:var(--fn)}.s{color:var(--sub);font-size:15px}
+button{font:600 16px/1.2 Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer}:focus-visible{outline:3px solid #ff9a4d;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.hero{background:none!important;color:#000!important}nav,.skins,.opts,#practica{display:none!important}body{background:#fff;font-size:11pt}.p{break-inside:avoid}:root{color-scheme:light!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding-block:22px 34px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);margin:0 0 .25em}.hero .lead{font-size:18px;max-width:60ch}
+.skins{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;font-size:15px;margin-bottom:18px}
+.hero button{background:transparent;color:#fff;border-color:#ffffff80}.hero button[aria-pressed=true]{background:#fff;color:#1d1528;border-color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.abc{display:grid;gap:12px;align-items:stretch}.abc>div{border-radius:14px;padding:18px;color:#1d1528;background:#fff}.abc .r{background:#ffb27a;text-align:center}.abc b{display:block;font-size:15px;margin-bottom:4px}.abc p{margin:0;font-size:18px;line-height:1.35}
+.abc svg{width:130px;display:block;margin:0 auto 6px}
+.res{margin:14px 0 0;font-size:18px;min-height:3em}
+@media(min-width:680px){.abc{grid-template-columns:1fr 210px 1fr}.abc>div:not(.r){display:flex;flex-direction:column;justify-content:center}}
+nav{position:sticky;top:0;z-index:5;background:var(--pan);border-bottom:1px solid var(--line)}nav div{display:flex;gap:4px;overflow-x:auto}nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:13px 10px}nav a:hover{color:var(--fn);text-decoration:underline}
+</style>
+<header class="hero"><div class="w">
+<div class="skins" role="group" aria-label="Aspecto"><span>Aspecto</span><button data-s="dibujos">Dibujos</button><button data-s="bullet">Bullet</button><button data-s="pizarra">Pizarra</button></div>
+<h1>Modificación de conducta</h1>
+<p class="lead">La pregunta útil no es «¿qué le pasa?», sino «¿para qué le sirve esta conducta?». Un mismo llanto puede cumplir funciones distintas. Elige una:</p>
+<div class="opts" id="fun" role="group" aria-label="Función del llanto"></div>
+<div class="abc">
+<div><b>Antecedente</b><p id="fa">La madre está ocupada con otra cosa.</p></div>
+<div class="r"><svg viewBox="0 0 130 130" role="img" aria-label="Niño llorando"><circle cx="65" cy="68" r="50" fill="#ffdcc4"/><path d="M15 66C10 20 45 6 72 10c34 2 48 28 43 58-6-14-14-24-24-28-18 10-46 10-60 4-8 6-13 12-16 22z" fill="#2b1d3d"/><path d="M36 64q9-8 18 0M76 64q9-8 18 0" fill="none" stroke="#2b1d3d" stroke-width="4" stroke-linecap="round"/><path d="M42 72c-7 12-9 20-3 23s11-6 7-23zM88 72c7 12 9 20 3 23s-11-6-7-23z" fill="#3d9be0"/><path d="M50 98q15-24 30 0q-15 10-30 0z" fill="#7a1f2b"/></svg><b>Respuesta</b><p>El niño llora</p></div>
+<div><b>Consecuente</b><p id="fc">La madre se acerca y le atiende.</p></div>
+</div>
+<p class="res" id="fr" aria-live="polite">Función: obtener atención. Se mantiene por reforzamiento positivo.</p>
+</div></header>
+<nav aria-label="Secciones"><div class="w"><a href="#conducta">Conducta</a><a href="#analisis">Forma y función</a><a href="#abc">Casos ABC</a><a href="#consecuencias">Consecuencias</a><a href="#tecnicas">Técnicas</a><a href="#practica">Practica</a><a href="#proceso">El proceso</a></div></nav>
+
+<main class="w">
+<section id="conducta">
+<h2>Una conducta es una conexión aprendida, no una acción suelta</h2>
+<div class="p"><p>La modificación de conducta aplica de forma sistemática los principios del aprendizaje y de la psicología experimental para eliminar, disminuir o cambiar conductas no adaptativas: las que causan malestar o impiden alcanzar los propios objetivos. También sirve para crear e incrementar las deseadas.</p>
+<p>Su unidad de análisis es la <strong>interacción</strong> entre una respuesta y una situación. La conducta no es «andar», sino «andar hacia el otro lado de la calle cuando el semáforo se pone en rojo para los coches y estos se detienen».</p></div>
+<div class="g2">
+<div class="p"><h3>Sí es conducta aprendida</h3><ul><li>Salivar al ver un limón o al oír hablar de él.</li><li>Llorar y temblar al ver a alguien con bata blanca y jeringuilla.</li></ul></div>
+<div class="p"><h3>No lo es: reacción o reflejo</h3><ul><li>Salivar cuando caen gotas de limón en la lengua.</li><li>Mover la pierna por un golpe de martillo en la rótula.</li></ul></div>
+</div>
+<div class="p"><p>El límite no es absoluto. Incluso en cuadros con clara base orgánica, como un <em>delirium tremens</em>, la forma y el contenido de los síntomas guardan relación con la historia de aprendizaje de la persona.</p></div>
+<div class="g2">
+<div class="p"><h3>Condicionamiento operante</h3><p><strong>Ed → R → Er+</strong></p><ul><li><strong>Ed, estímulo discriminativo:</strong> señal de que la respuesta probablemente será reforzada. El semáforo en rojo y los coches parados.</li><li><strong>R, respuesta:</strong> la acción observable. Cruzar.</li><li><strong>Er+, estímulo reforzador:</strong> la consecuencia que mantiene o aumenta la conducta. Llegar a la otra acera.</li></ul></div>
+<div class="p"><h3>Condicionamiento clásico</h3><p><strong>EC → RC</strong></p><ul><li><strong>EC, estímulo condicionado:</strong> era neutro y, al asociarse con otro, provoca una respuesta aprendida. La bata blanca.</li><li><strong>RC, respuesta condicionada:</strong> la respuesta aprendida ante el EC. El miedo y el llanto, por la asociación previa con inyecciones dolorosas.</li></ul></div>
+</div>
+<div class="p"><h3>Describe, no etiquetes</h3><p>«Caprichoso», «vago» o «baja autoestima» no se pueden observar, medir ni manipular. Una definición operativa sí permite intervenir:</p><p><span class="s">En lugar de</span> <s>es caprichoso</s><br><span class="s">escribe</span> <strong>«grita y tira al suelo sus juguetes cuando se le dice que vaya a acostarse»</strong>.</p></div>
+</section>
+
+<section id="analisis">
+<style>.head{border-radius:10px;padding:10px 16px;margin:0 0 16px}.pf .head{background:var(--fop)}.pn .head{background:var(--fnp)}dl{margin:0}dt{font-weight:800}dd{margin:0 0 .8em}.tree{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;margin-bottom:14px}.tree>span,.tree li{background:var(--fop);border-radius:10px;padding:10px 12px;margin:0 0 6px;list-style:none;font-size:16px}.tree ul{padding:0;margin:0}.tree .f{background:var(--fnp)}.tree ul.f{background:none}.tree ul.f li{background:var(--fnp)}</style>
+<h2>Primero cómo es, después para qué sirve</h2>
+<div class="g2">
+<div class="p pf"><h3 class="head">Análisis topográfico: la forma</h3><p>¿Qué hace exactamente y cómo lo hace? Es una descripción objetiva, basada en observación directa o en instrumentos como un cronómetro.</p>
+<dl><dt>Frecuencia o tasa</dt><dd>Veces que ocurre en un periodo. Retrasos de un empleado en un mes.</dd><dt>Duración</dt><dd>Tiempo que se mantiene. Minutos que llora un niño al quedarse en la guardería.</dd><dt>Intensidad</dt><dd>Fuerza o magnitud. Volumen de la voz.</dd><dt>Latencia</dt><dd>Tiempo entre el estímulo y el inicio de la respuesta. Lo que tarda un adolescente en empezar los deberes desde que se le pide.</dd><dt>Calidad</dt><dd>Corrección respecto a un modelo ideal. La escritura de un alumno.</dd></dl></div>
+<div class="p pn"><h3 class="head">Análisis funcional: la función</h3><p>¿Para qué lo hace? Relaciona antecedentes, respuesta y consecuentes. El resultado es siempre una <strong>hipótesis</strong>: hay que contrastarla con observación sistemática y, en contextos más rigurosos, con una evaluación funcional experimental antes de intervenir.</p>
+<p>Funciones habituales: llamar la atención, escapar de una tarea o evitarla, conseguir un objeto y autoestimularse.</p>
+<h3>La forma no revela la función</h3>
+<div class="tree"><span>Llorar</span><ul class="f"><li>Que su madre le atienda</li><li>Evitar una tarea</li><li>Pedir un juguete</li></ul></div>
+<div class="tree"><ul><li>Llorar o gritar</li><li>Tirarse al suelo</li><li>Tardar en vestirse</li></ul><span class="f">Evitar ir al colegio</span></div></div>
+</div>
+<div class="p"><h3>De dónde salen los datos</h3><p><strong>Métodos indirectos.</strong> Entrevistas y cuestionarios a la persona o a su entorno (familia, profesorado): cuándo ocurre, qué pasa antes y qué pasa después.</p><p><strong>Métodos directos.</strong> Observación sistemática en el entorno natural. Son los que ofrecen más garantías, porque se ve la secuencia en acción.</p><p>En ambos casos conviene un registro con tres columnas: antecedente, respuesta y consecuente.</p></div>
+</section>
+
+<section id="abc">
+<style>.sq{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none}.sq li{background:var(--fnp);border-radius:10px;padding:14px;margin:0}.sq li:nth-child(2){background:var(--fop)}.sq b{display:block;font-size:15px}@media(min-width:680px){.sq{grid-template-columns:repeat(3,1fr)}}</style>
+<h2>Dos casos leídos con la secuencia ABC</h2>
+<article class="p"><h3>Juan, nueve años: evitar gimnasia</h3><p>Se niega a desayunar, se pelea con su hermano y tarda mucho en vestirse, pero solo los lunes y los miércoles.</p>
+<ol class="sq"><li><b>Antecedente</b>Mañanas de lunes y miércoles, los días con clase de gimnasia.</li><li><b>Respuesta</b>No desayuna, discute y se viste muy despacio.</li><li><b>Consecuente</b>Llega sistemáticamente tarde al colegio.</li></ol>
+<p><strong>Hipótesis principal: reforzamiento negativo por escape o evitación.</strong> Al llegar tarde se libra de una clase que le resulta aversiva.</p><p><strong>Hipótesis alternativa: falta de refuerzo de lo adecuado.</strong> Cuando se viste y desayuna rápido y no se pelea, su madre no hace nada. La conducta adaptativa no recibe consecuencia positiva, y eso también hay que tenerlo en cuenta al intervenir.</p></article>
+<article class="p"><h3>Laura, alumna de primaria: obtener atención</h3><p>Grita o hace ruidos fuertes cuando la profesora explica en la pizarra o ayuda a otros compañeros.</p>
+<ol class="sq"><li><b>Antecedente</b>La profesora retira su atención de Laura y la dirige a la pizarra o a otros alumnos.</li><li><b>Respuesta</b>Laura grita o hace un ruido disruptivo.</li><li><b>Consecuente</b>La profesora se interrumpe, la mira y le pide silencio.</li></ol>
+<p><strong>Hipótesis: reforzamiento social positivo.</strong> El premio es la atención inmediata. Aunque llegue como regañina, para Laura es preferible a no recibir ninguna.</p></article>
+</section>
+
+<section id="consecuencias">
+<style>.q{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.q>div{border-radius:14px;padding:clamp(12px,2vw,22px);background:var(--fnp)}.q>.d{background:var(--fop)}.q h3{margin-bottom:.3em;font-size:clamp(17px,2.4vw,24px);hyphens:auto}.q p{font-size:16px}.q strong{display:block;margin-bottom:.4em}.ex{display:flex;align-items:flex-end;gap:5px;height:150px;border-bottom:2px solid var(--sub);margin:12px 0 6px}.ex i{flex:1;background:var(--fn);border-radius:4px 4px 0 0}.ex i.x{background:var(--fo)}</style>
+<h2>Las consecuencias deciden si una conducta se repite</h2>
+<p>«Positivo» y «negativo» no significan bueno y malo: indican si un estímulo <strong>aparece</strong> o <strong>desaparece</strong>. Reforzar siempre aumenta o mantiene; castigar siempre disminuye.</p>
+<div class="q">
+<div><h3>Reforzamiento positivo</h3><strong>Aparece algo agradable. La conducta aumenta.</strong><p>Pulsas el interruptor y se enciende la luz. Se asocia a emociones gratificantes.</p></div>
+<div><h3>Reforzamiento negativo</h3><strong>Desaparece algo desagradable. La conducta aumenta.</strong><p>Bajas la persiana y deja de molestarte el sol. Se asocia al alivio.</p></div>
+<div class="d"><h3>Castigo positivo</h3><strong>Aparece algo desagradable. La conducta disminuye.</strong><p>Tocas un interruptor en mal estado y te da una descarga.</p></div>
+<div class="d"><h3>Castigo negativo</h3><strong>Desaparece algo agradable. La conducta disminuye.</strong><p>Pulsas el botón equivocado, la persiana se bloquea y pierdes la luz natural.</p></div>
+</div>
+<div class="g2">
+<div class="p"><h3>Escape y evitación</h3><p>Son las dos modalidades del reforzamiento negativo.</p><p><strong>Escape:</strong> la conducta termina con algo aversivo que ya está presente. Bajar la persiana porque la luz ya molesta.</p><p><strong>Evitación:</strong> impide que llegue a aparecer. Cerrar los ojos antes de entrar en una habitación muy iluminada.</p></div>
+<div class="p"><h3>Cautela con el castigo</h3><p>Suele ir asociado a frustración y ansiedad. El castigo positivo debe quedar restringido a circunstancias en las que parezca la única alternativa aconsejable y después de haber debatido éticamente su uso.</p></div>
+</div>
+<div class="p"><h3>Extinción: antes de bajar, sube</h3><p>Una conducta que antes se reforzaba deja de reforzarse y, con el tiempo, desaparece. Al principio aumenta su frecuencia o intensidad: si la luz no se enciende, pulsamos varias veces antes de rendirnos.</p>
+<div class="ex" id="ext" role="img" aria-label="Esquema: la conducta es estable, sube al retirar el refuerzo y después desciende hasta casi desaparecer"></div>
+<p class="s"><span class="fn">Morado: con refuerzo.</span> <span class="fo">Naranja: refuerzo retirado.</span> Esquema orientativo, no son datos reales.</p></div>
+</section>
+
+<section id="tecnicas">
+<style>.st{display:grid;gap:8px;list-style:none;padding:0;margin:0 0 16px}.st li{background:var(--fnp);border-radius:8px;padding:10px 14px;margin:0;max-width:none}.ch{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:4px 0 12px}.ch i{height:22px;border-radius:4px;background:var(--line)}.ch i.o{background:var(--fn)}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}.no{border:2px dashed var(--fo)}@media(max-width:600px){table{font-size:14px}}</style>
+<h2>Cuatro técnicas: tres para construir y una para reducir</h2>
+<article class="p" id="moldeamiento"><h3>Moldeamiento: una conducta nueva, paso a paso</h3>
+<p>Se refuerzan <strong>aproximaciones sucesivas</strong> a una conducta final y se dejan de reforzar las anteriores. El reforzador final debe ser natural para que la conducta se mantenga, como el placer de leer o los beneficios sociales de ser más asertivo.</p>
+<ol><li><strong>Define la conducta final</strong> con total claridad: «mantener una conversación de 10 minutos».</li><li><strong>Identifica la conducta inicial:</strong> lo que ya sabe hacer es lo primero que reforzarás.</li><li><strong>Establece los pasos intermedios.</strong> Es lo más delicado: ni tan pequeños que aburran ni tan grandes que frustren.</li><li><strong>Marca el ritmo:</strong> refuerza de forma continua hasta consolidar cada paso y solo entonces avanza.</li></ol>
+<h3>María, ocho años: sujetar el lápiz</h3><ol class="st" id="maria"><li>Pulgar e índice: meter canicas en una botella</li><li>Pulgar y corazón: coger corazones de madera</li><li>Pulgar y anular: recoger aros</li><li>Pulgar y meñique: manipular cubos pequeños</li><li><strong>Sujetar correctamente el lápiz para dibujar</strong></li></ol></article>
+
+<article class="p" id="encadenamiento"><h3>Encadenamiento: unir conductas que ya existen</h3>
+<p>Enlaza conductas sencillas en una secuencia compleja. El reforzador de un paso es la señal (Ed) del siguiente: ver el aceite caliente indica que toca echar el huevo; verlo cocinarse, que toca la sal.</p>
+<h3>Carlos, diez años: ducharse solo</h3><p>La ducha se dividió en 16 pasos y se enseñó <strong>hacia atrás</strong>, empezando por el último. Así el logro y el elogio de sus padres llegaban justo al terminar.</p>
+<div id="carlos"></div>
+<h3>En qué se diferencia del moldeamiento</h3>
+<table><thead><tr><th></th><th>Moldeamiento</th><th>Encadenamiento</th></tr></thead><tbody><tr><th>Parte de</th><td>Aproximaciones a una sola conducta que aún no existe</td><td>Varias conductas que ya existen</td></tr><tr><th>Pasos previos</th><td>Se extinguen</td><td>Se mantienen todos</td></tr><tr><th>Dirección</th><td>Siempre hacia delante</td><td>Hacia delante, hacia atrás o cadena completa</td></tr></tbody></table></article>
+
+<article class="p" id="fichas"><h3>Economía de fichas: incentivos para varias conductas a la vez</h3>
+<p>Se entregan fichas, puntos o pegatinas justo después de la conducta deseada y luego se canjean por premios, privilegios o actividades (<strong>reforzadores de apoyo</strong>). Permite reforzar al instante sin interrumpir la actividad.</p>
+<ul><li><strong>Conductas objetivo:</strong> observables, concretas y que ya sepa hacer. «Terminar los deberes antes de las 18:00», no «ser más responsable».</li><li><strong>Fichas y premios:</strong> fichas fáciles de manejar; premios variados y muy atractivos.</li><li><strong>Reglas:</strong> cuánto se gana por cada conducta y cuánto cuesta cada premio. Puede incluir <strong>coste de respuesta</strong>, es decir, perder fichas por conductas inadecuadas.</li><li><strong>Equilibrio:</strong> si hay participantes «ricos» y «pobres», la motivación se hunde.</li><li><strong>Explicación:</strong> todos deben entender el sistema antes de empezar.</li><li><strong>Retirada gradual:</strong> planifícala desde el principio para que las conductas pasen a mantenerse con reforzadores naturales.</li></ul>
+<h3>Elías, estudiante de primaria</h3><p>Gana fichas por levantar la mano antes de hablar y por terminar las tareas a tiempo. Al final de la semana las canjea por 15 minutos extra de recreo o por elegir un libro de la biblioteca del aula.</p></article>
+
+<article class="p" id="tiempofuera"><h3>Tiempo fuera: una pausa sin reforzadores</h3>
+<p>Justo después de la conducta inadecuada se retira a la persona del ambiente reforzante durante un tiempo breve. Es un <strong>castigo negativo</strong>: resta la oportunidad de obtener atención, juguetes o diversión.</p>
+<ol><li><strong>Concreta la conducta</strong> que lo activa: «pegar a tu hermano».</li><li><strong>Elige un lugar</strong> seguro, aburrido y sin estímulos. Nunca uno que dé miedo, como un cuarto oscuro.</li><li><strong>Avisa una sola vez,</strong> con calma y firmeza. Si se repite, no des más advertencias.</li><li><strong>Aplícalo de inmediato</strong> y siempre igual, sin discutir ni sermonear.</li><li><strong>Limita la duración:</strong> como regla común, un minuto por año de edad, con un máximo de 5 a 10 minutos y un temporizador.</li><li><strong>Ignora las protestas.</strong> Cualquier atención, incluso una regañina, puede reforzarlas.</li><li><strong>Termina con calma</strong> y refuerza la primera conducta positiva que aparezca después.</li></ol>
+<h3>Teresa, cuatro años: tirar juguetes</h3><p>Cuando lanza un juguete, su madre dice con calma: «Teresa, no tiramos los juguetes. Ve a la silla de pensar». Pasa 4 minutos en una silla del pasillo y sus protestas se ignoran. Después vuelve a jugar y, cuando guarda bien un juguete, su madre la elogia.</p></article>
+<div class="p no"><h3>Antes del tiempo fuera, mira la función</h3><p>Si la conducta sirve para escapar de una tarea, sacar al niño de la situación puede darle justo lo que busca y reforzarla. Encaja mejor cuando lo que la mantiene es la atención o el acceso a algo agradable.</p><p class="s">Nota añadida al reunir los textos: no aparece en los originales.</p></div>
+<div class="p"><p>En la práctica se combinan. Para mejorar el rendimiento académico se pueden moldear hábitos de estudio, encadenar los pasos de los deberes y mantener la motivación con fichas.</p></div>
+</section>
+
+<section id="practica">
+<h2>Practica: ¿qué proceso es?</h2>
+<div class="p"><p class="s" id="pn"></p><p id="pq" style="font-size:22px;font-weight:600;line-height:1.35;min-height:4em"></p><div class="opts" id="po"></div><p id="pf" aria-live="polite" style="min-height:3.2em"></p><button id="px">Siguiente</button></div>
+</section>
+
+<section id="proceso">
+<h2>De la observación a la intervención</h2>
+<ol class="sq"><li><b>Definir</b>Describe la conducta de forma operativa y observable, con la situación en la que ocurre.</li><li><b>Analizar</b>Mide su forma y formula una hipótesis sobre su función. Contrástala.</li><li><b>Intervenir</b>Aplica reforzamiento, extinción y, con cautela, castigo mediante la técnica que encaje con la función.</li></ol>
+<div class="p"><p><strong>Eliminar no basta.</strong> Hay que ofrecer una forma alternativa y más adaptativa de conseguir lo mismo: atención, escape de una tarea o una necesidad sensorial. La conducta problemática se entiende así como una estrategia poco hábil para cubrir una necesidad, no como culpa de la persona. El objetivo no es manipular, sino ganar autonomía, bienestar y calidad de vida.</p></div>
+<p class="s">Elaborado a partir de tres guías y una infografía de NotebookLM. La guía de técnicas indica como base el manual de Jorge Barraca Mairal. Los casos son ejemplos didácticos de esos textos.</p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement;
+const skin=s=>{R.dataset.skin=s;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))};
+let s0='dibujos';try{s0=localStorage.getItem('mc-skin')||s0}catch{}
+skin(s0);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{skin(b.dataset.s);try{localStorage.setItem('mc-skin',b.dataset.s)}catch{}});
+
+const F=[['Atención','La madre está ocupada con otra cosa.','La madre se acerca y le atiende.','Función: obtener atención. Se mantiene por reforzamiento positivo.'],
+['Evitar una tarea','Se le pide que haga los deberes.','La tarea se retira o se aplaza.','Función: escapar de la tarea o evitarla. Se mantiene por reforzamiento negativo.'],
+['Conseguir un juguete','Ve un juguete que quiere y no lo tiene.','Le compran el juguete.','Función: conseguir un objeto. Se mantiene por reforzamiento positivo.'],
+['Tiene frío','Hace frío y no lleva abrigo.','Le abrigan y deja de tener frío.','Función: librarse de un malestar. Se mantiene por reforzamiento negativo.']];
+const pick=i=>{const f=F[i];$('fa').textContent=f[1];$('fc').textContent=f[2];$('fr').textContent=f[3];[...$('fun').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$('fun').innerHTML=F.map(f=>`<button>${f[0]}</button>`).join('');
+[...$('fun').children].forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+
+$('ext').innerHTML=[55,58,54,57,56,78,96,84,62,44,30,18,10,5,2].map((h,i)=>`<i class="${i>4?'x':''}" style="height:${h}%"></i>`).join('');
+$('maria').querySelectorAll('li').forEach((l,i)=>l.style.width=60+i*10+'%');
+$('carlos').innerHTML=[[1,'Primero: echar la ropa sucia y la toalla al cesto'],[2,'Después: ponerse el pijama y echar la ropa al cesto'],[6,'Se van añadiendo pasos anteriores: secarse, salir de la ducha…'],[16,'Al final: la secuencia completa, desde coger el pijama']].map(([n,t])=>`<div>${t}</div><div class="ch" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i class="${i>=16-n?'o':''}"></i>`).join('')}</div>`).join('');
+
+const O=['Reforzamiento positivo','Reforzamiento negativo','Castigo positivo','Castigo negativo','Extinción'];
+const Q=[['Laura grita en clase, la profesora la mira y le pide silencio. Laura grita cada vez más.',0,'Aparece atención y la conducta aumenta. Que sea una regañina no la convierte en castigo.'],
+['Juan tarda en vestirse, llega tarde y se libra de gimnasia. Cada lunes vuelve a pasar.',1,'Desaparece algo aversivo y la conducta se mantiene.'],
+['Teresa tira un juguete y pasa 4 minutos en una silla, sin juguetes ni atención. Cada vez tira menos.',3,'Se retira el acceso a lo agradable y la conducta disminuye: es el tiempo fuera.'],
+['El interruptor se ha roto. Pulsas varias veces y al final dejas de hacerlo.',4,'La conducta deja de recibir su refuerzo. El aumento inicial es típico.'],
+['Tocas un interruptor en mal estado, recibes una descarga y no vuelves a tocarlo.',2,'Aparece algo aversivo y la conducta disminuye.'],
+['Elías levanta la mano antes de hablar y recibe una ficha. Lo hace cada vez más.',0,'Aparece un reforzador simbólico y la conducta aumenta.'],
+['Elías pierde dos fichas por interrumpir e interrumpe menos.',3,'Se retira algo agradable y la conducta disminuye: es el coste de respuesta.'],
+['Cierras los ojos antes de entrar en una sala muy iluminada y no te deslumbras. Lo repites siempre.',1,'La conducta impide que aparezca algo aversivo: es evitación.']];
+let n=0,ok=0,done=false;
+const ask=()=>{done=false;$('pn').textContent=`Situación ${n+1} de ${Q.length}`;$('pq').textContent=Q[n][0];$('pf').textContent='';$('px').hidden=true;
+$('po').innerHTML=O.map(o=>`<button>${o}</button>`).join('');
+[...$('po').children].forEach((b,i)=>b.onclick=()=>{if(done)return;done=true;const c=Q[n][1];if(i===c)ok++;$('po').children[c].style.background='var(--fnp)';if(i!==c)b.style.background='var(--fop)';
+$('pf').textContent=(i===c?'Correcto. ':`Es ${O[c].toLowerCase()}. `)+Q[n][2];$('px').hidden=false;$('px').textContent=n<Q.length-1?'Siguiente':'Ver resultado'})};
+$('px').onclick=()=>{if(n<Q.length-1){n++;ask()}else if(done){done=false;$('pn').textContent='Resultado';$('pq').textContent=`Has acertado ${ok} de ${Q.length}.`;$('po').innerHTML='';$('pf').textContent='';$('px').textContent='Empezar de nuevo'}else{n=ok=0;ask()}};
+ask();
+}
+</script>
+</body>
+</html>
