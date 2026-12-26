@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Franja Vulnerable - Guía Práctica y Protocolo de Rutinas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        slate: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Modern scrollbar and custom styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print CSS Optimizations */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 11pt !important;
+                line-height: 1.4 !important;
+            }
+            .print-full-width {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .page-break-before {
+                page-break-before: always;
+                break-before: page;
+            }
+            .avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-card {
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                margin-bottom: 1rem !important;
+                padding: 1rem !important;
+            }
+            /* Force tab content display in print */
+            .tab-content {
+                display: block !important;
+            }
+            .tab-content.hidden-in-print {
+                display: none !important;
+            }
+            .fridge-poster {
+                border: 3px dashed #0f766e !important;
+                padding: 1.5rem !important;
+                page-break-before: always;
+            }
+        }
+
+        /* Checkbox custom toggle */
+        .task-checkbox:checked + label {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        /* Animation transitions */
+        .tab-panel {
+            transition: opacity 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- TOP CONTROL BAR / HEADER -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-teal-600 p-2 rounded-lg text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold leading-tight">LA FRANJA VULNERABLE</h1>
+                        <p class="text-xs text-teal-400 font-medium">Guía de Transición y Funciones Ejecutivas en el Hogar</p>
+                    </div>
+                </div>
+
+                <!-- View Mode Controls & Print Options -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Mode Selector Buttons -->
+                    <div class="bg-slate-800 p-1 rounded-lg flex items-center border border-slate-700 text-xs font-medium">
+                        <button id="btn-view-interactive" onclick="setViewMode('interactive')" class="px-3 py-1.5 rounded-md text-white bg-teal-600 shadow transition-all">
+                            Vista Interactiva
+                        </button>
+                        <button id="btn-view-full" onclick="setViewMode('full')" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition-all">
+                            Documento Completo
+                        </button>
+                    </div>
+
+                    <!-- Print Menu Dropdown -->
+                    <div class="relative inline-block text-left">
+                        <button onclick="togglePrintMenu()" class="inline-flex items-center gap-1.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                            </svg>
+                            <span>Imprimir / PDF</span>
+                            <svg class="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+
+                        <div id="print-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-200 z-50 py-2 text-slate-800">
+                            <div class="px-3 py-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Opciones de Impresión</div>
+                            <button onclick="triggerPrint('all')" class="w-full text-left px-4 py-2 text-xs hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between">
+                                <span>📄 Todo el Documento Guía</span>
+                                <span class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500">Completo</span>
+                            </button>
+                            <button onclick="triggerPrint('parents-guide')" class="w-full text-left px-4 py-2 text-xs hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between">
+                                <span>⚡ Esquema Actuación Padres</span>
+                                <span class="text-[10px] bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded">Resumen</span>
+                            </button>
+                            <button onclick="triggerPrint('kids-poster')" class="w-full text-left px-4 py-2 text-xs hover:bg-teal-50 hover:text-teal-700 flex items-center justify-between">
+                                <span>📌 Cartel Nevera (Niño/a)</span>
+                                <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Para Pegar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRINT HEADER (Only visible during physical print) -->
+    <div class="hidden print:block p-4 border-b border-slate-300 mb-6">
+        <h1 class="text-2xl font-bold text-slate-900">LA FRANJA VULNERABLE</h1>
+        <p class="text-sm text-slate-600">Estrategias y protocolo de apoyo ejecutivo para la llegada del colegio a casa</p>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+            <!-- NAVIGATION SIDEBAR (Interactive Mode Only) -->
+            <nav id="sidebar-nav" class="no-print lg:col-span-1 space-y-1 bg-white p-3 rounded-2xl shadow-sm border border-slate-200 self-start sticky top-20">
+                <div class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-400">Pestañas del Contenido</div>
+                
+                <button onclick="switchTab(0)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all bg-teal-50 text-teal-800 border-l-4 border-teal-600" data-tab="0">
+                    <span class="p-1 rounded bg-teal-200 text-teal-800 text-xs">⚡</span>
+                    <span>Guía Rápida Padres</span>
+                </button>
+
+                <button onclick="switchTab(1)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all" data-tab="1">
+                    <span class="text-slate-400">1.</span>
+                    <span>Reencuadre Padres</span>
+                </button>
+
+                <button onclick="switchTab(2)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all" data-tab="2">
+                    <span class="text-slate-400">2.</span>
+                    <span>Control vs. Alternativas</span>
+                </button>
+
+                <button onclick="switchTab(3)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all" data-tab="3">
+                    <span class="text-slate-400">3.</span>
+                    <span>Protocolo de Abordaje</span>
+                </button>
+
+                <button onclick="switchTab(4)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all" data-tab="4">
+                    <span class="text-slate-400">4.</span>
+                    <span>Menú Recarga Batería</span>
+                </button>
+
+                <button onclick="switchTab(5)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all" data-tab="5">
+                    <span class="text-slate-400">5.</span>
+                    <span>Fricción del Entorno</span>
+                </button>
+
+                <button onclick="switchTab(6)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all" data-tab="6">
+                    <span class="p-1 rounded bg-amber-100 text-amber-800 text-xs">📌</span>
+                    <span>Cartel Nevera (Niños)</span>
+                </button>
+
+                <button onclick="switchTab(7)" class="tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all" data-tab="7">
+                    <span class="text-slate-400">7-8.</span>
+                    <span>Rescates y Ajustes</span>
+                </button>
+            </nav>
+
+            <!-- MAIN CONTENT AREA -->
+            <main id="content-container" class="lg:col-span-3 space-y-8">
+
+                <!-- PESTAÑA 0: GUÍA RÁPIDA / ESQUEMA DE ACTUACIÓN PARA PADRES (NUEVO RESUMEN INTERACTIVO) -->
+                <section id="tab-0" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="border-b border-slate-200 pb-5 mb-6">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Hoja de Ruta para Padres</span>
+                            <button onclick="triggerPrint('parents-guide')" class="no-print text-teal-700 hover:text-teal-900 text-xs font-semibold flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                                Imprimir este esquema
+                            </button>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-2">⚡ Esquema de Actuación Paso a Paso</h2>
+                        <p class="text-sm text-slate-600 mt-1">Guía práctica de referencia rápida para gestionar la franja vulnerable antes, durante y después del trabajo laboral.</p>
+                    </div>
+
+                    <!-- Checklist / Roadmap pasos para los papás -->
+                    <div class="space-y-6">
+                        <!-- Step 1 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-300 transition">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-teal-700 text-white font-bold w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+                                <div class="w-full">
+                                    <h3 class="text-base font-bold text-slate-900">ANTES DE LLEGAR (Preparar el Entorno en Casa)</h3>
+                                    <p class="text-xs text-slate-600 mb-3">Reducir la fricción de lo positivo y aumentar la de las pantallas antes de que llegue el niño.</p>
+                                    <ul class="space-y-2 text-xs text-slate-700">
+                                        <li class="flex items-center gap-2">
+                                            <input type="checkbox" id="p1-1" class="rounded text-teal-600 focus:ring-teal-500 h-4 w-4">
+                                            <label for="p1-1"><strong>Móvil / Pantallas:</strong> Estación de carga lista fuera de la habitación o bloqueo programado.</label>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <input type="checkbox" id="p1-2" class="rounded text-teal-600 focus:ring-teal-500 h-4 w-4">
+                                            <label for="p1-2"><strong>Alternativas visibles:</strong> Dejar un cómic, colores, música o pelota sobre la mesa principal.</label>
+                                        </li>
+                                        <li class="flex items-center gap-2">
+                                            <input type="checkbox" id="p1-3" class="rounded text-teal-600 focus:ring-teal-500 h-4 w-4">
+                                            <label for="p1-3"><strong>Merienda y lista:</strong> Dejar merienda accesible y el Cartel de Aterrizaje colgado en la nevera.</label>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-300 transition">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-teal-700 text-white font-bold w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">MIENTRAS EL NIÑO ESTÁ SOLO (Supervisión No Invasiva)</h3>
+                                    <p class="text-xs text-slate-600 mb-2">Evitar el control por llamada telefónica constante.</p>
+                                    <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900">
+                                        <strong>Regra de Oro:</strong> Máximo UN único mensaje/llamada si es preciso. <br>
+                                        <em>Ejemplo:</em> «Mira la lista de la nevera. Ahora toca merendar y descanso. Si te atascas al preparar la mesa, dime en qué paso te ayudo».
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-300 transition">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-teal-700 text-white font-bold w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">AL CRUZAR LA PUERTA (Efecto Umbral)</h3>
+                                    <p class="text-xs text-slate-600 mb-2">Aplicar la norma inviolable: <strong>"Conexión antes de Inspección"</strong>.</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mt-2">
+                                        <div class="bg-red-50 p-2.5 rounded-lg border border-red-200 text-red-900">
+                                            <span class="font-bold text-red-700">❌ NO HACER:</span>
+                                            <p class="mt-1">Entrar preguntando «¿Has hecho los deberes?» o recriminando «¡Llevas dos horas con la consola!»</p>
+                                        </div>
+                                        <div class="bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 text-emerald-900">
+                                            <span class="font-bold text-emerald-700">✅ SÍ HACER:</span>
+                                            <p class="mt-1">Saludar con afecto, reservar 10 minutos para hablar de su día y merendar/charlar antes de mirar la mesa de estudio.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-300 transition">
+                            <div class="flex items-start gap-3">
+                                <span class="bg-teal-700 text-white font-bold w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5">4</span>
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">ARRANQUE CONJUNTO (Microiniciación + Doble Presencia)</h3>
+                                    <p class="text-xs text-slate-600 mb-2">Si la tarea genera bloqueo o resistencia:</p>
+                                    <ul class="list-disc list-inside text-xs text-slate-700 space-y-1">
+                                        <li><strong>Reducir la escala:</strong> Pedir únicamente abrir el cuaderno o leer el primer enunciado (Microiniciación).</li>
+                                        <li><strong>Body Doubling:</strong> Sentarse a su lado en silencio durante 5 minutos para arrancar juntos sin dirigir compulsivamente.</li>
+                                        <li><strong>Marcar atasco:</strong> Si no sabe avanzar, dejar un gomet o marca en la pregunta difícil y pasar a la siguiente.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flowchart Card for Crisis -->
+                        <div class="p-4 rounded-xl bg-teal-900 text-white shadow-sm">
+                            <h3 class="text-sm font-bold text-teal-300 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                ¿Y SI EL PLAN FALLA HOY? (Tarjeta de Rescate)
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mt-3 text-slate-200">
+                                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                                    <span class="text-teal-400 font-bold block mb-1">Si está colgado del móvil</span>
+                                    Interrumpir sin sermón. Marcar cierre: «Fin del descanso. Dejamos el teléfono en la cocina y abrimos la agenda».
+                                </div>
+                                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                                    <span class="text-teal-400 font-bold block mb-1">Si está irritable / agotado</span>
+                                    Bajar exigencia. Priorizar el descanso sensorial 15 minutos. No forzar discusión pedagógica en ese instante.
+                                </div>
+                                <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                                    <span class="text-teal-400 font-bold block mb-1">Si se repite varios días</span>
+                                    No añadir más normas. Revisar en un momento de calma qué paso del entorno ha fallado y cambiar SOLO una cosa.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA 1: REENCUADRE PARA LOS PADRES -->
+                <section id="tab-1" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Sección 1</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Reencuadre para los Padres: ¿Qué ocurre en esa franja horaria?</h2>
+                    
+                    <div class="prose max-w-none text-slate-700 text-sm leading-relaxed space-y-4">
+                        <p>
+                            Después de varias horas de clase, un menor puede llegar con una importante carga de esfuerzo cognitivo, atención sostenida, demandas sociales y autocontrol. En niños con dificultades ejecutivas (TDAH, dislexia), ese esfuerzo puede ser especialmente costoso.
+                        </p>
+                        <p>
+                            Al llegar a casa se encuentra, además, con una situación que exige organizarse sin ayuda inmediata: decidir qué hacer primero, preparar la merienda, resistir distracciones, calcular el tiempo y empezar una tarea que quizá le resulte difícil.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                            <div class="p-4 bg-teal-50 rounded-xl border border-teal-100">
+                                <h3 class="font-bold text-teal-900 text-base mb-2">La dificultad para iniciar una tarea</h3>
+                                <p class="text-xs text-slate-600">
+                                    Empezar una actividad poco atractiva requiere más que conocer la instrucción. Hay que activar la atención, organizar los pasos, tolerar la incomodidad inicial y mantener el objetivo en mente. Cuando el niño está agotado, estas demandas superan sus recursos disponibles.
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <h3 class="font-bold text-slate-900 text-base mb-2">El móvil como vía rápida</h3>
+                                <p class="text-xs text-slate-600">
+                                    El teléfono y los videojuegos ofrecen estímulos inmediatos y requieren poco esfuerzo. Conviene observar qué función cumplen en cada caso: ¿desconectar, combatir el aburrimiento, aliviar tensión o evitar una tarea estresante?
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 rounded-xl border-l-4 border-amber-500 text-amber-900 text-xs">
+                            <strong>El mito de la Falsa Autonomía:</strong> A menudo pensamos que, por tener 10 años o más, ya debería organizar la tarde solo. Sin embargo, las funciones ejecutivas siguen en desarrollo. La autonomía no se consigue retirando de golpe la ayuda, sino ofreciendo una estructura que pueda e ir interiorizando.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA 2: EL ERROR HABITUAL: CONTROL A DISTANCIA -->
+                <section id="tab-2" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Sección 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">El error habitual: el control a distancia y la llegada en modo policía</h2>
+                    
+                    <p class="text-sm text-slate-600 mb-6">
+                        Cuando los padres ven que los deberes no avanzan, es frecuente intentar resolverlo mediante llamadas continuas o reproches al cruzar la puerta.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Card 1 -->
+                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                            <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                <span class="text-red-500">🚫</span> El control telefónico intermitente
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Llamar repetidamente para preguntar «¿Has empezado?», «¿Has dejado el móvil?» genera ansiedad sin ofrecer la ayuda ejecutiva concreta que el niño necesita para arrancar.
+                            </p>
+                            <div class="mt-3 p-3 bg-white rounded-lg border border-slate-200 text-xs text-teal-800">
+                                <strong>Alternativa propuesta:</strong> Acordar de antemano una rutina visible y, si hace falta, un único momento de contacto recordando el siguiente paso. <em>«Mira la lista de la nevera. Ahora toca merendar y preparar la mesa».</em>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                            <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                <span class="text-red-500">🚫</span> El "Efecto Umbral": entrar inspeccionando
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Llegar cansado del trabajo, ver al niño con el móvil y reaccionar con recriminación: <em>«¡Llevas toda la tarde sin hacer nada!»</em> destruye la disposición a cooperar.
+                            </p>
+                            <div class="mt-3 p-3 bg-white rounded-lg border border-slate-200 text-xs text-teal-800">
+                                <strong>Alternativa propuesta:</strong> Conexión antes de inspección. Saludar, interesarse por cómo se siente y compartir 10 minutos para reencontrarse antes de abordar las obligaciones.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA 3: PROTOCOLO DE ABORDAJE PARA LAS FAMILIAS -->
+                <section id="tab-3" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Sección 3</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Protocolo de Abordaje: De la supervisión al diseño del entorno</h2>
+
+                    <div class="space-y-6 text-sm text-slate-700">
+                        
+                        <!-- Step Accordions -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <div class="bg-teal-50 p-4 border-b border-slate-200 font-bold text-teal-900 flex justify-between items-center">
+                                <span>Paso 1. Pautar el tiempo de descompresión (30-45 min)</span>
+                                <span class="text-xs bg-teal-200 text-teal-800 px-2 py-0.5 rounded">Sin culpa pero con límites</span>
+                            </div>
+                            <div class="p-4 text-xs space-y-2 text-slate-600 bg-white">
+                                <p>Un tiempo de descanso ayuda a cambiar de contexto. Actividades sugeridas: merendar, ducharse, escuchar música o podcast, leer cómic, dibujar, moverse o descansar sin pantallas.</p>
+                                <p class="text-amber-800 font-medium">¿Y las pantallas? Dejar el teléfono en estación de carga acordada. Retirar la pantalla exige ofrecer una alternativa visible y atractiva.</p>
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <div class="bg-teal-50 p-4 border-b border-slate-200 font-bold text-teal-900 flex justify-between items-center">
+                                <span>Paso 2. Crear anclajes visuales paso a paso</span>
+                                <span class="text-xs bg-teal-200 text-teal-800 px-2 py-0.5 rounded">Soporte Ejecutivo</span>
+                            </div>
+                            <div class="p-4 text-xs space-y-2 text-slate-600 bg-white">
+                                <p>Las instrucciones orales se olvidan cuando hay cansancio. La lista debe colocarse en la puerta o la nevera con frases cortas y letra clara.</p>
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <div class="bg-teal-50 p-4 border-b border-slate-200 font-bold text-teal-900 flex justify-between items-center">
+                                <span>Paso 3. Regla de la Microiniciación</span>
+                                <span class="text-xs bg-teal-200 text-teal-800 px-2 py-0.5 rounded">Romper la inercia</span>
+                            </div>
+                            <div class="p-4 text-xs space-y-2 text-slate-600 bg-white">
+                                <p>El problema no es hacer la tarea, es empezarla. En lugar de «Ponte a estudiar», pedir una micro-acción: abrir el cuaderno, sacar la cartuchera, o leer el primer enunciado.</p>
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 rounded-xl overflow-hidden">
+                            <div class="bg-teal-50 p-4 border-b border-slate-200 font-bold text-teal-900 flex justify-between items-center">
+                                <span>Paso 4. Doble presencia (Body Doubling)</span>
+                                <span class="text-xs bg-teal-200 text-teal-800 px-2 py-0.5 rounded">Acompañamiento</span>
+                            </div>
+                            <div class="p-4 text-xs space-y-2 text-slate-600 bg-white">
+                                <p>El adulto se sienta al lado del menor los primeros 5 minutos sin fiscalizar cada movimiento. La simple presencia compartida reduce la carga de inicio.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tabla comparativa -->
+                        <h3 class="font-bold text-slate-900 text-base mt-6">Tabla Comparativa de Comunicación</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-700 border border-slate-200 rounded-lg">
+                                <thead class="bg-slate-100 text-slate-900 font-bold">
+                                    <tr>
+                                        <th class="p-3 border-b">En lugar de...</th>
+                                        <th class="p-3 border-b bg-teal-50 text-teal-900">Probar con...</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="p-3">«¿Has hecho ya los deberes?» nada más entrar.</td>
+                                        <td class="p-3 bg-teal-50/50 font-medium">«Hola, ¿qué tal te ha ido? ¿Cómo estás ahora?»</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">«¡Llevas dos horas sin hacer nada!»</td>
+                                        <td class="p-3 bg-teal-50/50 font-medium">«Veo que hoy te ha costado arrancar. Vamos a ver cuál es el siguiente paso».</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">«Siéntate y hazlo tú solo».</td>
+                                        <td class="p-3 bg-teal-50/50 font-medium">«Me siento contigo cinco minutos y empezamos juntos».</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3">Repetir instrucciones generales.</td>
+                                        <td class="p-3 bg-teal-50/50 font-medium">Señalar una acción concreta: «Abre el cuaderno por esta página».</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA 4: MENÚ DE RECARGA DE BATERÍA -->
+                <section id="tab-4" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between border-b pb-4 mb-4">
+                        <div>
+                            <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Sección 4</span>
+                            <h2 class="text-2xl font-bold text-slate-900">Menú de Recarga de Batería</h2>
+                        </div>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold">Interactivo</span>
+                    </div>
+                    
+                    <p class="text-xs text-slate-600 mb-6">
+                        Selecciona junto con tu hijo/a 1 o 2 actividades para incluir en su rutina personalizada de descompresión (30-45 min).
+                    </p>
+
+                    <!-- Interactive Menu Items Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-teal-400 transition cursor-pointer bg-slate-50 flex items-start gap-3" onclick="toggleMenuSelect(this)">
+                            <input type="checkbox" class="mt-1 rounded text-teal-600 focus:ring-teal-500">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">🚿 Reset Sensorial</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Ducha templada, tumbarse en un lugar tranquilo, bajar luz o cojines y manta.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-teal-400 transition cursor-pointer bg-slate-50 flex items-start gap-3" onclick="toggleMenuSelect(this)">
+                            <input type="checkbox" class="mt-1 rounded text-teal-600 focus:ring-teal-500">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">⚽ Descarga Física</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Bailar dos canciones, pelota, saltar seguro, estiramientos o paseo breve.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-teal-400 transition cursor-pointer bg-slate-50 flex items-start gap-3" onclick="toggleMenuSelect(this)">
+                            <input type="checkbox" class="mt-1 rounded text-teal-600 focus:ring-teal-500">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">🎵 Música y Escucha</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Música, podcast o audiolibro con dispositivo preparado sin navegación abierta.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-teal-400 transition cursor-pointer bg-slate-50 flex items-start gap-3" onclick="toggleMenuSelect(this)">
+                            <input type="checkbox" class="mt-1 rounded text-teal-600 focus:ring-teal-500">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">🎨 Actividad Manual</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Dibujar, colorear, piezas de construcción, manualidad o Lego preparado.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-teal-400 transition cursor-pointer bg-slate-50 flex items-start gap-3" onclick="toggleMenuSelect(this)">
+                            <input type="checkbox" class="mt-1 rounded text-teal-600 focus:ring-teal-500">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">📚 Intereses Personales</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Cómics o manga en papel, tocar un instrumento libremente o afición segura.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-slate-200 hover:border-teal-400 transition cursor-pointer bg-slate-50 flex items-start gap-3" onclick="toggleMenuSelect(this)">
+                            <input type="checkbox" class="mt-1 rounded text-teal-600 focus:ring-teal-500">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">🍎 Reposición y Merienda</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Comer algo preparado, beber agua y descansar tranquilamente.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-6 p-4 bg-slate-100 rounded-xl text-xs text-slate-600">
+                        <strong>Consejo de Elección:</strong> Preparad el menú en un momento relajado. Comenzad con pocas opciones. Si una actividad no le regula o alarga demasiado la transición, probad otra.
+                    </div>
+                </section>
+
+                <!-- PESTAÑA 5: LEY DE LA FRICCIÓN DEL ENTORNO -->
+                <section id="tab-5" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Sección 5</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">La Ley de la Fricción del Entorno</h2>
+                    
+                    <p class="text-sm text-slate-600 mb-6">
+                        Cuando un niño está cansado, cualquier paso adicional es una barrera. Si para dibujar tiene que buscar la caja y despejar la mesa, elegirá el móvil. Modifiquemos el entorno en lugar de exigir pura fuerza de voluntad.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Aumentar fricción pantallas -->
+                        <div class="p-5 bg-red-50/60 rounded-2xl border border-red-100">
+                            <h3 class="font-bold text-red-900 text-sm mb-3 flex items-center gap-2">
+                                <span>🔒</span> AUMENTAR Fricción para Pantallas
+                            </h3>
+                            <ul class="space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-500 font-bold">•</span>
+                                    <span>Móvil en estación de carga fuera del área de descanso.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-500 font-bold">•</span>
+                                    <span>Horario pactado previo sin redes ni videojuegos.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-red-500 font-bold">•</span>
+                                    <span>Mando de TV guardado en lugar acordado.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Reducir fricción alternativas -->
+                        <div class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-100">
+                            <h3 class="font-bold text-emerald-900 text-sm mb-3 flex items-center gap-2">
+                                <span>✨</span> REDUCIR Fricción para Alternativas
+                            </h3>
+                            <ul class="space-y-2 text-xs text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold">•</span>
+                                    <span>Dejar el cómic abierto encima de la mesa.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold">•</span>
+                                    <span>Materiales de dibujo o Lego listos para usar.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold">•</span>
+                                    <span>Merienda preparada en un sitio fácil de alcanzar.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-600 font-bold">•</span>
+                                    <span>Cuaderno abierto en la página que trabajará.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-teal-900 text-white rounded-xl text-xs text-center font-medium">
+                        Regla de Oro: Lo que queremos facilitar debe estar a la vista y listo para usar; lo que queremos limitar debe requerir un paso adicional pactado.
+                    </div>
+                </section>
+
+                <!-- PESTAÑA 6: PROTOCOLO DE ATERRIZAJE (CARTEL PARA LA NEVERA / NIÑO) -->
+                <section id="tab-6" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border-2 border-teal-600 fridge-poster">
+                    <div class="flex items-center justify-between border-b-2 border-teal-100 pb-4 mb-6">
+                        <div>
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Imprimible para el Menor</span>
+                            <h2 class="text-2xl font-black text-slate-900 mt-1">📌 MI PROTOCOLO DE LLEGADA A CASA</h2>
+                        </div>
+                        <button onclick="triggerPrint('kids-poster')" class="no-print bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow">
+                            Imprimir Solo Este Cartel
+                        </button>
+                    </div>
+
+                    <!-- Steps Poster Layout -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        
+                        <!-- Step 1 -->
+                        <div class="p-4 bg-teal-50 rounded-xl border border-teal-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-teal-700 text-white font-black w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                                <h3 class="font-bold text-slate-900 text-sm uppercase">SOLTAR LA MOCHILA (~5 min)</h3>
+                            </div>
+                            <ul class="text-xs text-slate-700 space-y-1 pl-2">
+                                <li>🎒 Dejo la mochila en su sitio.</li>
+                                <li>👟 Me quito los zapatos si quiero estar cómodo.</li>
+                                <li>🧼 Me lavo las manos y la cara.</li>
+                                <li>📋 Miro esta lista para saber qué viene.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="p-4 bg-teal-50 rounded-xl border border-teal-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-teal-700 text-white font-black w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                                <h3 class="font-bold text-slate-900 text-sm uppercase">CAMBIAR DE ESTADO (~15 min)</h3>
+                            </div>
+                            <p class="text-xs text-slate-700 pl-2">
+                                Elijo una actividad de mi Menú de Recarga: escuchar música, leer mi cómic, dibujar, moverme un poco o ducharme.
+                            </p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="p-4 bg-teal-50 rounded-xl border border-teal-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-teal-700 text-white font-black w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                                <h3 class="font-bold text-slate-900 text-sm uppercase">MERIENDA Y RECARGA (~15 min)</h3>
+                            </div>
+                            <ul class="text-xs text-slate-700 space-y-1 pl-2">
+                                <li>🍎 Como mi merienda y bebo agua.</li>
+                                <li>📱 Dejo el móvil en su estación de carga.</li>
+                                <li>🎵 Disfruto de estar tranquilo.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="p-4 bg-teal-50 rounded-xl border border-teal-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-teal-700 text-white font-black w-6 h-6 rounded-full flex items-center justify-center text-xs">4</span>
+                                <h3 class="font-bold text-slate-900 text-sm uppercase">DEJAR EL ANCLA PUESTA (~5 min)</h3>
+                            </div>
+                            <ul class="text-xs text-slate-700 space-y-1 pl-2">
+                                <li>✏️ Preparo la mesa y saco el material.</li>
+                                <li>📖 Abro el cuaderno por la página de hoy.</li>
+                                <li>🚀 Hago un paso pequeñito (microiniciación).</li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-6 border-t pt-4 text-center text-xs font-semibold text-slate-500">
+                        «No buscamos una tarde perfecta. Buscamos una rutina que nos ayude a estar bien».
+                    </div>
+                </section>
+
+                <!-- PESTAÑA 7: RESCATES Y AJUSTES -->
+                <section id="tab-7" class="tab-content bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Sección 7 y 8</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">¿Qué hacemos cuando el plan no funciona? e Introducción Gradual</h2>
+
+                    <div class="space-y-6 text-sm text-slate-700">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-slate-900 mb-2">Plan de Rescate para Días Difíciles</h3>
+                            <ul class="space-y-2 text-xs">
+                                <li><strong>Si se queda bloqueado y no empieza:</strong> Acercaos a un único paso («Vamos a abrir la agenda»). Acompañad 5 minutos.</li>
+                                <li><strong>Si se pasó el tiempo de descanso:</strong> Cierre claro sin discusión («El descanso ha terminado. Guardamos el móvil y preparamos la mesa»).</li>
+                                <li><strong>Si pasó la tarde con el móvil:</strong> Interrumpir la secuencia y retomar el siguiente paso posible. Revisar el entorno al día siguiente sin castigo improvisado.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-3">Implantación Gradual en 4 Fases</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="p-3 bg-teal-50 rounded-lg border border-teal-100">
+                                    <span class="font-bold text-teal-800">Fase 1: Entorno</span>
+                                    <p class="text-slate-600 mt-1">Elegir 2 actividades de recarga y poner lista visual.</p>
+                                </div>
+                                <div class="p-3 bg-teal-50 rounded-lg border border-teal-100">
+                                    <span class="font-bold text-teal-800">Fase 2: Practicar</span>
+                                    <p class="text-slate-600 mt-1">Ensayar juntos la secuencia en un día tranquilo.</p>
+                                </div>
+                                <div class="p-3 bg-teal-50 rounded-lg border border-teal-100">
+                                    <span class="font-bold text-teal-800">Fase 3: Pantallas</span>
+                                    <p class="text-slate-600 mt-1">Acordar horarios y la señal de fin de descanso.</p>
+                                </div>
+                                <div class="p-3 bg-teal-50 rounded-lg border border-teal-100">
+                                    <span class="font-bold text-teal-800">Fase 4: Ajustar</span>
+                                    <p class="text-slate-600 mt-1">Revisar tras una semana qué ha funcionado y qué cambiar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            <p>Guía de Apoyo Ejecutivo para el Hogar — Basado en el documento "LA FRANJA VULNERABLE V2"</p>
+            <p class="mt-1">Diseñado para familias, educadores y profesionales.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTIVITY & PRINT CONTROLS -->
+    <script>
+        let currentMode = 'interactive';
+        let activeTab = 0;
+
+        // Switch between interactive view (tabbed) and full continuous document view
+        function setViewMode(mode) {
+            currentMode = mode;
+            const interactiveBtn = document.getElementById('btn-view-interactive');
+            const fullBtn = document.getElementById('btn-view-full');
+            const sidebar = document.getElementById('sidebar-nav');
+            const allTabs = document.querySelectorAll('.tab-content');
+
+            if (mode === 'interactive') {
+                interactiveBtn.className = "px-3 py-1.5 rounded-md text-white bg-teal-600 shadow transition-all";
+                fullBtn.className = "px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition-all";
+                sidebar.classList.remove('hidden');
+                switchTab(activeTab);
+            } else {
+                fullBtn.className = "px-3 py-1.5 rounded-md text-white bg-teal-600 shadow transition-all";
+                interactiveBtn.className = "px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition-all";
+                sidebar.classList.add('hidden');
+                
+                // Show all tabs stacked vertically
+                allTabs.forEach(tab => {
+                    tab.classList.remove('hidden');
+                });
+            }
+        }
+
+        // Tab Switching logic
+        function switchTab(index) {
+            activeTab = index;
+            if (currentMode !== 'interactive') {
+                setViewMode('interactive');
+                return;
+            }
+
+            const allTabs = document.querySelectorAll('.tab-content');
+            const allBtns = document.querySelectorAll('.tab-btn');
+
+            allTabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.remove('hidden');
+                } else {
+                    tab.classList.add('hidden');
+                }
+            });
+
+            allBtns.forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = "tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all bg-teal-50 text-teal-800 border-l-4 border-teal-600";
+                } else {
+                    btn.className = "tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 text-slate-600 hover:bg-slate-100 transition-all";
+                }
+            });
+        }
+
+        // Toggle dropdown for print options
+        function togglePrintMenu() {
+            const dropdown = document.getElementById('print-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Close print menu when clicking outside
+        window.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('print-dropdown');
+            if (!e.target.closest('.relative')) {
+                if (!dropdown.classList.contains('hidden')) {
+                    dropdown.classList.add('hidden');
+                }
+            }
+        });
+
+        // Trigger customized print routines
+        function triggerPrint(type) {
+            const allTabs = document.querySelectorAll('.tab-content');
+            
+            // Close dropdown
+            document.getElementById('print-dropdown').classList.add('hidden');
+
+            if (type === 'all') {
+                allTabs.forEach(t => t.classList.remove('hidden-in-print'));
+            } else if (type === 'parents-guide') {
+                allTabs.forEach((t, idx) => {
+                    if (idx === 0) t.classList.remove('hidden-in-print');
+                    else t.classList.add('hidden-in-print');
+                });
+            } else if (type === 'kids-poster') {
+                allTabs.forEach((t, idx) => {
+                    if (idx === 6) t.classList.remove('hidden-in-print');
+                    else t.classList.add('hidden-in-print');
+                });
+            }
+
+            window.print();
+        }
+
+        // Menu item interactive toggle
+        function toggleMenuSelect(card) {
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            if (checkbox.checked) {
+                card.classList.add('border-teal-500', 'bg-teal-50/50');
+            } else {
+                card.classList.remove('border-teal-500', 'bg-teal-50/50');
+            }
+        }
+
+        // Initial setup
+        window.onload = function() {
+            switchTab(0);
+        };
+    </script>
+</body>
+</html>

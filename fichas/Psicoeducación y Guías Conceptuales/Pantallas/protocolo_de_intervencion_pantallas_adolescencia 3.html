@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROTOCOLO DE INTERVENCIÓN CONDUCTUAL Y CONTEXTUAL: Uso Severo de Tecnologías</title>
+  <style>
+    :root {
+      --primary-navy: #1a365d;
+      --secondary-blue: #2b6cb0;
+      --accent-blue: #3182ce;
+      --light-bg: #f7fafc;
+      --card-bg: #ffffff;
+      --text-dark: #2d3748;
+      --text-muted: #718096;
+      --border-gray: #e2e8f0;
+      --alert-bg: #fff5f5;
+      --alert-border: #e53e3e;
+      --warning-bg: #fffaf0;
+      --warning-border: #dd6b20;
+      --info-bg: #ebf8ff;
+      --info-border: #3182ce;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--light-bg);
+      margin: 0;
+      padding: 24px 12px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    /* BARRA DE ACCIÓN WEB */
+    .print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #edf2f7;
+      padding: 12px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-gray);
+    }
+
+    .print-btn {
+      background-color: var(--secondary-blue);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background-color: var(--primary-navy);
+    }
+
+    header {
+      background: var(--primary-navy);
+      color: #ffffff;
+      padding: 28px;
+      border-radius: 6px;
+      border-left: 8px solid var(--accent-blue);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .header-subtitle {
+      color: #cbd5e0;
+      font-size: 0.95rem;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .infographic-container {
+      text-align: center;
+      margin: 24px 0 32px 0;
+      padding: 20px;
+      background-color: #f7fafc;
+      border-radius: 8px;
+      border: 1px solid var(--border-gray);
+      page-break-inside: avoid;
+    }
+
+    .infografia-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .img-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .callout-box {
+      padding: 18px;
+      border-radius: 6px;
+      margin: 24px 0;
+      font-size: 0.95rem;
+      page-break-inside: avoid;
+    }
+
+    .callout-warning {
+      background-color: var(--warning-bg);
+      border: 1px solid #fbd38d;
+      border-left: 6px solid var(--warning-border);
+      color: #7b341e;
+    }
+
+    .callout-alert {
+      background-color: var(--alert-bg);
+      border: 1px solid #feb2b2;
+      border-left: 6px solid var(--alert-border);
+      color: #742a2a;
+    }
+
+    .callout-info {
+      background-color: var(--info-bg);
+      border: 1px solid #90cdf4;
+      border-left: 6px solid var(--info-border);
+      color: #2c5282;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      color: var(--primary-navy);
+      font-size: 1.2rem;
+      border-bottom: 2px solid var(--secondary-blue);
+      padding-bottom: 6px;
+      margin-top: 32px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      color: var(--secondary-blue);
+      font-size: 1.05rem;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+
+    .sub-bullet {
+      margin-left: 20px;
+      list-style-type: circle;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9rem;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border-gray);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #edf2f7;
+      color: var(--primary-navy);
+      font-weight: 700;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .highlight-text {
+      font-weight: 600;
+      color: var(--primary-navy);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-gray);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ESTILOS DE IMPRESIÓN IMPECABLES (A4) */
+    @media print {
+      @page {
+        size: A4;
+        margin: 1.5cm 1.5cm 1.5cm 1.5cm;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 9.5pt;
+        line-height: 1.45;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: transparent !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      header {
+        background: var(--primary-navy) !important;
+        color: #ffffff !important;
+        padding: 18px !important;
+        border-left: 6px solid var(--accent-blue) !important;
+        margin-bottom: 18px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h1 {
+        font-size: 13pt !important;
+        color: #ffffff !important;
+      }
+
+      .header-subtitle {
+        color: #e2e8f0 !important;
+        font-size: 8.5pt !important;
+      }
+
+      h2 {
+        font-size: 11pt !important;
+        margin-top: 22px !important;
+        margin-bottom: 10px !important;
+        border-bottom: 1.5px solid var(--primary-navy) !important;
+        page-break-after: avoid !important;
+      }
+
+      h3 {
+        font-size: 10pt !important;
+        margin-top: 14px !important;
+        page-break-after: avoid !important;
+      }
+
+      .infographic-container {
+        padding: 10px !important;
+        margin: 16px 0 !important;
+        background-color: #f7fafc !important;
+        border: 1px solid #cbd5e0 !important;
+        page-break-inside: avoid !important;
+      }
+
+      .infografia-img {
+        max-height: 19.5cm !important;
+        width: auto !important;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .callout-box, table, section, .card {
+        page-break-inside: avoid !important;
+      }
+
+      .callout-warning, .callout-alert, .callout-info {
+        border-width: 1px 1px 1px 5px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      th {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      td, th {
+        padding: 6px 8px !important;
+        font-size: 8.5pt !important;
+      }
+
+      footer {
+        margin-top: 24px !important;
+        padding-top: 10px !important;
+        font-size: 8pt !important;
+      }
+    }
+      /* ESTILOS PARA LA SECCIÓN DE BIBLIOGRAFÍA */
+.grid-bibliografia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.card-biblio {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #1a365d;
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-inside: avoid;
+}
+
+.badge-biblio {
+  align-self: flex-start;
+  background-color: #e2e8f0;
+  color: #1a365d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.card-biblio h4 {
+  color: #1a365d;
+  font-size: 0.95rem;
+  margin: 4px 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.autor-biblio {
+  font-size: 0.8rem;
+  color: #475569;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.desc-biblio {
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.link-biblio {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2b6cb0;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.link-biblio:hover {
+  text-decoration: underline;
+  color: #1a365d;
+}
+
+/* REGLAS ESPECÍFICAS PARA IMPRESIÓN (PDF / A4) */
+@media print {
+  .grid-bibliografia {
+    grid-template-columns: 1fr 1fr; /* Mantiene 2 columnas en papel */
+    gap: 12px;
+  }
+  .card-biblio {
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1a365d !important;
+    background-color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+  }
+  .link-biblio {
+    color: #1a365d !important;
+  }
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 1. BOTÓN DE ACCIÓN / CABECERA WEB -->
+  <div class="print-bar no-print">
+    <span style="font-size: 0.9rem; font-weight: 600; color: var(--primary-navy);">Documento Oficial Formateado para Impresión A4</span>
+    <button class="print-btn" onclick="window.print();">
+      🖨️ Imprimir / Guardar como PDF
+    </button>
+  </div>
+
+  <header>
+    <h1>PROTOCOLO DE INTERVENCIÓN CONDUCTUAL Y CONTEXTUAL</h1>
+    <p class="header-subtitle">Manejo de situaciones de uso severo, sospecha de adicción digital y franja de baja supervisión</p>
+  </header>
+
+  <!-- 2. INFOGRAFÍA AL PRINCIPIO -->
+  <div class="infographic-container">
+    <img src="infografia_pantallas.jpg" class="infografia-img" alt="Infografía de gestión de pantallas en la adolescencia">
+    <p class="img-note"><em>*Nota: Asegúrate de tener la imagen 'infografia_pantallas.jpg' en la misma carpeta que este archivo HTML para su correcta visualización e impresión.*</em></p>
+  </div>
+
+  <!-- 3. NOTA IMPORTANTE DE ADAPTACIÓN Y FLEXIBILIDAD -->
+  <div class="callout-box callout-warning">
+    <strong>IMPORTANTE (Adaptación y Flexibilidad):</strong> Los tiempos, días, franjas y controles técnicos que se mencionan en este documento son orientativos y deben adaptarse a la realidad de cada caso y familia. No todas las familias disponen de las mismas herramientas técnicas (por ejemplo, un router programable), por lo que lo fundamental es aplicar el principio de fondo adaptado a cada contexto.
+  </div>
+
+  <!-- 4. SECCIÓN: PRINCIPIOS DE INTERVENCIÓN -->
+  <section>
+    <h2>PRINCIPIOS DE INTERVENCIÓN</h2>
+    
+    <div class="callout-box callout-info" style="margin-top: 10px;">
+      <strong>PRINCIPIO INTERVENTIVO CLAVE:</strong> En casos donde el uso de pantallas presenta rasgos compulsivos o sospecha de adicción, retirarla sin una reestructuración ambiental previa genera reacciones explosivas o conductas de evasión severas. La intervención no se basa en confiar en la fuerza de voluntad del menor, sino en diseñar y blindar el entorno.
+    </div>
+
+    <h3>La Ley de Fricción (Manejo del Entorno)</h3>
+    <ul>
+      <li><strong>Fricción Máxima para la Tecnología Móvil / Ocio Digital:</strong> Se deben meter múltiples obstáculos físicos, técnicos y ambientales para acceder a las pantallas (estación de carga fuera de la habitación, apagado de red, ausencia de dispositivos recreativos en zonas de aislamiento, claves no compartidas).</li>
+      <li><strong>Fricción Cero para las Alternativas Saludables:</strong> Todo lo que queremos promover (música, cómics, libros, material de dibujo, merienda, cuadernos abiertos) debe estar preparado, a la vista, accesible y listo para usar sin esfuerzo inicial.</li>
+    </ul>
+  </section>
+
+  <!-- 5. SECCIÓN 1: REENCUADRE CLÍNICO Y ENFOQUE EN LA ADOLESCENCIA -->
+  <section>
+    <h2>1. REENCUADRE CLÍNICO Y ENFOQUE EN LA ADOLESCENCIA: DE LA IMPOSIBILIDAD AL ENTORNO</h2>
+    <p>
+      Cuando existe una comorbilidad neurodivergente (como TDAH) o un patrón de uso adictivo, el menor no posee la capacidad neurobiológica para interrumpir voluntariamente el consumo de estimulación dopaminérgica de alta intensidad. Exigir autorregulación cuando se encuentra solo en casa o a altas horas de la noche es un fallo de diseño en la intervención.
+    </p>
+    <p>
+      En plena adolescencia, además, la intervención requiere cuidar especialmente el enfoque relacional: no debe percibirse como un ataque personal o un castigo dictatorial para evitar la rebelión, el secretismo o la ruptura del vínculo. La restricción debe enmarcarse como una medida médica de higiene biológica y de salud para proteger su descanso y resetear un sistema nervioso sobreestimulado.
+    </p>
+
+    <h3>¿Qué ocurre en la mente del menor?</h3>
+    <ul>
+      <li><strong>Búsqueda incesante de dopamina:</strong> El cerebro fatigado tras el colegio busca la recompensa más rápida y sin esfuerzo.</li>
+      <li><strong>Ceguera temporal (Time Blindness):</strong> Incapacidad para percibir el paso del tiempo mientras interactúa con pantallas.</li>
+      <li><strong>Evitación afectiva:</strong> El móvil actúa como anestésico ante la soledad, el aburrimiento, la ansiedad o el cansancio acumulado.</li>
+    </ul>
+
+    <h3>Respuestas desadaptativas habituales</h3>
+    <ul>
+      <li><strong>Vigilancia nocturna:</strong> Mantenerse despierto a escondidas (sleep displacement), afectando al desarrollo y conducta.</li>
+      <li><strong>Oposición agresiva:</strong> Explosiones emocionales intensas al intentar retirar el dispositivo sin aviso previo.</li>
+      <li><strong>Búsqueda de grietas:</strong> Uso de consolas, pantallas escolares o dispositivos secundarios si se bloquea el principal.</li>
+    </ul>
+
+    <h3>El Error del Control a Distancia y el Enfoque Médico No Punitivo</h3>
+    <ul>
+      <li>Las llamadas e interrogatorios repetidos mientras el menor está solo (<em>"¿Has empezado?"</em>, <em>"¿Qué haces con el móvil?"</em>) solo aumentan la tensión y la confrontación.</li>
+      <li>Aplicar <strong>"conexión antes de inspección"</strong>: Al llegar a casa, saludar, interesarse por su estado emocional y ofrecer contención antes de fiscalizar las tareas.</li>
+      <li>Explicación asertiva en la adolescencia: <em>"Vemos que el consumo se te va de las manos, que no duermes y que esto te está machacando el descanso. No es un castigo personal, es una medida médica para resetear tu cerebro porque el sistema se ha desbordado."</em></li>
+    </ul>
+  </section>
+
+  <!-- 6. SECCIÓN 2: ABORDAJE DE LA FRANJA VULNERABLE -->
+  <section>
+    <h2>2. ABORDAJE DE LA FRANJA VULNERABLE (LLEGADA A CASA A SOLAS)</h2>
+    <p>
+      La franja en la que el menor llega a casa antes que los adultos es la de mayor riesgo. Durante este periodo, la supervisión a distancia mediante llamadas o mensajes es ineficaz y suele escalar la tensión. Se debe aplicar el Principio de Fricción Máxima para el entretenimiento digital y de Fricción Cero para las alternativas saludables.
+    </p>
+
+    <h3>Medidas Físicas y Ambientales Obligatorias</h3>
+    <ol>
+      <li><strong>Estación de Carga Central y Bloqueada:</strong> Los dispositivos no permanecen en la habitación ni al alcance inmediato. Durante la franja a solas, el teléfono de ocio no debe estar accesible de forma predeterminada.</li>
+      <li><strong>Canal Seguro de Comunicación (Modo Teléfono Directo):</strong> Si el menor necesita un teléfono por seguridad o contacto con la familia, este debe ser un dispositivo no inteligente (dumbphone) o un terminal con bloqueo estricto de navegador, tienda de apps y redes (solo llamadas/SMS activas).</li>
+      <li><strong>Secuencia de Enrutamiento Físico:</strong> El entorno físico debe guiar la conducta. Al abrir la puerta, el menor debe encontrar directamente la merienda lista y una tarjeta de instrucción clara con la primera acción de baja exigencia.</li>
+    </ol>
+  </section>
+
+  <!-- 7. SECCIÓN 3: INTERVENCIÓN EN CRISIS NOCTURNA -->
+  <section>
+    <h2>3. INTERVENCIÓN EN CRISIS NOCTURNA: PRIVACIÓN DEL SUEÑO</h2>
+    <p>
+      La privación de sueño por uso nocturno de pantallas es un agravante directo de la desregulación emocional, el fracaso escolar y los impulsos agresivos. Cuando existe sospecha de que el menor no duerme, se debe activar el Protocolo Nocturno Estricto.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Área de Intervención</th>
+          <th style="width: 45%;">Acción Concreta en el Hogar</th>
+          <th style="width: 30%;">Propósito Conductual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Retirada de Dispositivos</strong></td>
+          <td>Retiro total de móviles, tablets, consolas y mandos 1.5 horas antes de acostarse. Depósito en caja cerrada o dormitorio parental.</td>
+          <td>Eliminar la tentación y la estimulación luminosa que inhibe la melatonina.</td>
+        </tr>
+        <tr>
+          <td><strong>Desconexión de Red</strong></td>
+          <td>Programación del Router Wi-Fi para apagado automático de 21:30 a 07:30 (o desconexión manual/desactivación de datos).</td>
+          <td>Fricción técnica total. Sin red, la atracción del dispositivo disminuye radicalmente.</td>
+        </tr>
+        <tr>
+          <td><strong>Higiene del Entorno</strong></td>
+          <td>Dormitorio exclusivo para el descanso. Ausencia de televisión, PC o pantallas en la habitación del menor.</td>
+          <td>Romper la asociación del espacio de descanso con la estimulación digital.</td>
+        </tr>
+        <tr>
+          <td><strong>Supervisión Directa</strong></td>
+          <td>Verificación visual discreta en las primeras dos horas de sueño y al despertarse.</td>
+          <td>Confirmar que no existen dispositivos secundarios ocultos o prestados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. SECCIÓN 4: COORDINACIÓN CON LA ESCUELA -->
+  <section>
+    <h2>4. COORDINACIÓN CON LA ESCUELA Y EL ENTORNO EDUCATIVO</h2>
+    <p>
+      La intervención en casos severos falla si la escuela no está alineada. El menor suele utilizar la excusa de <em>"tengo que hacer los deberes en la pantalla"</em> o busca vías de escape en los dispositivos escolares (portátiles, tablets del centro).
+    </p>
+
+    <h3>Pautas para el Centro Educativo</h3>
+    <ul>
+      <li><strong>Comunicación Tutor-Familia:</strong> Establecer un canal semanal para verificar tareas reales y evitar el <em>"tengo que estar conectado"</em>.</li>
+      <li><strong>Uso Supervisado de Portátiles:</strong> Solicitar al centro la restricción de perfiles de navegación y bloqueo de juegos en la cuenta del alumno.</li>
+      <li><strong>Formato Papel Temporal:</strong> En fases iniciales de desintoxicación, solicitar la entrega de tareas en formato impreso/físico.</li>
+    </ul>
+
+    <h3>Detección de Señales Escolares</h3>
+    <ul>
+      <li><strong>Somnolencia en Clase:</strong> Registro de dormitaciones o falta de atención extrema en las primeras horas lectivas.</li>
+      <li><strong>Cambios de Humor:</strong> Irritabilidad o aislamiento durante los recreos o actividades grupales.</li>
+      <li><strong>Uso Clandestino:</strong> Intento de usar el móvil en baños o bajo el pupitre durante la jornada.</li>
+    </ul>
+
+    <div class="callout-box callout-info">
+      <strong>REGLA IMPORTANTE PARA LOS PADRES:</strong> Las conversaciones sobre tareas o uso de pantallas no se realizan por teléfono cuando el menor está solo. Las revisiones y acuerdos se hacen presencialmente, tras un tiempo de reconexión afectiva al llegar a casa.
+    </div>
+  </section>
+
+  <!-- 9. SECCIÓN 5: ESCALADO PROGRESIVO EN PASOS -->
+  <section>
+    <h2>5. ESCALADO PROGRESIVO EN PASOS (HOJA DE RUTA DE TRANSICIÓN)</h2>
+    <p>
+      No es realista pasar de una adicción o uso desregulado a una autorregulación perfecta. El cambio debe plantearse mediante una progresión por fases conductuales claras (los tiempos y días son orientativos y deben adaptarse a cada caso):
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Fase</th>
+          <th style="width: 28%;">Objetivo Principal</th>
+          <th style="width: 32%;">Acciones de la Familia / Escuela</th>
+          <th style="width: 18%;">Criterio de Avance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fase 1: Control Ambiental Estricto (Parón y Contención)</strong></td>
+          <td>Garantizar descanso nocturno y eliminar el uso a solas. Cortar el ciclo de abuso dopaminérgico.</td>
+          <td>Retiro total de pantallas a solas. Transición en casa con materiales físicos y presencia adulta de inicio. Bloqueo/apagado de red nocturno.</td>
+          <td>~7 días consecutivos con sueño reparador y sin explosiones de conducta severas.</td>
+        </tr>
+        <tr>
+          <td><strong>Fase 2: Estructura de Micro-Rutinas (Alternativas y Transición)</strong></td>
+          <td>Introducir alternativas sin pantalla y microiniciación de tareas. Evitar el vacío digital.</td>
+          <td>Lista visual de llegada (3 pasos). Menú de recarga analógico (deporte, música, lectura). Acompañamiento en el arranque de deberes.</td>
+          <td>Cumplimiento de la rutina de llegada 4 de 5 días lectivos.</td>
+        </tr>
+        <tr>
+          <td><strong>Fase 3: Ventanas Pautadas de Uso</strong></td>
+          <td>Enseñar el cierre programado del uso recreativo.</td>
+          <td>Uso de pantalla recreativa solo con adultos en casa, en zonas comunes y con temporizador visual visible (máx. 30-45 min).</td>
+          <td>Interrupción de la pantalla sin conducta agresiva tras el aviso de fin.</td>
+        </tr>
+        <tr>
+          <td><strong>Fase 4: Autonomía Acompañada (Contrato Conductual)</strong></td>
+          <td>Transferir el control de forma supervisada e introducir el contrato conductual pactado.</td>
+          <td>Uso de control parental pactado con el menor (Family Link / Tiempo de Uso). Autogestión de descansos con revisión semanal.</td>
+          <td>Consistencia en hábitos de descanso y cumplimiento de límites durante ~3 semanas.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 10. SECCIÓN 6: PLAN DE MANEJO CONDUCTUAL Y COORDINACIÓN TERAPÉUTICA -->
+  <section>
+    <h2>6. PLAN DE MANEJO CONDUCTUAL ANTE LA RESISTENCIA O ESTALLIDOS Y COORDINACIÓN TERAPÉUTICA</h2>
+    
+    <ol>
+      <li>
+        <strong>Mantener la Calma y la Firmeza (No Negociar en Caliente):</strong> Si el menor reacciona con ira al retirar el dispositivo o cortar la red, el adulto no entra en debates, explicaciones largas ni gritos.<br>
+        <em>Frase de anclaje: "Entiendo que estés molesto, pero el descanso y el acuerdo no son negociables. Hablaremos cuando estés más tranquilo".</em>
+      </li>
+      <li style="margin-top: 10px;">
+        <strong>Desescalada Somática:</strong> Ofrecer un espacio de calma sin exigencias académicas inmediatas. No exigir que se ponga a estudiar en pleno estado de agitación.
+      </li>
+      <li style="margin-top: 10px;">
+        <strong>Consecuencia Previsible, Nunca Punitiva:</strong> La consecuencia por saltarse el límite o intentar acceder a pantallas no es un castigo improvisado de semanas, sino el cierre inmediato del acceso recreativo ese día y la revisión del entorno (mayor restricción física).
+      </li>
+    </ol>
+
+    <div class="callout-box callout-alert" style="margin-top: 24px;">
+      <strong>COORDINACIÓN TERAPÉUTICA:</strong> Este protocolo sirve como marco de contención contextual mientras se confirma el abordaje por parte del profesional de la psicología. Debe presentarse al terapeuta para alinear los objetivos individuales de autorregulación con las pautas del hogar y la escuela.
+    </div>
+  </section>
+
+  
+  <!-- SECCIÓN 7: BIBLIOGRAFÍA Y GUÍAS DE REFERENCIA OFICIALES -->
+<section class="seccion-protocolo">
+  <h2 class="titulo-seccion"><span class="num-seccion">7</span> BIBLIOGRAFÍA Y DOCUMENTACIÓN DE REFERENCIA ONLINE</h2>
+  
+  <div class="callout-box info-box">
+    <p><strong>Nota de validez clínica e institucional:</strong> Las pautas descritas en este protocolo están alineadas con la evidencia científica actual, recomendaciones pediátricas nacionales e instrumentos elaborados por organismos públicos e instituciones oficiales en materia de salud mental y adicciones tecnológicas.</p>
+  </div>
+
+  <div class="grid-bibliografia">
+    
+    <div class="card-biblio">
+      <span class="badge-biblio">AEPED / AEPD</span>
+      <h4>Plan Digital Familiar y Posicionamiento sobre Pantallas (2024-2026)</h4>
+      <p class="autor-biblio">Asociación Española de Pediatría (AEP) & Agencia Española de Protección de Datos (AEPD)</p>
+      <p class="desc-biblio">Recomendaciones oficiales actualizadas por tramos de edad, pautas de higiene del descanso nocturno y la herramienta interactiva para crear acuerdos de uso en el hogar.</p>
+      <a href="https://plandigitalfamiliar.aeped.es/" target="_blank" rel="noopener" class="link-biblio">Acceder a la herramienta online &rarr;</a>
+    </div>
+
+    
+   
+
+    <div class="card-biblio">
+      <span class="badge-biblio">SALUD MENTAL Y FAMILIA</span>
+      <h4>Guía "Enredados con las pantallas" y Protocolos de Salud Mental Infantil</h4>
+      <p class="autor-biblio">Consejería de Sanidad / Consejería de Bienestar Social & Save the Children</p>
+      <p class="desc-biblio">Documentos enfocados en la desregulación emocional, el abordaje de la ansiedad/aislamiento vinculado al uso intensivo de pantallas y pautas de comunicación no punitiva con adolescentes.</p>
+      <a href="https://infanciayfamilias.castillalamancha.es/actualidad/guia-enredados-con-las-pantallas" target="_blank" rel="noopener" class="link-biblio">Descargar documento en PDF &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+
+  <footer>
+    PROTOCOLO DE INTERVENCIÓN CONDUCTUAL Y CONTEXTUAL — Documento Completo Formateado para Impresión A4 y Guardado PDF
+  </footer>
+
+</div>
+
+</body>
+</html>

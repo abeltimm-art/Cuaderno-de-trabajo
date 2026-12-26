@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa y Manual de Estilo para la Elaboración de Esquemas Visuales</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        indigoCustom: {
+                            50: '#f0f3ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 8.5pt;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+            .avoid-break {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .shadow-lg, .shadow-xl, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .bg-gradient-header {
+                background: #312e81 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 md:p-10 max-w-6xl mx-auto">
+
+    <!-- BOTÓN DE IMPRESIÓN FLOTANTE -->
+    <div class="no-print fixed bottom-6 right-6 z-50 flex gap-3">
+        <button onclick="window.print()" class="flex items-center gap-2 bg-indigoCustom-700 hover:bg-indigoCustom-800 text-white font-bold px-6 py-3.5 rounded-full shadow-2xl transition-all duration-200 transform hover:scale-105 active:scale-95 border border-indigoCustom-500">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            Imprimir Guía Completa / PDF (A4)
+        </button>
+    </div>
+
+    <!-- ENCABEZADO -->
+    <header class="bg-gradient-header bg-gradient-to-r from-indigoCustom-900 via-indigoCustom-800 to-indigoCustom-700 text-white p-6 sm:p-10 rounded-3xl shadow-xl mb-8 border border-indigoCustom-600 relative overflow-hidden avoid-break">
+        <div class="relative z-10">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="bg-indigoCustom-500/40 text-indigoCustom-100 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-indigoCustom-300/30">Manual Didáctico e Integral</span>
+                <span class="bg-amber-400 text-slate-900 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">Guía de Estilo Visual y Estrategias</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mb-3 leading-tight">
+                GUÍA COMPLETA Y MANUAL DE ESTILO PARA LA ELABORACIÓN DE ESQUEMAS VISUALES
+            </h1>
+            <p class="text-indigoCustom-100 text-xs sm:text-sm max-w-4xl leading-relaxed font-medium">
+                Herramienta para estudiantes, docentes y familias: desde la estructura lógica del texto (Metodología CEPE) hasta la maquetación visual, el formateo por niveles y las estrategias manipulativas táctiles.
+            </p>
+            
+            <div class="mt-6 pt-4 border-t border-indigoCustom-500/40 flex items-start gap-3 bg-indigoCustom-950/40 p-4 rounded-2xl">
+                <span class="text-2xl">🔑</span>
+                <div>
+                    <h2 class="text-xs font-bold text-amber-300 uppercase tracking-widest">La Regla de Oro del Esquema</h2>
+                    <p class="text-xs sm:text-sm text-slate-200">Un esquema eficaz no es un resumen redactado ni un volcado literal: es un <strong>mapa visual jerárquico que sustituye la lectura repetitiva por el reconocimiento conceptual en un golpe de vista de 5 segundos</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. QUÉ ES Y QUÉ NO ES -->
+    <section class="mb-10 avoid-break">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="bg-indigoCustom-700 text-white p-2 rounded-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1. ¿Qué es (y qué NO es) un Esquema?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-rose-50/90 border-2 border-rose-200 rounded-2xl p-6 relative">
+                <div class="flex items-center gap-2 text-rose-700 font-black text-lg mb-4 pb-2 border-b border-rose-200">
+                    <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    NO ES UN ESQUEMA
+                </div>
+                <ul class="space-y-3 text-slate-700 text-xs sm:text-sm">
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-rose-200 text-rose-800 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Error 1</span>
+                        <span><strong>Resumen redactado con flechas:</strong> Copiar oraciones completas del libro sustituyendo los puntos por guiones o líneas.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-rose-200 text-rose-800 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Error 2</span>
+                        <span><strong>Copia literal sin filtrado:</strong> Transcribir párrafos variando solo el color del título sin procesar la información.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-rose-200 text-rose-800 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Error 3</span>
+                        <span><strong>Lista vacía de epígrafes:</strong> Copiar solo los títulos del tema sin desarrollar los subconceptos clave.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-rose-200 text-rose-800 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Error 4</span>
+                        <span><strong>Saturación textual y visual:</strong> Llenar la hoja entera sin dejar márgenes ni diferenciar niveles de importancia.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-6 relative">
+                <div class="flex items-center gap-2 text-emerald-800 font-black text-lg mb-4 pb-2 border-b border-emerald-200">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    SÍ ES UN ESQUEMA AUTÉNTICO
+                </div>
+                <ul class="space-y-3 text-slate-700 text-xs sm:text-sm">
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-emerald-200 text-emerald-900 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Acierto 1</span>
+                        <span><strong>Mapa jerárquico visual:</strong> Estructura donde el tamaño, la sangría y los contenedores expresan la importancia.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-emerald-200 text-emerald-900 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Acierto 2</span>
+                        <span><strong>Síntesis radical:</strong> Uso exclusivo de sustantivos clave, términos técnicos y verbos de acción directa.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-emerald-200 text-emerald-900 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Acierto 3</span>
+                        <span><strong>Lenguaje simbólico:</strong> Incorporación de contenedores (marcos, cajas), iconos universales y conectores lógicos.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="bg-emerald-200 text-emerald-900 font-bold text-xs px-2 py-0.5 rounded mt-0.5">Acierto 4</span>
+                        <span><strong>Equilibrio espacial:</strong> Conserva un 30-40% de espacio en blanco para potenciar la memoria fotográfica.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. EL PROCESO DE 8 PASOS -->
+    <section class="mb-10 avoid-break">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="bg-indigoCustom-700 text-white p-2 rounded-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2. El Proceso Metodológico en 8 Pasos (Metodología CEPE)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-indigoCustom-100 text-indigoCustom-800 font-black rounded-lg flex items-center justify-center mb-2 text-xs">1</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Lectura Global</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Lectura rápida del texto completo sin subrayar nada para captar la idea general.</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-indigoCustom-600 uppercase">Exploración previa</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-indigoCustom-100 text-indigoCustom-800 font-black rounded-lg flex items-center justify-center mb-2 text-xs">2</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Lectura por Párrafos</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Lectura detenida. Poner un <strong>título marginal</strong> (1-2 palabras) al lado de cada párrafo.</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-indigoCustom-600 uppercase">Etiquetado Marginal</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-indigoCustom-100 text-indigoCustom-800 font-black rounded-lg flex items-center justify-center mb-2 text-xs">3</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Repaso de Títulos</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Revisar los títulos anotados para comprobar que reflejan la idea específica de cada bloque.</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-indigoCustom-600 uppercase">Ajuste de Etiquetas</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-indigoCustom-100 text-indigoCustom-800 font-black rounded-lg flex items-center justify-center mb-2 text-xs">4</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Organización Interna</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Reconocer cómo organizó el autor el texto (descripción, causa, comparación, secuencia...).</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-indigoCustom-600 uppercase">Esqueleto Lógico</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-amber-100 text-amber-900 font-black rounded-lg flex items-center justify-center mb-2 text-xs">5</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Localizar Componentes</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Averiguar en qué párrafos residen exactamente las causas, soluciones, fases o tipos.</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-amber-700 uppercase">Mapeado de Bloques</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-amber-100 text-amber-900 font-black rounded-lg flex items-center justify-center mb-2 text-xs">6</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Construir Esquema</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Elaborar la representación gráfica relacionando visualmente los componentes del tema.</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-amber-700 uppercase">Diagramación Visual</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-emerald-100 text-emerald-900 font-black rounded-lg flex items-center justify-center mb-2 text-xs">7</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Construir Significado</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Elaborar el resumen comprensivo expresando las ideas principales con palabras propias.</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-emerald-700 uppercase">Redacción propia</div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="w-7 h-7 bg-emerald-100 text-emerald-900 font-black rounded-lg flex items-center justify-center mb-2 text-xs">8</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Autopreguntas</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Formularse preguntas tipo examen sobre el esquema para afianzar en la memoria a largo plazo.</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-emerald-700 uppercase">Active Recall</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ESTRUCTURAS INTERNAS CON SUBCASOS -->
+    <section class="mb-10 avoid-break">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="bg-indigoCustom-700 text-white p-2 rounded-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">3. Estructuras Lógicas del Texto y Diagramas Recomendados</h2>
+        </div>
+
+        <div class="space-y-6">
+            <!-- CAUSALIDAD CON SUBCASOS -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-indigoCustom-800 text-base mb-2 flex items-center gap-2">
+                    <span>⚡</span> Estrategia Causal (Antecedente ➔ Consecuente)
+                </h3>
+                <p class="text-xs text-slate-600 mb-4">Marcas de texto: <em>"como consecuencia", "por tanto", "por ello", "debido a"</em>.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold text-indigoCustom-700 block mb-2">Caso 1: 1 Causa ➔ 1 Consecuencia</span>
+                        <svg viewBox="0 0 180 60" class="w-full h-auto">
+                            <rect x="5" y="15" width="70" height="30" rx="4" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="1.5"/>
+                            <text x="40" y="34" font-size="9" text-anchor="middle" fill="#312e81" font-weight="bold">Causa</text>
+                            <line x1="77" y1="30" x2="103" y2="30" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow)"/>
+                            <rect x="105" y="15" width="70" height="30" rx="4" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.5"/>
+                            <text x="140" y="34" font-size="9" text-anchor="middle" fill="#065f46" font-weight="bold">Efecto</text>
+                        </svg>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold text-indigoCustom-700 block mb-2">Caso 2: 1 Causa ➔ Varias Consecuencias</span>
+                        <svg viewBox="0 0 180 60" class="w-full h-auto">
+                            <rect x="5" y="15" width="55" height="30" rx="4" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="1.5"/>
+                            <text x="32" y="34" font-size="8" text-anchor="middle" fill="#312e81" font-weight="bold">Causa</text>
+                            <line x1="62" y1="25" x2="115" y2="12" stroke="#4f46e5" stroke-width="1.5"/>
+                            <line x1="62" y1="35" x2="115" y2="48" stroke="#4f46e5" stroke-width="1.5"/>
+                            <rect x="118" y="2" width="58" height="22" rx="3" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.5"/>
+                            <rect x="118" y="36" width="58" height="22" rx="3" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold text-indigoCustom-700 block mb-2">Caso 3: Varias Causas ➔ 1 Consecuencia</span>
+                        <svg viewBox="0 0 180 60" class="w-full h-auto">
+                            <rect x="5" y="2" width="58" height="22" rx="3" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="1.5"/>
+                            <rect x="5" y="36" width="58" height="22" rx="3" fill="#6366f1" fill-opacity="0.2" stroke="#6366f1" stroke-width="1.5"/>
+                            <line x1="65" y1="12" x2="118" y2="25" stroke="#4f46e5" stroke-width="1.5"/>
+                            <line x1="65" y1="48" x2="118" y2="35" stroke="#4f46e5" stroke-width="1.5"/>
+                            <rect x="120" y="15" width="55" height="30" rx="4" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROBLEMA SOLUCIÓN CON SUBCASOS -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-indigoCustom-800 text-base mb-2 flex items-center gap-2">
+                    <span>🛠️</span> Estrategia Problema / Solución
+                </h3>
+                <p class="text-xs text-slate-600 mb-4">Marcas de texto: <em>"una solución", "otra medida", "la dificultad estriba en"</em>.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold text-rose-700 block mb-2">Caso 1: 1 Problema ➔ 1 Solución</span>
+                        <svg viewBox="0 0 180 60" class="w-full h-auto">
+                            <rect x="5" y="15" width="70" height="30" rx="4" fill="#f43f5e" fill-opacity="0.15" stroke="#f43f5e" stroke-width="1.5"/>
+                            <text x="40" y="34" font-size="8" text-anchor="middle" fill="#881337" font-weight="bold">Problema</text>
+                            <line x1="77" y1="30" x2="103" y2="30" stroke="#f43f5e" stroke-width="2"/>
+                            <rect x="105" y="15" width="70" height="30" rx="4" fill="#06b6d4" fill-opacity="0.15" stroke="#06b6d4" stroke-width="1.5"/>
+                            <text x="140" y="34" font-size="8" text-anchor="middle" fill="#164e63" font-weight="bold">Solución</text>
+                        </svg>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold text-rose-700 block mb-2">Caso 2: 1 Problema ➔ N Soluciones</span>
+                        <svg viewBox="0 0 180 60" class="w-full h-auto">
+                            <rect x="5" y="15" width="55" height="30" rx="4" fill="#f43f5e" fill-opacity="0.15" stroke="#f43f5e" stroke-width="1.5"/>
+                            <line x1="62" y1="25" x2="115" y2="12" stroke="#f43f5e" stroke-width="1.5"/>
+                            <line x1="62" y1="35" x2="115" y2="48" stroke="#f43f5e" stroke-width="1.5"/>
+                            <rect x="118" y="2" width="58" height="22" rx="3" fill="#06b6d4" fill-opacity="0.15" stroke="#06b6d4" stroke-width="1.5"/>
+                            <rect x="118" y="36" width="58" height="22" rx="3" fill="#06b6d4" fill-opacity="0.15" stroke="#06b6d4" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold text-rose-700 block mb-2">Caso 3: N Problemas ➔ 1 Solución</span>
+                        <svg viewBox="0 0 180 60" class="w-full h-auto">
+                            <rect x="5" y="2" width="58" height="22" rx="3" fill="#f43f5e" fill-opacity="0.15" stroke="#f43f5e" stroke-width="1.5"/>
+                            <rect x="5" y="36" width="58" height="22" rx="3" fill="#f43f5e" fill-opacity="0.15" stroke="#f43f5e" stroke-width="1.5"/>
+                            <line x1="65" y1="12" x2="118" y2="25" stroke="#f43f5e" stroke-width="1.5"/>
+                            <line x1="65" y1="48" x2="118" y2="35" stroke="#f43f5e" stroke-width="1.5"/>
+                            <rect x="120" y="15" width="55" height="30" rx="4" fill="#06b6d4" fill-opacity="0.15" stroke="#06b6d4" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE BREAK -->
+    <div class="page-break"></div>
+
+    <!-- 4. JERARQUÍA TRADICIONAL NIVELES 1 AL 4 -->
+    <section class="mb-10 avoid-break">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="bg-indigoCustom-700 text-white p-2 rounded-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4. El Formato Tradicional de Llaves: Jerarquía por Niveles (1 al 4)</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-300 shadow-sm mb-6">
+            <h3 class="text-xs font-black text-indigoCustom-700 uppercase tracking-widest mb-4">Estructura de Sangrías para evitar alinear la información al mismo nivel</h3>
+            
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-indigoCustom-900 text-white p-3.5 rounded-xl">
+                    <span class="bg-indigoCustom-500 text-white font-black text-xs px-2.5 py-1 rounded-md uppercase">Nivel 1</span>
+                    <span class="font-extrabold text-sm sm:text-base tracking-wide">TÍTULO CENTRAL / TEMA PRINCIPAL</span>
+                    <span class="sm:ml-auto text-xs text-indigoCustom-200 italic">(Letra mayúscula grande, caja destacada)</span>
+                </div>
+
+                <div class="pl-4 sm:pl-8 border-l-4 border-indigoCustom-300 space-y-4">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-indigoCustom-100 text-indigoCustom-900 p-3 rounded-lg border border-indigoCustom-200">
+                        <span class="bg-indigoCustom-700 text-white font-bold text-xs px-2 py-0.5 rounded">Nivel 2</span>
+                        <span class="font-bold text-xs sm:text-sm">Anotación Marginal / Categoría (ej. "Características")</span>
+                        <span class="sm:ml-auto text-xs text-indigoCustom-700 italic">(Color secundario, negrilla mediana)</span>
+                    </div>
+
+                    <div class="pl-4 sm:pl-8 border-l-3 border-amber-300 space-y-3">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                            <span class="bg-amber-400 text-slate-900 font-bold text-[11px] px-2 py-0.5 rounded">Nivel 3</span>
+                            <span class="font-semibold text-xs text-slate-800">Palabra Clave + Verbo Acción (ej. "Membrana ➔ Semipermeable")</span>
+                            <span class="sm:ml-auto text-[11px] text-slate-500 italic">(Sustantivo técnico sin conectores)</span>
+                        </div>
+
+                        <div class="pl-4 sm:pl-6 border-l-2 border-slate-300">
+                            <div class="flex items-center gap-2 text-xs text-slate-600 bg-white p-2 rounded border border-slate-200">
+                                <span class="bg-slate-200 text-slate-700 font-bold text-[10px] px-1.5 py-0.5 rounded">Nivel 4</span>
+                                <span>Ejemplo específico o símbolo (ej. <em>Permite paso de H₂O / Sales</em>)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MACRORREGLAS CON ANTES Y DESPUÉS -->
+    <section class="mb-10 avoid-break">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="bg-indigoCustom-700 text-white p-2 rounded-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2 1m0 0l-2-1m2 1v2.5M4 7l2-1M4 7l2 1M4 7v2.5M10 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1m2 1l-2 1m2-1v-2.5M18 18l2-1m-2 1l2 1m-2-1v-2.5"></path></svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">5. Las 3 Macrorreglas de Síntesis: Ejemplos Ilustrados "Antes y Después"</h2>
+        </div>
+
+        <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-md border border-slate-800 space-y-4">
+            <!-- CASO 1: OMISIÓN -->
+            <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <div class="bg-rose-950/40 border border-rose-800/60 p-3 rounded-lg text-xs">
+                    <span class="text-[10px] font-bold text-rose-400 uppercase block mb-1">1. Texto Original del Libro</span>
+                    <p class="text-slate-300 italic">"Los mamíferos son animales vertebrados. Tienen un esqueleto interno formado por huesos, como ya sabemos de todos los vertebrados, y además nacen del vientre materno."</p>
+                </div>
+                <div class="text-center text-xs text-amber-400 font-bold flex flex-col items-center">
+                    <span class="bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/40 text-[11px]">✂️ Regla de Omisión</span>
+                    <span class="text-[10px] text-slate-400 mt-1">Se elimina la redundancia sabida ("como ya sabemos...")</span>
+                </div>
+                <div class="bg-emerald-950/40 border border-emerald-700/60 p-3 rounded-lg text-xs">
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase block mb-1">Nodo Formateado en Esquema</span>
+                    <div class="bg-slate-900 p-2 rounded border border-emerald-500/40 font-mono text-emerald-300 text-[11px]">
+                        • Vertebrados (esqueleto)<br>
+                        • Vivíparos (nacen vientre)
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASO 2: GENERALIZACIÓN -->
+            <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <div class="bg-rose-950/40 border border-rose-800/60 p-3 rounded-lg text-xs">
+                    <span class="text-[10px] font-bold text-rose-400 uppercase block mb-1">2. Texto Original del Libro</span>
+                    <p class="text-slate-300 italic">"En esta región destaca el cultivo de trigo, cebada, maíz, avena, centeno y girasol, que sustentan la actividad económica del valle."</p>
+                </div>
+                <div class="text-center text-xs text-amber-400 font-bold flex flex-col items-center">
+                    <span class="bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/40 text-[11px]">📦 Generalización</span>
+                    <span class="text-[10px] text-slate-400 mt-1">Sustitución de lista por hiperónimo</span>
+                </div>
+                <div class="bg-emerald-950/40 border border-emerald-700/60 p-3 rounded-lg text-xs">
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase block mb-1">Nodo Formateado en Esquema</span>
+                    <div class="bg-slate-900 p-2 rounded border border-emerald-500/40 font-mono text-emerald-300 text-[11px]">
+                        • Base económica ➔ <strong>Cereales / Agrícola</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASO 3: INTEGRACIÓN -->
+            <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <div class="bg-rose-950/40 border border-rose-800/60 p-3 rounded-lg text-xs">
+                    <span class="text-[10px] font-bold text-rose-400 uppercase block mb-1">3. Texto Original del Libro</span>
+                    <p class="text-slate-300 italic">"Al ser atacada, la oruga se enrolla sobre sí misma, cambia a un color brillante de advertencia y desprende un olor fétido para alejarse."</p>
+                </div>
+                <div class="text-center text-xs text-amber-400 font-bold flex flex-col items-center">
+                    <span class="bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/40 text-[11px]">🔄 Integración</span>
+                    <span class="text-[10px] text-slate-400 mt-1">Acciones consecutivas resumidas en 1 concepto</span>
+                </div>
+                <div class="bg-emerald-950/40 border border-emerald-700/60 p-3 rounded-lg text-xs">
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase block mb-1">Nodo Formateado en Esquema</span>
+                    <div class="bg-slate-900 p-2 rounded border border-emerald-500/40 font-mono text-emerald-300 text-[11px]">
+                        • Ante amenaza ➔ <strong>Mecanismos de defensa</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CATÁLOGO AMPLIADO DE LAYOUTS VISUALES -->
+    <section class="mb-10 avoid-break">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="bg-indigoCustom-700 text-white p-2 rounded-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">6. Catálogo Ampliado de Layouts Visuales y Novedosos (Sketchnotes)</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+            Cuando la estructura lineal tradicional de llaves resulta demasiado rígida o aburrida, estas alternativas gráficas permiten organizar la información según el tipo de materia y el perfil cognitivo del estudiante.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- LAYOUT 1: BENTO BOXES -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">1. Grids / Bento Boxes (Cajas Modulares)</h3>
+                        <span class="bg-indigoCustom-100 text-indigoCustom-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Multitemático / Bloques</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                        División del espacio en cuadrículas independientes de tamaños variables. Cada caja actúa como un contenedor cerrado para una categoría o idea clave.
+                    </p>
+                    <ul class="text-[11px] text-slate-500 space-y-1 mb-4">
+                        <li>• <strong>Cuándo usarlo:</strong> Asignaturas densas con varios subapartados independientes (ej. Biología, Geografía).</li>
+                        <li>• <strong>Ventaja pedagógica:</strong> Elimina el pánico a la página en blanco al delimitar espacios reducidos predefinidos.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <svg viewBox="0 0 200 110" class="w-full h-auto">
+                        <rect x="5" y="5" width="190" height="22" rx="4" fill="#4f46e5" fill-opacity="0.25" stroke="#4f46e5" stroke-width="1.5"/>
+                        <text x="100" y="19" font-size="8" font-weight="bold" fill="#312e81" text-anchor="middle">TÍTULO PRINCIPAL DEL TEMA</text>
+                        <rect x="5" y="32" width="90" height="73" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                        <text x="50" y="45" font-size="7" font-weight="bold" fill="#475569" text-anchor="middle">Bloque 1: Definición</text>
+                        <line x1="15" y1="52" x2="85" y2="52" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="15" y1="62" x2="75" y2="62" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="15" y1="72" x2="80" y2="72" stroke="#cbd5e1" stroke-width="1"/>
+                        <rect x="100" y="32" width="95" height="34" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                        <text x="147" y="45" font-size="7" font-weight="bold" fill="#475569" text-anchor="middle">Bloque 2: Tipos / Clases</text>
+                        <rect x="100" y="71" width="95" height="34" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                        <text x="147" y="84" font-size="7" font-weight="bold" fill="#475569" text-anchor="middle">Bloque 3: Datos / Símbolos</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- LAYOUT 2: RADIAL / STARBURST -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">2. Radial / Starburst (Mapa Céntrico)</h3>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Concepto Central</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                        El núcleo temático se coloca en el centro exacto de la página y los subconceptos irradian hacia afuera en 360°, dividiéndose en subramas periféricas.
+                    </p>
+                    <ul class="text-[11px] text-slate-500 space-y-1 mb-4">
+                        <li>• <strong>Cuándo usarlo:</strong> Temas centrados en un único elemento con múltiples propiedades (ej. La Célula, La Constitución).</li>
+                        <li>• <strong>Ventaja pedagógica:</strong> Estimula la asociación libre y la memoria visual expansiva no jerárquica.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <svg viewBox="0 0 200 110" class="w-full h-auto">
+                        <line x1="100" y1="55" x2="35" y2="25" stroke="#6366f1" stroke-width="1.5"/>
+                        <line x1="100" y1="55" x2="165" y2="25" stroke="#6366f1" stroke-width="1.5"/>
+                        <line x1="100" y1="55" x2="35" y2="85" stroke="#6366f1" stroke-width="1.5"/>
+                        <line x1="100" y1="55" x2="165" y2="85" stroke="#6366f1" stroke-width="1.5"/>
+                        <circle cx="100" cy="55" r="22" fill="#4f46e5"/>
+                        <text x="100" y="58" font-size="7" font-weight="bold" fill="#ffffff" text-anchor="middle">NÚCLEO</text>
+                        <rect x="10" y="12" width="50" height="24" rx="4" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="35" y="27" font-size="6" font-weight="bold" fill="#312e81" text-anchor="middle">Propiedad A</text>
+                        <rect x="140" y="12" width="50" height="24" rx="4" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="165" y="27" font-size="6" font-weight="bold" fill="#312e81" text-anchor="middle">Propiedad B</text>
+                        <rect x="10" y="74" width="50" height="24" rx="4" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="35" y="89" font-size="6" font-weight="bold" fill="#312e81" text-anchor="middle">Propiedad C</text>
+                        <rect x="140" y="74" width="50" height="24" rx="4" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+                        <text x="165" y="89" font-size="6" font-weight="bold" fill="#312e81" text-anchor="middle">Propiedad D</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- LAYOUT 3: PATHWAYS -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">3. Pathways / Caminos (Ruta Cronológica)</h3>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Secuencial / Temporal</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                        Diseño en forma de camino serpenteante en "S" o "Z" que guía la vista del estudiante a través de fases cronológicas ordenadas de inicio a fin.
+                    </p>
+                    <ul class="text-[11px] text-slate-500 space-y-1 mb-4">
+                        <li>• <strong>Cuándo usarlo:</strong> Etapas históricas, ciclos de vida o procedimientos por pasos (ej. Digestión, Revolución Francesa).</li>
+                        <li>• <strong>Ventaja pedagógica:</strong> Refuerza el sentido de progresión temporal sin apelotonar la información de izquierda a derecha.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <svg viewBox="0 0 200 110" class="w-full h-auto">
+                        <path d="M 25 30 L 160 30 Q 185 30 185 55 Q 185 80 160 80 L 40 80" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="30" cy="30" r="14" fill="#10b981"/>
+                        <text x="30" y="33" font-size="7" font-weight="bold" fill="#ffffff" text-anchor="middle">Paso 1</text>
+                        <circle cx="110" cy="30" r="14" fill="#10b981"/>
+                        <text x="110" y="33" font-size="7" font-weight="bold" fill="#ffffff" text-anchor="middle">Paso 2</text>
+                        <circle cx="160" cy="80" r="14" fill="#047857"/>
+                        <text x="160" y="83" font-size="7" font-weight="bold" fill="#ffffff" text-anchor="middle">Paso 3</text>
+                        <circle cx="60" cy="80" r="14" fill="#047857"/>
+                        <text x="60" y="83" font-size="7" font-weight="bold" fill="#ffffff" text-anchor="middle">Paso 4</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- LAYOUT 4: MATRIZ DE DOBLE ENTRADA -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">4. Tabla / Matriz Comparativa</h3>
+                        <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Comparación Directa</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                        Organización en columnas (elementos a comparar) y filas (criterios de análisis). Obliga a enfrentar conceptos en paralelo.
+                    </p>
+                    <ul class="text-[11px] text-slate-500 space-y-1 mb-4">
+                        <li>• <strong>Cuándo usarlo:</strong> Dos o más conceptos con parámetros comunes (ej. Célula Animal vs. Vegetal; Mitosis vs. Meiosis).</li>
+                        <li>• <strong>Ventaja pedagógica:</strong> Claridad absoluta para detectar diferencias y semejanzas de un vistazo.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <svg viewBox="0 0 200 110" class="w-full h-auto">
+                        <rect x="5" y="5" width="190" height="100" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <line x1="5" y1="30" x2="195" y2="30" stroke="#f43f5e" stroke-width="1.5"/>
+                        <line x1="5" y1="68" x2="195" y2="68" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="70" y1="5" x2="70" y2="105" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <line x1="132" y1="5" x2="132" y2="105" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="37" y="20" font-size="7" font-weight="bold" fill="#881337" text-anchor="middle">Criterios</text>
+                        <text x="101" y="20" font-size="7" font-weight="bold" fill="#881337" text-anchor="middle">Elemento A</text>
+                        <text x="163" y="20" font-size="7" font-weight="bold" fill="#881337" text-anchor="middle">Elemento B</text>
+                        <text x="37" y="52" font-size="6" font-weight="bold" fill="#475569" text-anchor="middle">Criterio 1</text>
+                        <text x="37" y="90" font-size="6" font-weight="bold" fill="#475569" text-anchor="middle">Criterio 2</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE BREAK -->
+    <div class="page-break"></div>
+
+    <!-- 7. ESTRATEGIAS TÁCTILES Y MANIPULATIVAS DETALLADAS -->
+    <section class="mb-10 avoid-break">
+        <div class="flex items-center gap-3 mb-5">
+            <div class="bg-indigoCustom-700 text-white p-2 rounded-xl shadow-md">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">7. Estrategias Táctiles y Alternativas Manipulativas en Detalle</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+            Muchos alumnos experimentan bloqueo o frustración cognitiva ante la exigencia de planificar el espacio libremente sobre el papel. Las técnicas táctiles convierten la esquematización en un proceso dinámico, modificable y libre de errores permanentes.
+        </p>
+
+        <!-- SISTEMA POST IT EXTENDIDO -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-2xl">🟨</span>
+                <h3 class="text-base font-bold text-slate-900">El Sistema Modular con Post-it (Metodología del Puzzle)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                    <span class="bg-amber-400 text-slate-900 font-black text-[10px] px-2 py-0.5 rounded uppercase block w-fit mb-2">Paso 1: Codificación por Post-it</span>
+                    <p class="text-xs text-slate-700 mb-2"><strong>Asignar tamaños y colores:</strong></p>
+                    <ul class="text-[11px] text-slate-600 space-y-1">
+                        <li>• <strong>Post-it Grande (Amarillo):</strong> Tema Central / Nivel 1.</li>
+                        <li>• <strong>Post-it Mediano (Rosa):</strong> Categorías / Nivel 2.</li>
+                        <li>• <strong>Banderita / Mini (Azul):</strong> Palabras clave / Nivel 3.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                    <span class="bg-amber-400 text-slate-900 font-black text-[10px] px-2 py-0.5 rounded uppercase block w-fit mb-2">Paso 2: La Técnica del Puzzle</span>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Los conceptos se redactan en los Post-it <em>fuera del cuaderno</em>. El estudiante juega a moverlos, probar distintas distribuciones sobre la mesa y corregir jerarquías sin miedo a equivocarse.
+                    </p>
+                </div>
+
+                <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                    <span class="bg-amber-400 text-slate-900 font-black text-[10px] px-2 py-0.5 rounded uppercase block w-fit mb-2">Paso 3: Pegado y Conexión final</span>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Una vez validada la estructura en la mesa, se pegan los Post-it en el cuaderno y se trazan únicamente las flechas o líneas de unión a rotulador.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SUBESTRATEGIA: PESTAÑAS DESPLEGABLES -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="bg-amber-200 text-amber-900 font-black text-xs px-3 py-2 rounded-lg shrink-0">
+                    Active Recall Táctil
+                </div>
+                <div class="text-xs text-slate-700 leading-relaxed">
+                    <strong>Pestañas Desplegables (Flap Technique):</strong> Pegar el Post-it solo por su tira adhesiva superior. Por fuera se escribe el título o la palabra clave (ej. <em>"Mecánica cuántica"</em>) y al levantar la solapa se lee la explicación resumida. Permite autoevaluarse ocultando la respuesta.
+                </div>
+            </div>
+        </div>
+
+        <!-- OTRAS HERRAMIENTAS MANIPULATIVAS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">📦</span>
+                    <h4 class="font-bold text-slate-900 text-sm">La Regla del Contenedor (Box Method)</h4>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Dibujar primero las cajas o marcos en la hoja y escribir dentro después. El límite físico de la caja le impide al estudiante copiar frases largas o salirse del espacio reservado para la idea clave.
+                </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🖌️</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Código de Destacado en Dos Tiempos</h4>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    <strong>Tiempo 1:</strong> Escribir todo el esquema en tinta negra/azul limpia sin colores. <strong>Tiempo 2:</strong> Al finalizar, aplicar resaltadores o códigos cromáticos solo en las palabras de máximo nivel para fijar la atención.
+                </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🏷️</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Cinta Washi (Washi Tape)</h4>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Utilizar tiras adhesivas de papel japonesas para separar bloques, crear ejes o trazar conectores principales. Aporta pulcritud visual instantánea sin depender del trazo manual a regla.
+                </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🎴</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Tarjetas Indexadas A6</h4>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Fragmentar los temas extensos en fichas de cartulina independientes (una tarjeta por cada subapartado o anotación marginal). Al reduce el tamaño de la hoja, la tarea se percibe más asequible.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. DEMOSTRACIÓN COMPLETA DE AUTOPREGUNTAS Y ACTIVE RECALL -->
+    <section class="mb-10 avoid-break">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-indigoCustom-700 text-white p-2 rounded-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div>
+                    <h2 class="font-bold text-slate-900 text-lg sm:text-xl">8. Método de Autopreguntas y Memoria Comprensiva (Active Recall)</h2>
+                    <p class="text-xs text-slate-500">Paso 8 de la metodología CEPE: Cómo transformar un esquema terminado en una máquina de autoevaluación.</p>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+                Un esquema no se repite ni se lee pasivamente. Para transferir los contenidos a la memoria a largo plazo, el estudiante debe tapar el lado derecho del esquema con una hoja o la mano y **utilizar los nodos clave del lado izquierdo como detonantes de autopreguntas tipo examen**.
+            </p>
+
+            <!-- EJEMPLO PRÁCTICO EXTENDIDO -->
+            <div class="bg-slate-900 text-white p-5 rounded-2xl mb-6">
+                <span class="text-[10px] font-bold text-amber-400 uppercase tracking-widest block mb-2">Rama de Esquema Analizada</span>
+                <div class="font-mono text-emerald-400 text-xs sm:text-sm bg-slate-950 p-3 rounded-xl border border-emerald-500/30 mb-4">
+                    Fotosíntesis ➔ Cloroplastos ➔ Transforma Luz Solar en Glucosa + O₂
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-indigoCustom-500 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase block w-fit mb-2">Nivel 1: Definición Directa</span>
+                            <h4 class="font-bold text-xs text-slate-200 mb-2">¿Dónde ocurre la fotosíntesis y cuál es su sustrato energético?</h4>
+                            <p class="text-[11px] text-slate-400 italic">Formato clásico de pregunta corta en exámenes de opción múltiple o respuesta directa.</p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-slate-700 text-[11px] text-emerald-400 font-mono">
+                            ✓ Comprobar: Cloroplastos + Luz Solar
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-amber-500 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded uppercase block w-fit mb-2">Nivel 2: Causalidad y Relación</span>
+                            <h4 class="font-bold text-xs text-slate-200 mb-2">¿Qué relación existe entre la absorción fotónica y la masa de la planta?</h4>
+                            <p class="text-[11px] text-slate-400 italic">Pregunta de desarrollo conceptual que evalúa la comprensión profunda del proceso.</p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-slate-700 text-[11px] text-emerald-400 font-mono">
+                            ✓ Comprobar: Transformación en Glucosa
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase block w-fit mb-2">Nivel 3: Caso Práctico / Hipótesis</span>
+                            <h4 class="font-bold text-xs text-slate-200 mb-2">Si privamos a un vegetal de radiación solar, ¿qué gas dejará de emitir?</h4>
+                            <p class="text-[11px] text-slate-400 italic">Pregunta sobre escenarios razonados o experimentos en pruebas competenciales.</p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-slate-700 text-[11px] text-emerald-400 font-mono">
+                            ✓ Comprobar: Se interrumpe la producción de O₂
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUÍA PASO A PASO PARA EL ALUMNO -->
+            <div class="bg-indigoCustom-50 p-5 rounded-xl border border-indigoCustom-200">
+                <h4 class="font-bold text-indigoCustom-900 text-xs sm:text-sm mb-2 uppercase tracking-wide">
+                    🔄 Rutina de Repaso Activo con el Esquema (10 Minutos)
+                </h4>
+                <ol class="text-xs text-indigoCustom-950 space-y-1.5 list-decimal pl-4">
+                    <li><strong>Primera pasada (Tapar y Decir):</strong> Tapar los Niveles 3 y 4 con una cartulina y nombrar de memoria los conceptos al ver el Nivel 2.</li>
+                    <li><strong>Segunda pasada (Foco de Errores):</strong> Marcar con un pequeño lápiz rojo aquellas ramas donde haya existido duda o titubeo.</li>
+                    <li><strong>Tercera pasada (Explicación a Terceros):</strong> Explicar el esquema en voz alta a un familiar o compañero utilizando únicamente las palabras clave como apoyo.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER PARA IMPRESIÓN -->
+    <footer class="text-center text-xs text-slate-400 pt-4 border-t border-slate-200">
+        Guía Completa y Manual de Estilo para Esquemas Visuales • Recurso Didáctico A4
+    </footer>
+
+</body>
+</html>
+```
